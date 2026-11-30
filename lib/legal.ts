@@ -16,9 +16,9 @@
 export const LEGAL_IS_DRAFT = true;
 
 /** The last material change to each document (YYYY-MM-DD). Matches constants/legal.ts in the app. */
-export const PRIVACY_POLICY_VERSION = "2026-11-18";
-export const TERMS_VERSION = "2026-11-18";
-export const SUPPORT_UPDATED = "2026-11-18";
+export const PRIVACY_POLICY_VERSION = "2026-11-30";
+export const TERMS_VERSION = "2026-11-30";
+export const SUPPORT_UPDATED = "2026-11-30";
 
 /** Set once the mailbox is verified to receive and be read. Until then the pages show a placeholder. */
 export const SUPPORT_EMAIL: string | null = null;
@@ -87,7 +87,7 @@ export const PRIVACY: LegalDocument = {
       title: "What stays on your iPhone",
       body: [
         "Stack stores your training in a database on your iPhone: workouts, sets (weight, reps, time), exercises (including ones you create), routines, exercise notes, personal records, your name (as you typed it, used to greet you), weekly goal, training days, reminder time and app preferences. Photos you take in Stack (Moments) are kept in the app’s own storage on your iPhone.",
-        "Stack does not read your Photos library or your Health data. It has no location access.",
+        "Stack does not read your Photos library or your Health data. It has no location access. If you choose a profile picture from your photos, Apple’s photo picker gives Stack only the one photo you pick.",
         "This information stays on your iPhone unless you use one of the features below. iOS protects app data on the device; Stack does not add its own encryption to it. When you export a workout history file (CSV) or a backup file, it goes only where you send it from the share sheet.",
         "To remove it, use Settings → Manage data → Delete all data, or delete the app.",
       ],
@@ -111,16 +111,16 @@ export const PRIVACY: LegalDocument = {
         "**What is copied:** workouts and their exercises and sets, routines, exercise notes, custom exercises, data you imported from Hevy, and your profile (including your name, weekly goal, training days and preferences). Stack also keeps checkpoints: complete copies of your history that are checked after upload, used to restore.",
         "**Why:** to back up your history and keep it the same across your iPhones.",
         "Choosing “Stop backing up” stops new uploads but does not delete what is already in the cloud. To delete your cloud copy, delete your account (see below) or contact us.",
-        "Our database provider does not keep backup copies of Stack’s database on our current plan. If we start keeping backups, we will update this section and say how long backup copies are kept.",
+        "Our database provider does not keep backup copies of Stack’s database on our current plan. [CONFIRM: before upgrading the database we take one encrypted backup copy of it, kept for (retention) and then deleted; or remove this sentence if no backup is kept] If we start keeping regular backups, we will update this section and say how long backup copies are kept.",
       ],
     },
     {
       id: "moments",
       title: "Moments (photos)",
       body: [
-        "Moments are photos you take with Stack’s own camera during a workout. Stack asks for camera access to take them and to scan Circle invitation codes. It asks for permission to add to your Photos only when you tap Save, and never reads your library. Photos are saved without location or other camera metadata.",
+        "Moments are photos you take with Stack’s own camera during a workout. Stack asks for camera access to take them, to take a profile picture and to scan Circle invitation codes. It asks for permission to add to your Photos only when you tap Save, and never reads your library. Photos are saved without location or other camera metadata.",
         "**Backup (optional):** if you turn on Back up Moments, your photos are copied to Stack’s cloud storage after each workout. They are private to you.",
-        "**Sharing (optional):** you can share a single photo with your Circle. Only your friends in Circle can see it, through links that expire after a few minutes. Unsharing or removing a friend stops new links at once.",
+        "**Sharing with your Circle (optional):** photos are shared only while both Automatically share workouts and Photos are on in Circle’s Sharing settings. Then the photos from this week’s workouts that you share go to your friends, unless you lock a photo. A shared photo is uploaded to Stack’s cloud storage even if Back up Moments is off. Only your friends in Circle can see it, through links that expire after a few minutes. Locking a photo, making its workout private, or removing a friend stops sharing it with them.",
         "**Removing:** “Remove your Moments from Stack Cloud” stops sharing at once and deletes the photos from our storage after 7 days. Photos on your iPhone are not touched.",
       ],
     },
@@ -129,8 +129,10 @@ export const PRIVACY: LegalDocument = {
       title: "Circle",
       body: [
         "Circle is an invite-only group of friends. It needs an account and your agreement to the Circle rules.",
-        "**What friends see:** your display name and handle always. Your Stack and your current week are on by default, and you can turn them off. Your past weeks, workouts (dates, names, exercises), weights and reps, photos, routines and a gym playlist link are off until you turn them on in Sharing settings. Notes and unfinished workouts are never shared. When you turn a category off, what was shared for it is deleted.",
-        "**What we store:** your handle and display name; your sharing settings; invitations (we store a scrambled form of the invite code, never the code itself; invites expire after 7 days); friend requests, friendships and blocks; what you chose to share; nudges (you can only send fixed phrases, not free text) and bolts (reactions); and the date and time of each.",
+        "**What friends see:** your display name and handle always, and your profile picture if you add one. Your Stack and your current week are on by default, and you can turn them off. Your past weeks, weights and reps, photos, routines and a gym playlist link are shared only if you turn them on. When you set up your Circle page, Stack suggests turning on your past weeks, Automatically share workouts, weights and reps, and photos; nothing is shared until you confirm on your page, and you can change each one later in Sharing settings.",
+        "**Workouts, one at a time:** each workout is shared or private. When you save a workout, a Share to Circle switch starts from your Automatically share workouts setting, and you choose for that workout. You can change it later from the workout in My Stack (Share to Circle or Make Workout Private). A shared workout shows friends its date, name and exercises, plus its weights and reps if that is on. Which workouts you chose to share is kept on your iPhone. Notes and unfinished workouts are never shared. When you make a workout private or turn a category off, what was shared for it is deleted.",
+        "**Profile picture (optional):** you can add one from Your page in Circle by taking a photo or choosing one. Stack crops it square and sends a new small copy (512 × 512 pixels) without location or other camera details to Stack’s cloud storage. It is shown to you, your friends, and someone you have a pending friend request with, through links that expire after a few minutes; never to someone you blocked or who blocked you, or to someone who only looked up your handle or opened your invite. When you replace or remove it, the old picture is deleted from our storage within about 10 minutes.",
+        "**What we store:** your handle and display name; your profile picture, if you add one; your sharing settings; invitations (we store a scrambled form of the invite code, never the code itself; invites expire after 7 days); friend requests, friendships and blocks; what you chose to share; nudges (you can only send fixed phrases, not free text) and bolts (reactions); and the date and time of each.",
         "**Why:** to run Circle and show your friends what you chose to share.",
         "A previous handle is held for 30 days after you change it, so nobody else can take it straight away.",
       ],
@@ -139,8 +141,8 @@ export const PRIVACY: LegalDocument = {
       id: "reports",
       title: "Reports, blocking and moderation",
       body: [
-        "You can report a person, a photo, a workout or a Circle page, and block anyone. A report stores who reported whom, what kind of thing was reported, the reason you picked, an optional note of up to 300 characters, and a small record of what was reported (the handle, display name and a reference to the photo or workout) so we can review it.",
-        "We review reports to keep Circle safe and to enforce the Terms of Use. We may hide content and restrict an account’s access to Circle. The person you report is not told who reported them. Stack may send its team an alert that a new report arrived; the alert contains no names or content.",
+        "You can report a person, a photo, a workout or a Circle page, and block anyone. A report stores who reported whom, what kind of thing was reported, the reason you picked, an optional note of up to 300 characters, and a small record of what was reported (the handle, display name and a reference to the photo or workout, or to the person’s profile picture when a person is reported) so we can review it.",
+        "We review reports to keep Circle safe and to enforce the Terms of Use. We may hide content, remove a profile picture, and restrict an account’s access to Circle. A restricted account’s profile picture is hidden. The person you report is not told who reported them. Stack may send its team an alert that a new report arrived; the alert contains no names or content.",
         "To keep reporting possible after someone leaves your circle, we note who has seen whom in Circle (an ended friendship, an opened invite, a handle you looked up) for 180 days. We also keep the date you agreed to the Circle rules and which version you agreed to, a record of content we removed so it can’t be shared again, and any restriction on an account. Handles, display names, workout names and page names are checked against a short list of words Circle doesn’t allow.",
         "Resolved reports are deleted 180 days after they are resolved. If you delete your account, reports you made are kept without the link to you, and reports about you are closed: the link to you, the record of what was reported and the notes are cleared, and only a reference to the reported photo or workout stays until the report is deleted 180 days after it closed.",
         "[CONFIRM: who at Stack reviews reports, and that report review and the 180-day deletion are live in production]",
@@ -162,7 +164,7 @@ export const PRIVACY: LegalDocument = {
       title: "Usage analytics",
       body: [
         "Stack uses PostHog, hosted in the EU, to understand how the app is used. Analytics are on by default in App Store and TestFlight builds; you can turn them off in Settings → Manage data → Share anonymous usage data.",
-        "**What is sent:** screens opened (by screen type, never by what is on them), app opened and closed, and counts such as workouts started, finished or discarded, number of sets, a duration range, photos taken, routines created, shares and invites, Cloud Sync turned on, and app reliability problems. The PostHog code also sends device and app details such as iPhone model, iOS version, app version, language and time zone.",
+        "**What is sent:** screens opened (by screen type, never by what is on them), app opened and closed, and counts such as workouts started, finished or discarded, number of sets, a duration range, photos taken, routines created, Explore workouts opened, started or finished (by the fixed name Stack gives them), shares and invites, Cloud Sync turned on, and app reliability problems. The PostHog code also sends device and app details such as iPhone model, iOS version, app version, language and time zone.",
         "**What is not sent:** your name, email, account ID, exercise names, weights, notes, photos or friends. Events carry a random ID created on your iPhone and are not linked to your Stack account. PostHog does not create a profile for you, and screen recording is off. [CONFIRM: PostHog is set to discard IP addresses]",
         "PostHog keeps events for up to [CONFIRM: analytics retention, e.g. 1 year]. Because they are not linked to you, we cannot find or delete a particular person’s events.",
       ],
@@ -220,7 +222,7 @@ export const PRIVACY: LegalDocument = {
         { table: {
           head: ["Provider", "What for", "Where"],
           rows: [
-            ["Supabase", "Sign-in, account database, Cloud Sync, Circle, Moments storage", "India (Mumbai)"],
+            ["Supabase", "Sign-in, account database, Cloud Sync, Circle, Moments and profile picture storage", "India (Mumbai)"],
             ["Railway", "Stack’s API servers", "Singapore"],
             ["Railway", "Routine import, Highlights, shared routine links", "United States (West)"],
             ["OpenRouter and the AI model provider (currently Google and DeepSeek models)", "AI features, after you allow them", "OpenRouter: United States. Gemini: Google’s locations. DeepSeek: wherever the hosting provider OpenRouter chooses runs, in the United States or other countries"],
@@ -249,7 +251,8 @@ export const PRIVACY: LegalDocument = {
           ["On your iPhone", "Until you delete it, use Delete all data, or delete the app"],
           ["Account, sign-in records, Cloud Sync copies and checkpoints, Circle", "Until you delete your account, then deleted within 7 days"],
           ["Moments in the cloud", "Until you remove them (then 7 days) or delete your account"],
-          ["What you share in Circle", "Until you turn that category off, unshare, or delete your account"],
+          ["What you share in Circle", "Until you turn that category off, unshare it, make the workout private, or delete your account"],
+          ["Profile picture", "Until you replace or remove it, choose Stop sharing from this iPhone on Your page, or delete your account; then deleted from storage within about 10 minutes (account deletion: within 7 days)"],
           ["Old handle", "30 days after you change it"],
           ["Circle invites", "Expire after 7 days; deleted 30 days after that"],
           ["Reports", "180 days after they are resolved"],
@@ -269,7 +272,7 @@ export const PRIVACY: LegalDocument = {
       title: "Deleting your account and data",
       body: [
         "**Delete your account:** in Stack, go to Settings → Account → Delete account. You’ll be asked to sign in again first. Deletion is permanent.",
-        "Your account stops working at once. Within 7 days (usually within an hour) we delete your account and sign-in records, Cloud Sync copies and checkpoints, your Circle profile, friends, requests, nudges, bolts and what you shared, and photos you backed up. If you signed in with Apple, we also revoke Stack’s access to your Apple ID. We keep a record of the account ID, the sign-in service’s user IDs, the dates and whether Apple confirmed the revocation, with no name, email or content, so the account stays deleted if we ever restore our systems. Reports you made and reports about you are kept for up to 180 days as described under Reports, blocking and moderation.",
+        "Your account stops working at once. Within 7 days (usually within an hour) we delete your account and sign-in records, Cloud Sync copies and checkpoints, your Circle profile and profile picture, friends, requests, nudges, bolts and what you shared, and photos you backed up. If you signed in with Apple, we also revoke Stack’s access to your Apple ID. We keep a record of the account ID, the sign-in service’s user IDs, the dates and whether Apple confirmed the revocation, with no name, email or content, so the account stays deleted if we ever restore our systems. Reports you made and reports about you are kept for up to 180 days as described under Reports, blocking and moderation.",
         "Not covered by account deletion: usage analytics (not linked to you), shared routine links (not linked to your account), and AI request metadata held by OpenRouter.",
         "Workouts and photos on your iPhone are not deleted with your account. Remove them with Settings → Manage data → Delete all data.",
         `You can also ask us to delete your data by contacting ${CONTACT}.`,
@@ -526,6 +529,8 @@ export const SUPPORT: LegalDocument = {
         "Circle is for friends who train together, and Stack has zero tolerance for harassment, hate, sexual or violent content, spam and impersonation. Read the [Circle rules](/terms#circle) any time in the app: Circle → Sharing settings → Safety → Circle rules.",
         "**Block someone:** tap the friend → “…” → Block, or Circle → Sharing settings → Your circle → tap the friend → Block. Blocking removes them from your circle, cancels requests between you and deletes their nudges; they can’t find you, send you a request or use your invite. Unblock in Circle → Sharing settings → Blocked.",
         "**Leave someone’s circle:** tap the friend → “…” → Remove from circle.",
+        "**Your profile picture:** on Your page in Circle, tap your picture → Take photo, Choose photo or Remove picture. To report someone’s picture, report the person.",
+        "**Keep a workout to yourself:** when you save a workout, turn off Share to Circle. For a workout you already saved, open it in My Stack → Make Workout Private. Circle → Sharing settings → Automatically share workouts sets where new workouts start.",
         "If your Circle access was restricted after a report and you think it’s a mistake, contact us.",
         "If someone is in danger, contact your local emergency services first.",
       ],
