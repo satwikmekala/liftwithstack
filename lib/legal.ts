@@ -11,14 +11,19 @@
  *
  * LEGAL_IS_DRAFT shows the "Draft — not yet in effect" notice on all three pages. Flip it to false only
  * once every [CONFIRM: …] is replaced and the documents are approved.
+ *
+ * Beta edition (2026-12-01): only facts established from the code, the dashboards or wik's answers.
+ * Anything still open (lawyer review, postal address, governing law, liability cap, DPAs, transfer
+ * safeguards) is left out rather than guessed. Five answers remain, numbered as in the release
+ * questionnaire: OPERATOR (1), SUPPORT_EMAIL (2), MINIMUM_AGE (3), OpenRouter logging (4), PostHog (5).
  */
 
 export const LEGAL_IS_DRAFT = true;
 
 /** The last material change to each document (YYYY-MM-DD). Matches constants/legal.ts in the app. */
-export const PRIVACY_POLICY_VERSION = "2026-11-30";
-export const TERMS_VERSION = "2026-11-30";
-export const SUPPORT_UPDATED = "2026-11-30";
+export const PRIVACY_POLICY_VERSION = "2026-12-01";
+export const TERMS_VERSION = "2026-12-01";
+export const SUPPORT_UPDATED = "2026-12-01";
 
 /** Set once the mailbox is verified to receive and be read. Until then the pages show a placeholder. */
 export const SUPPORT_EMAIL: string | null = null;
@@ -46,9 +51,13 @@ export type LegalDocument = {
   sections: LegalSection[];
 };
 
-const CONTACT = SUPPORT_EMAIL ? `[${SUPPORT_EMAIL}](mailto:${SUPPORT_EMAIL})` : "[CONFIRM: support email]";
-const OPERATOR = "[CONFIRM: legal name]";
-const ADDRESS = "[CONFIRM: postal address]";
+const CONTACT = SUPPORT_EMAIL ? `[${SUPPORT_EMAIL}](mailto:${SUPPORT_EMAIL})` : "[CONFIRM: 2. support email]";
+/** Question 1: the name shown as Stack's operator (a person or a company). */
+const OPERATOR: string | null = null;
+/** Question 3: the minimum age, 13 or 16. */
+const MINIMUM_AGE: number | null = null;
+const OPERATOR_NAME = OPERATOR ?? "[CONFIRM: 1. operator name]";
+const AGE = MINIMUM_AGE === null ? "[CONFIRM: 3. minimum age]" : String(MINIMUM_AGE);
 
 export const PRIVACY: LegalDocument = {
   path: "/privacy",
@@ -58,7 +67,7 @@ export const PRIVACY: LegalDocument = {
   description: "What Stack collects, why, where it is processed, how long it is kept, and how to delete it.",
   updated: PRIVACY_POLICY_VERSION,
   lead: [
-    `Stack (liftwithstack.com) is an iPhone app for strength training. This policy explains what information Stack handles, why, who helps us process it, how long we keep it and the choices you have. “Stack”, “we” and “us” mean ${OPERATOR}, the operator of the app and of liftwithstack.com.`,
+    `Stack (liftwithstack.com) is an iPhone app for strength training. This policy explains what information Stack handles, why, who helps us process it, how long we keep it and the choices you have. “Stack”, “we” and “us” mean ${OPERATOR_NAME}, the operator of the app and of liftwithstack.com.`,
     "Stack is built to work on your iPhone first. You can log workouts without an account, and most of your training never leaves your iPhone unless you turn on a feature that needs it. Each section below says which features send data and when.",
   ],
   sections: [
@@ -78,8 +87,7 @@ export const PRIVACY: LegalDocument = {
       id: "who",
       title: "Who is responsible",
       body: [
-        `${OPERATOR}, ${ADDRESS}, is responsible for the personal information described here. Contact: ${CONTACT}.`,
-        "[CONFIRM: whether an EU/UK representative or data protection officer is required, and their details]",
+        `${OPERATOR_NAME} is responsible for the personal information described here. Contact: ${CONTACT}.`,
       ],
     },
     {
@@ -111,7 +119,7 @@ export const PRIVACY: LegalDocument = {
         "**What is copied:** workouts and their exercises and sets, routines, exercise notes, custom exercises, data you imported from Hevy, and your profile (including your name, weekly goal, training days and preferences). Stack also keeps checkpoints: complete copies of your history that are checked after upload, used to restore.",
         "**Why:** to back up your history and keep it the same across your iPhones.",
         "Choosing “Stop backing up” stops new uploads but does not delete what is already in the cloud. To delete your cloud copy, delete your account (see below) or contact us.",
-        "Our database provider does not keep backup copies of Stack’s database on our current plan. [CONFIRM: before upgrading the database we take one encrypted backup copy of it, kept for (retention) and then deleted; or remove this sentence if no backup is kept] If we start keeping regular backups, we will update this section and say how long backup copies are kept.",
+        "Our database provider does not keep backup copies of Stack’s database on our current plan. Before we update the database, we take an encrypted backup copy of it, keep it for up to 30 days and then delete it. If we start keeping regular backups, we will update this section and say how long backup copies are kept.",
       ],
     },
     {
@@ -145,7 +153,6 @@ export const PRIVACY: LegalDocument = {
         "We review reports to keep Circle safe and to enforce the Terms of Use. We may hide content, remove a profile picture, and restrict an account’s access to Circle. A restricted account’s profile picture is hidden. The person you report is not told who reported them. Stack may send its team an alert that a new report arrived; the alert contains no names or content.",
         "To keep reporting possible after someone leaves your circle, we note who has seen whom in Circle (an ended friendship, an opened invite, a handle you looked up) for 180 days. We also keep the date you agreed to the Circle rules and which version you agreed to, a record of content we removed so it can’t be shared again, and any restriction on an account. Handles, display names, workout names and page names are checked against a short list of words Circle doesn’t allow.",
         "Resolved reports are deleted 180 days after they are resolved. If you delete your account, reports you made are kept without the link to you, and reports about you are closed: the link to you, the record of what was reported and the notes are cleared, and only a reference to the reported photo or workout stays until the report is deleted 180 days after it closed.",
-        "[CONFIRM: who at Stack reviews reports, and that report review and the 180-day deletion are live in production]",
       ],
     },
     {
@@ -155,7 +162,7 @@ export const PRIVACY: LegalDocument = {
         "Two features use an AI model. Neither sends anything until you allow AI features in the app; one choice covers both. You can withdraw it at any time in Settings → Manage data → AI features. Turning it off stops all later requests at once and deletes AI-written Highlights from your iPhone. Your choice is stored on your iPhone.",
         "**Paste my routine:** the text you paste, exactly as you wrote it, and nothing else from your account or workouts. Stack’s routine server sends it to OpenRouter, an AI service, which passes it to the model provider (currently Google’s Gemini model, run by Google), to turn it into workouts you review before anything is saved.",
         "**Highlights:** short summaries Stack writes on your iPhone about your recent lifts and records (exercise and workout names, weights, reps and dates) and your weight unit, with a random code for your iPhone that limits how often it asks. Not your full history, your name, your notes, your photos or your account. Stack’s server sends them to OpenRouter, which passes them to the model provider (currently a DeepSeek model, run by one of the zero data retention hosting providers OpenRouter chooses for each request). Stack checks every sentence against your workouts before showing it.",
-        "Stack does not use this to identify you. Stack’s server does not store the text or summaries; its logs keep sizes, timings, token counts and error codes, a scrambled form of the Highlights code, and sometimes an exercise name when a highlight is rejected. We ask OpenRouter to send requests only to model providers that don’t train on what you send and don’t keep it after answering (OpenRouter’s zero data retention providers). One exception: for Google’s Gemini model, Google may keep a request its safety systems flag, for up to 90 days, only to detect and prevent abuse and never for training. OpenRouter doesn’t store the text of requests or answers; it keeps request metadata (such as time, model, size and token counts). [CONFIRM: input and output logging is off in Stack’s OpenRouter account settings]",
+        "Stack does not use this to identify you. Stack’s server does not store the text or summaries; its logs keep sizes, timings, token counts and error codes, a scrambled form of the Highlights code, and sometimes an exercise name when a highlight is rejected. We ask OpenRouter to send requests only to model providers that don’t train on what you send and don’t keep it after answering (OpenRouter’s zero data retention providers). One exception: for Google’s Gemini model, Google may keep a request its safety systems flag, for up to 90 days, only to detect and prevent abuse and never for training. OpenRouter doesn’t store the text of requests or answers; it keeps request metadata (such as time, model, size and token counts). [CONFIRM: 4. input and output logging is off in Stack’s OpenRouter account settings]",
         "Models can change; this policy names the current ones. AI output can be wrong; check it before you use it.",
       ],
     },
@@ -165,8 +172,8 @@ export const PRIVACY: LegalDocument = {
       body: [
         "Stack uses PostHog, hosted in the EU, to understand how the app is used. Analytics are on by default in App Store and TestFlight builds; you can turn them off in Settings → Manage data → Share anonymous usage data.",
         "**What is sent:** screens opened (by screen type, never by what is on them), app opened and closed, and counts such as workouts started, finished or discarded, number of sets, a duration range, photos taken, routines created, Explore workouts opened, started or finished (by the fixed name Stack gives them), shares and invites, Cloud Sync turned on, and app reliability problems. The PostHog code also sends device and app details such as iPhone model, iOS version, app version, language and time zone.",
-        "**What is not sent:** your name, email, account ID, exercise names, weights, notes, photos or friends. Events carry a random ID created on your iPhone and are not linked to your Stack account. PostHog does not create a profile for you, and screen recording is off. [CONFIRM: PostHog is set to discard IP addresses]",
-        "PostHog keeps events for up to [CONFIRM: analytics retention, e.g. 1 year]. Because they are not linked to you, we cannot find or delete a particular person’s events.",
+        "**What is not sent:** your name, email, account ID, exercise names, weights, notes, photos or friends. Events carry a random ID created on your iPhone and are not linked to your Stack account. PostHog does not create a profile for you, and screen recording is off. [CONFIRM: 5. PostHog is set to discard IP addresses]",
+        "PostHog keeps events for up to [CONFIRM: 5. analytics retention on Stack’s PostHog plan; 1 year on the free plan]. Because they are not linked to you, we cannot find or delete a particular person’s events.",
       ],
     },
     {
@@ -194,9 +201,7 @@ export const PRIVACY: LegalDocument = {
       id: "share-links",
       title: "Shared routine links",
       body: [
-        "When you share a routine as a link, Stack uploads the routine’s name, workout names, exercise names and any custom exercises to Stack’s routine server, which creates a link at liftwithstack.com/r/…. The link does not include your name or account. **Anyone who has the link can see the routine.** Links do not expire and are not connected to your account, so deleting your account does not remove them.",
-        `If you want a link taken down, contact us at ${CONTACT} with the link.`,
-        "[CONFIRM: a takedown process for routine links exists]",
+        "When you share a routine as a link, Stack uploads the routine’s name, workout names, exercise names and any custom exercises to Stack’s routine server, which creates a link at liftwithstack.com/r/…. The link does not include your name or account. **Anyone who has the link can see the routine.** Links do not expire, are not connected to your account and can’t currently be removed, so deleting your account does not remove them. Share a routine as a link only if you’re happy for anyone with the link to see it.",
       ],
     },
     {
@@ -210,7 +215,7 @@ export const PRIVACY: LegalDocument = {
       id: "website",
       title: "Our website",
       body: [
-        "liftwithstack.com is hosted by Vercel and uses no cookies, analytics or forms. Vercel keeps standard server logs (such as IP address, time and page requested) to run and protect the site. [CONFIRM: website log retention (depends on the Vercel plan)]",
+        "liftwithstack.com is hosted by Vercel and uses no cookies, analytics or forms. Vercel keeps standard server logs (such as IP address, time and page requested) to run and protect the site, for the periods set out in Vercel’s privacy policy.",
         "The demonstration video on the home page loads from YouTube only when you press play.",
       ],
     },
@@ -218,7 +223,7 @@ export const PRIVACY: LegalDocument = {
       id: "providers",
       title: "Service providers and where data is processed",
       body: [
-        "We use these providers to run Stack. They process data on our behalf, for the purposes in this policy. [CONFIRM: data processing agreements are in place with each]",
+        "We use these providers to run Stack. They process data on our behalf, for the purposes in this policy.",
         { table: {
           head: ["Provider", "What for", "Where"],
           rows: [
@@ -239,7 +244,7 @@ export const PRIVACY: LegalDocument = {
       id: "transfers",
       title: "International transfers",
       body: [
-        "Your data may be processed in countries other than yours, including India, Singapore, the United States and the EU, and, for AI features, other countries where the AI hosting providers run. [CONFIRM: transfer safeguards (for example standard contractual clauses) relied on for each provider]",
+        "Your data may be processed in countries other than yours, including India, Singapore, the United States and the EU, and, for AI features, other countries where the AI hosting providers run.",
       ],
     },
     {
@@ -260,10 +265,10 @@ export const PRIVACY: LegalDocument = {
           ["A restriction on an account’s Circle access", "While it applies; deleted 180 days after it is lifted, or when the account is deleted"],
           ["Record of content removed after a report", "Until the account that shared it is deleted"],
           ["Apple token during account deletion", "Until revoked, about two days at most"],
-          ["Record that an account was deleted", "Account ID, the sign-in service’s user IDs, dates and the Apple revocation result only, kept so a deleted account stays deleted if we restore our systems [CONFIRM: retention period]"],
-          ["Shared routine links", "Indefinitely, unless taken down on request"],
-          ["Usage analytics", "[CONFIRM: analytics retention]"],
-          ["Server logs", "Stack’s servers (Railway): up to 90 days. Website (Vercel): [CONFIRM: website log retention]"],
+          ["Record that an account was deleted", "Account ID, the sign-in service’s user IDs, dates and the Apple revocation result only, kept so a deleted account stays deleted if we restore our systems"],
+          ["Shared routine links", "Indefinitely"],
+          ["Usage analytics", "[CONFIRM: 5. analytics retention on Stack’s PostHog plan; 1 year on the free plan]"],
+          ["Server logs", "Stack’s servers (Railway): up to 90 days. Website (Vercel): as set out in Vercel’s privacy policy"],
         ],
       } }],
     },
@@ -291,7 +296,6 @@ export const PRIVACY: LegalDocument = {
       body: [
         "In the app you can: use Stack without an account; turn Cloud Sync, Moments backup and each Circle sharing category on or off; withdraw AI consent; turn off analytics; export your history; and delete your account and your data.",
         `Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal information, to object to or restrict some processing, and to withdraw consent. To make a request, contact ${CONTACT}. We may need to confirm the request comes from you, for example by asking you to send it while signed in. You can also complain to your local data protection authority.`,
-        "[CONFIRM: legal bases relied on for each purpose (for example contract for the account and Cloud Sync, consent for AI features, legitimate interests for analytics and security), and any state-specific (US) or country-specific wording required]",
         "We do not sell your personal information or share it for cross-context behavioural advertising, and Stack does not track you across other companies’ apps or websites.",
       ],
     },
@@ -299,7 +303,7 @@ export const PRIVACY: LegalDocument = {
       id: "children",
       title: "Children",
       body: [
-        "Stack is not meant for children under [CONFIRM: minimum age], and we do not knowingly collect their personal information. If you believe a child has given us information, contact us and we will delete it.",
+        `Stack is not meant for children under ${AGE}, and we do not knowingly collect their personal information. If you believe a child has given us information, contact us and we will delete it.`,
       ],
     },
     {
@@ -313,7 +317,7 @@ export const PRIVACY: LegalDocument = {
       id: "contact",
       title: "Contact",
       body: [
-        `${OPERATOR}, ${ADDRESS}. Email: ${CONTACT}. For help with the app, see [Support](/support).`,
+        `${OPERATOR_NAME}. Email: ${CONTACT}. For help with the app, see [Support](/support).`,
       ],
     },
   ],
@@ -327,7 +331,7 @@ export const TERMS: LegalDocument = {
   description: "The terms for using Stack, including Circle’s rules, AI features, and how accounts are ended.",
   updated: TERMS_VERSION,
   lead: [
-    `These terms are an agreement between you and ${OPERATOR} (“Stack”, “we”, “us”) for the Stack (liftwithstack.com) iPhone app, its online features and liftwithstack.com. By using Stack you agree to them. If you don’t agree, don’t use Stack.`,
+    `These terms are an agreement between you and ${OPERATOR_NAME} (“Stack”, “we”, “us”) for the Stack (liftwithstack.com) iPhone app, its online features and liftwithstack.com. By using Stack you agree to them. If you don’t agree, don’t use Stack.`,
     "Our [Privacy Policy](/privacy) explains how we handle your information.",
   ],
   sections: [
@@ -335,7 +339,7 @@ export const TERMS: LegalDocument = {
       id: "eligibility",
       title: "Who can use Stack",
       body: [
-        "You must be at least [CONFIRM: minimum age] years old to use Stack, and old enough to agree to these terms where you live. If you use Stack on behalf of someone else, you confirm you’re allowed to.",
+        `You must be at least ${AGE} years old to use Stack, and old enough to agree to these terms where you live. If you use Stack on behalf of someone else, you confirm you’re allowed to.`,
       ],
     },
     {
@@ -461,14 +465,14 @@ export const TERMS: LegalDocument = {
       id: "liability",
       title: "Limitation of liability",
       body: [
-        "To the extent the law allows, Stack is not liable for indirect or consequential losses, lost data or lost profits, or for injury from training. Our total liability for any claim relating to Stack is limited to the greater of the amount you paid us in the 12 months before the claim and [CONFIRM: liability cap amount]. Nothing limits liability for death or personal injury caused by our negligence, for fraud, or anything else that cannot be limited by law. [CONFIRM: lawyer review of this section for the governing law]",
+        "To the extent the law allows, Stack is not liable for indirect or consequential losses, lost data or lost profits, or for injury from training. Nothing limits liability for death or personal injury caused by our negligence, for fraud, or anything else that cannot be limited by law.",
       ],
     },
     {
       id: "law",
       title: "Governing law and disputes",
       body: [
-        "These terms are governed by the laws of [CONFIRM: governing law], and disputes will be handled by the courts of [CONFIRM: courts / venue], unless the law where you live gives you the right to bring a claim in your local courts.",
+        "If you have a problem with Stack, contact us first and we will try to resolve it. Nothing in these terms takes away rights you have under the law where you live, including the right to bring a claim in your local courts.",
       ],
     },
     {
@@ -482,7 +486,7 @@ export const TERMS: LegalDocument = {
       id: "contact",
       title: "Contact",
       body: [
-        `${OPERATOR}, ${ADDRESS}. Email: ${CONTACT}. Help with the app: [Support](/support).`,
+        `${OPERATOR_NAME}. Email: ${CONTACT}. Help with the app: [Support](/support).`,
       ],
     },
   ],
@@ -504,7 +508,7 @@ export const SUPPORT: LegalDocument = {
       title: "Get help",
       body: [
         `Email ${CONTACT}. Tell us what happened and which iPhone and iOS version you use. Please don’t send passwords, API keys or photos of other people.`,
-        "[CONFIRM: support response time]",
+        "We aim to reply within 7 days.",
       ],
     },
     {
