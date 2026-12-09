@@ -237,9 +237,18 @@ test("privacy, terms and support are server-rendered, linked from the footer and
     }
   }
   const support = (await (await render("/support")).text()).replace(/<[^>]+>/g, "");
-  for (const heading of ["Report someone in Circle", "Delete your account", "AI features", "Data requests"]) assert.ok(support.includes(heading), heading);
+  for (const heading of ["Free trial and subscription", "Report someone in Circle", "Delete your account", "AI features", "Data requests"]) assert.ok(support.includes(heading), heading);
+  // Apple reads these on the support page: a way to reach a person, and how to cancel.
+  assert.match(support, /wik@liftwithstack\.com/);
+  assert.match(support, /Manage subscription/);
   const terms = (await (await render("/terms")).text()).replace(/<[^>]+>/g, "");
   assert.match(terms, /zero tolerance for objectionable content and abusive users/);
+  // What App Review guideline 3.1.2 asks the terms of an auto-renewable subscription to say.
+  for (const fact of [/renews automatically/, /at least 24 hours before the current period ends/, /nothing is charged when it ends/i, /does not cancel a subscription/, /reportaproblem\.apple\.com/]) assert.match(terms, fact);
+  const privacy = (await (await render("/privacy")).text()).replace(/<[^>]+>/g, "");
+  for (const fact of [/RevenueCat/, /never receives your card, bank or billing details/, /does not cancel a subscription with Apple/]) assert.match(privacy, fact);
+  // No price is written on these pages: the app shows Apple's.
+  for (const text of [support, terms, privacy]) assert.doesNotMatch(text, /[₹€£]\s?\d|\$\d+\.\d\d|\bRs\.?\s?\d/);
   const home = await (await render()).text();
   for (const path of Object.keys(pages)) assert.match(home, new RegExp(`<footer[\\s\\S]*href="${path}"`));
   const sitemap = await (await render("/sitemap.xml")).text();

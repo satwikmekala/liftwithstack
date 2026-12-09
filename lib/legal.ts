@@ -12,20 +12,26 @@
  * LEGAL_IS_DRAFT shows the "Draft — not yet in effect" notice on all three pages. Flip it to false only
  * once every [CONFIRM: …] is replaced and the documents are approved.
  *
- * Beta edition (2026-12-01): only facts established from the code, the dashboards or wik's answers.
+ * Stack 1.0 edition (2026-12-09): only facts established from the code, the dashboards or wik's answers.
  * Anything still open (lawyer review, postal address, governing law, liability cap, DPAs, transfer
- * safeguards) is left out rather than guessed. Five answers remain, numbered as in the release
- * questionnaire: OPERATOR (1), SUPPORT_EMAIL (2), MINIMUM_AGE (3), OpenRouter logging (4), PostHog (5).
+ * safeguards) is left out rather than guessed. Answered 9 Dec 2026 by wik: the operator is an individual
+ * (wik himself, no company yet) and the support address is wik@liftwithstack.com. Three answers remain,
+ * numbered as in the release questionnaire: MINIMUM_AGE (3), OpenRouter logging (4), PostHog (5).
+ *
+ * Subscriptions (Stack 1.0): the trial, plans and RevenueCat are described from docs/subscriptions.md and
+ * the billing migrations in the app repo. No price is written here: the app shows Apple's price.
+ * Not described because they are switched off in production: Circle messages and photo captions
+ * (CIRCLE_TALK_ENABLED, MOMENT_CAPTIONS_ENABLED). Add them here before either switch is turned on.
  */
 
 export const LEGAL_IS_DRAFT = true;
 
 /** The last material change to each document (YYYY-MM-DD). Matches constants/legal.ts in the app. */
-export const PRIVACY_POLICY_VERSION = "2026-12-01";
-export const TERMS_VERSION = "2026-12-01";
-export const SUPPORT_UPDATED = "2026-12-01";
+export const PRIVACY_POLICY_VERSION = "2026-12-09";
+export const TERMS_VERSION = "2026-12-09";
+export const SUPPORT_UPDATED = "2026-12-09";
 
-/** Set once the mailbox is verified to receive and be read. Until then the pages show a placeholder. */
+/** wik, 9 Dec 2026. The mailbox must receive and be read before the pages go live. */
 export const SUPPORT_EMAIL: string | null = "wik@liftwithstack.com";
 
 export const DRAFT_NOTICE = "Draft — not yet in effect. Highlighted items are still being confirmed.";
@@ -52,8 +58,8 @@ export type LegalDocument = {
 };
 
 const CONTACT = SUPPORT_EMAIL ? `[${SUPPORT_EMAIL}](mailto:${SUPPORT_EMAIL})` : "[CONFIRM: 2. support email]";
-/** Question 1: the name shown as Stack's operator (a person or a company). */
-const OPERATOR: string | null = null;
+/** Question 1: the name shown as Stack's operator. An individual for now (wik, 9 Dec 2026); no company is registered. */
+const OPERATOR: string | null = "Satwik Mekala";
 /** Question 3: the minimum age, 13 or 16. */
 const MINIMUM_AGE: number | null = null;
 const OPERATOR_NAME = OPERATOR ?? "[CONFIRM: 1. operator name]";
@@ -67,7 +73,7 @@ export const PRIVACY: LegalDocument = {
   description: "What Stack collects, why, where it is processed, how long it is kept, and how to delete it.",
   updated: PRIVACY_POLICY_VERSION,
   lead: [
-    `Stack (liftwithstack.com) is an iPhone app for strength training. This policy explains what information Stack handles, why, who helps us process it, how long we keep it and the choices you have. “Stack”, “we” and “us” mean ${OPERATOR_NAME}, the operator of the app and of liftwithstack.com.`,
+    `Stack (liftwithstack.com) is an iPhone app for strength training. This policy explains what information Stack handles, why, who helps us process it, how long we keep it and the choices you have. “Stack”, “we” and “us” mean ${OPERATOR_NAME}, the individual developer who makes and runs the app and liftwithstack.com.`,
     "Stack is built to work on your iPhone first. You can log workouts without an account, and most of your training never leaves your iPhone unless you turn on a feature that needs it. Each section below says which features send data and when.",
   ],
   sections: [
@@ -79,6 +85,7 @@ export const PRIVACY: LegalDocument = {
         "If you sign in (with Apple or Google), Stack keeps a small account record. Cloud Sync, Moments backup and Circle send data to Stack’s servers only when you turn them on.",
         "AI features send the text or summaries they need to an AI provider, only after you allow it in the app. You can withdraw that at any time.",
         "Usage analytics are not linked to your account, name or email, and you can turn them off.",
+        "If you subscribe, Apple takes the payment. Stack sees whether your subscription is active, never your card details.",
         "Stack shows no ads, contains no advertising or tracking code, and does not sell your personal information.",
         "You can delete your account in the app. We delete what we hold for it within 7 days.",
       ] }],
@@ -87,7 +94,7 @@ export const PRIVACY: LegalDocument = {
       id: "who",
       title: "Who is responsible",
       body: [
-        `${OPERATOR_NAME} is responsible for the personal information described here. Contact: ${CONTACT}.`,
+        `Stack is made and run by one person, ${OPERATOR_NAME}, not by a company. ${OPERATOR_NAME} is responsible for the personal information described here. Contact: ${CONTACT}.`,
       ],
     },
     {
@@ -104,7 +111,7 @@ export const PRIVACY: LegalDocument = {
       id: "account",
       title: "Your Stack account",
       body: [
-        "An account is optional. You need one for Cloud Sync, Moments backup and Circle. You sign in with Apple or Google; Stack has no passwords.",
+        "An account is optional. You need one for Cloud Sync, Moments backup and Circle; the free trial and a subscription work without one. You sign in with Apple or Google; Stack has no passwords.",
         "**What we receive:** a sign-in token from Apple or Google that contains a stable ID for you at that provider and an email address. With Sign in with Apple you can choose to hide your email, in which case Apple gives us a private relay address. Google’s token can also include your name and profile picture address.",
         "**What we keep:** our sign-in service (Supabase Auth) stores the email address, the provider name and provider ID, and the other details in the token (for Google, this can include your name and profile picture address); when you signed in; and, for each sign-in, the IP address and the device or app details (user agent) it came from. Supabase also keeps a security log of sign-in events, which includes IP addresses, in its own log storage for a short time (1 day on Stack’s current Supabase plan); it expires on its own rather than with account deletion. Stack’s own account records hold a random account ID, the provider name and provider ID, a random ID for each iPhone you sign in on, and records of sign-ins and account events. Stack’s own account records do not hold your email or name.",
         "**Why:** to create your account, sign you in, keep your account secure, and stop the same sign-in being used twice. Stack never merges two accounts because their emails match.",
@@ -140,7 +147,7 @@ export const PRIVACY: LegalDocument = {
         "**What friends see:** your display name and handle always, and your profile picture if you add one. Your Stack and your current week are on by default, and you can turn them off. Your past weeks, weights and reps, photos, routines and a gym playlist link are shared only if you turn them on. When you set up your Circle page, Stack suggests turning on your past weeks, Automatically share workouts, weights and reps, and photos; nothing is shared until you confirm on your page, and you can change each one later in Sharing settings.",
         "**Workouts, one at a time:** each workout is shared or private. When you save a workout, a Share to Circle switch starts from your Automatically share workouts setting, and you choose for that workout. You can change it later from the workout in My Stack (Share to Circle or Make Workout Private). A shared workout shows friends its date, name and exercises, plus its weights and reps if that is on. Which workouts you chose to share is kept on your iPhone. Notes and unfinished workouts are never shared. When you make a workout private or turn a category off, what was shared for it is deleted.",
         "**Profile picture (optional):** you can add one from Your page in Circle by taking a photo or choosing one. Stack crops it square and sends a new small copy (512 × 512 pixels) without location or other camera details to Stack’s cloud storage. It is shown to you, your friends, and someone you have a pending friend request with, through links that expire after a few minutes; never to someone you blocked or who blocked you, or to someone who only looked up your handle or opened your invite. When you replace or remove it, the old picture is deleted from our storage within about 10 minutes.",
-        "**What we store:** your handle and display name; your profile picture, if you add one; your sharing settings; invitations (we store a scrambled form of the invite code, never the code itself; invites expire after 7 days); friend requests, friendships and blocks; what you chose to share; nudges (you can only send fixed phrases, not free text) and bolts (reactions); and the date and time of each.",
+        "**What we store:** your handle and display name; your profile picture, if you add one; your sharing settings; invitations (we store a scrambled form of the invite code, never the code itself; invites expire after 7 days); friend requests, friendships and blocks; what you chose to share; nudges (a fixed phrase, or up to 80 characters you write yourself, checked against a short list of words Circle doesn’t allow) and bolts (reactions); and the date and time of each.",
         "**Why:** to run Circle and show your friends what you chose to share.",
         "A previous handle is held for 30 days after you change it, so nobody else can take it straight away.",
       ],
@@ -149,10 +156,23 @@ export const PRIVACY: LegalDocument = {
       id: "reports",
       title: "Reports, blocking and moderation",
       body: [
-        "You can report a person, a photo, a workout or a Circle page, and block anyone. A report stores who reported whom, what kind of thing was reported, the reason you picked, an optional note of up to 300 characters, and a small record of what was reported (the handle, display name and a reference to the photo or workout, or to the person’s profile picture when a person is reported) so we can review it.",
+        "You can report a person, a photo, a workout, a Circle page or a nudge you received, and block anyone. A report stores who reported whom, what kind of thing was reported, the reason you picked, an optional note of up to 300 characters, and a small record of what was reported (the handle, display name and a reference to the photo or workout, the words of the nudge, or the person’s profile picture when a person is reported) so we can review it. A nudge you report disappears from your Circle at once.",
         "We review reports to keep Circle safe and to enforce the Terms of Use. We may hide content, remove a profile picture, and restrict an account’s access to Circle. A restricted account’s profile picture is hidden. The person you report is not told who reported them. Stack may send its team an alert that a new report arrived; the alert contains no names or content.",
-        "To keep reporting possible after someone leaves your circle, we note who has seen whom in Circle (an ended friendship, an opened invite, a handle you looked up) for 180 days. We also keep the date you agreed to the Circle rules and which version you agreed to, a record of content we removed so it can’t be shared again, and any restriction on an account. Handles, display names, workout names and page names are checked against a short list of words Circle doesn’t allow.",
+        "To keep reporting possible after someone leaves your circle, we note who has seen whom in Circle (an ended friendship, an opened invite, a handle you looked up) for 180 days. We also keep the date you agreed to the Circle rules and which version you agreed to, a record of content we removed so it can’t be shared again, and any restriction on an account. Handles, display names, workout names, page names and nudges you write are checked against a short list of words Circle doesn’t allow.",
         "Resolved reports are deleted 180 days after they are resolved. If you delete your account, reports you made are kept without the link to you, and reports about you are closed: the link to you, the record of what was reported and the notes are cleared, and only a reference to the reported photo or workout stays until the report is deleted 180 days after it closed.",
+      ],
+    },
+    {
+      id: "subscription",
+      title: "Free trial and subscription",
+      body: [
+        "Stack on the App Store includes a free trial and an optional subscription. Beta test builds from TestFlight may include neither; they sell nothing.",
+        "**Free trial:** your 14 days of full access start when you finish your first workout. Stack keeps the date the trial started on your iPhone, in the iPhone’s Keychain, which iOS can keep after the app is deleted so the trial isn’t restarted by reinstalling. If you are signed in, the same date is kept with your Stack account. Starting the trial needs no payment details and nothing is charged when it ends.",
+        "**Buying a subscription:** Apple sells and bills the subscription through your Apple Account. Stack never receives your card, bank or billing details.",
+        "**What Stack receives:** Stack uses RevenueCat, a subscription service, to read your purchase status from Apple. RevenueCat and Stack’s servers hold which plan you bought, when it started and when it renews or ends, whether it will renew, whether there is a billing problem, cancellation or refund, and Apple’s identifiers for the purchase. This is linked to your Stack account ID if you are signed in, and otherwise to a random ID made for this copy of the app. RevenueCat’s code in the app also sends app and device details such as app version, iOS version and language, and RevenueCat sees your IP address when the app connects to it.",
+        "**Why:** to open Stack while your subscription is active, to restore it on another iPhone or after reinstalling, and to handle renewals, cancellations and refunds correctly.",
+        "Stack’s servers keep a log of subscription events (IDs, type, time and result; no price and no email) for 90 days.",
+        "Deleting your Stack account deletes its subscription record from Stack’s servers and asks RevenueCat to delete its record of you. **It does not cancel a subscription with Apple.** Cancel in iPhone Settings → your name → Subscriptions, or in Stack: Settings → Subscription → Manage subscription. Apple keeps its own purchase records under Apple’s privacy policy.",
       ],
     },
     {
@@ -194,7 +214,7 @@ export const PRIVACY: LegalDocument = {
       id: "imports",
       title: "Importing from Hevy",
       body: [
-        "If you import with a Hevy API key, your iPhone connects to Hevy directly with the key you paste. The key is used only for that import, is not saved, and is never sent to Stack’s servers. If you import a Hevy export file, it is read on your iPhone. Imported workouts are then stored like any other workout.",
+        "You import from Hevy with an export file you download from Hevy yourself. Stack reads the file on your iPhone; it is not sent to Stack’s servers, and Stack does not connect to your Hevy account. Imported workouts are then stored like any other workout.",
       ],
     },
     {
@@ -231,13 +251,14 @@ export const PRIVACY: LegalDocument = {
             ["Railway", "Stack’s API servers", "Singapore"],
             ["Railway", "Routine import, Highlights, shared routine links", "United States (West)"],
             ["OpenRouter and the AI model provider (currently Google and DeepSeek models)", "AI features, after you allow them", "OpenRouter: United States. Gemini: Google’s locations. DeepSeek: wherever the hosting provider OpenRouter chooses runs, in the United States or other countries"],
+            ["RevenueCat", "Subscription status", "United States"],
             ["PostHog", "Usage analytics", "European Union (Germany)"],
-            ["Apple", "Sign in with Apple, app distribution, crash reports you allow", "Apple’s locations"],
+            ["Apple", "Sign in with Apple, app distribution, subscription payments, crash reports you allow", "Apple’s locations"],
             ["Google", "Google sign-in; YouTube form videos", "Google’s locations"],
             ["Vercel", "Hosting liftwithstack.com", "Vercel’s global network (Vercel is based in the United States)"],
           ],
         } },
-        "Hevy and Spotify receive data only when you use them directly: Hevy when you import with your own key, Spotify when you open a playlist link.",
+        "Spotify receives data only when you open a playlist link. Apple handles subscription payments under its own privacy policy.",
       ],
     },
     {
@@ -260,12 +281,16 @@ export const PRIVACY: LegalDocument = {
           ["Profile picture", "Until you replace or remove it, choose Stop sharing from this iPhone on Your page, or delete your account; then deleted from storage within about 10 minutes (account deletion: within 7 days)"],
           ["Old handle", "30 days after you change it"],
           ["Circle invites", "Expire after 7 days; deleted 30 days after that"],
+          ["Nudges", "Shown for 24 hours; deleted within 3 days"],
           ["Reports", "180 days after they are resolved"],
           ["Who has seen whom in Circle (for reporting only)", "180 days"],
           ["A restriction on an account’s Circle access", "While it applies; deleted 180 days after it is lifted, or when the account is deleted"],
           ["Record of content removed after a report", "Until the account that shared it is deleted"],
           ["Apple token during account deletion", "Until revoked, about two days at most"],
           ["Record that an account was deleted", "Account ID, the sign-in service’s user IDs, dates and the Apple revocation result only, kept so a deleted account stays deleted if we restore our systems"],
+          ["Free trial start date", "On your iPhone until you erase it (it can stay after the app is deleted); with your account until you delete the account"],
+          ["Subscription status", "On Stack’s servers and at RevenueCat until you delete your account"],
+          ["Subscription event log", "90 days"],
           ["Shared routine links", "Indefinitely"],
           ["Usage analytics", "[CONFIRM: 5. analytics retention on Stack’s PostHog plan; 1 year on the free plan]"],
           ["Server logs", "Stack’s servers (Railway): up to 90 days. Website (Vercel): as set out in Vercel’s privacy policy"],
@@ -277,8 +302,8 @@ export const PRIVACY: LegalDocument = {
       title: "Deleting your account and data",
       body: [
         "**Delete your account:** in Stack, go to Settings → Account → Delete account. You’ll be asked to sign in again first. Deletion is permanent.",
-        "Your account stops working at once. Within 7 days (usually within an hour) we delete your account and sign-in records, Cloud Sync copies and checkpoints, your Circle profile and profile picture, friends, requests, nudges, bolts and what you shared, and photos you backed up. If you signed in with Apple, we also revoke Stack’s access to your Apple ID. We keep a record of the account ID, the sign-in service’s user IDs, the dates and whether Apple confirmed the revocation, with no name, email or content, so the account stays deleted if we ever restore our systems. Reports you made and reports about you are kept for up to 180 days as described under Reports, blocking and moderation.",
-        "Not covered by account deletion: usage analytics (not linked to you), shared routine links (not linked to your account), and AI request metadata held by OpenRouter.",
+        "Your account stops working at once. Within 7 days (usually within an hour) we delete your account and sign-in records, Cloud Sync copies and checkpoints, your Circle profile and profile picture, friends, requests, nudges, bolts and what you shared, photos you backed up, and your subscription record (we also ask RevenueCat to delete its record of you). If you signed in with Apple, we also revoke Stack’s access to your Apple ID. We keep a record of the account ID, the sign-in service’s user IDs, the dates and whether Apple confirmed the revocation, with no name, email or content, so the account stays deleted if we ever restore our systems. Reports you made and reports about you are kept for up to 180 days as described under Reports, blocking and moderation.",
+        "Not covered by account deletion: usage analytics (not linked to you), shared routine links (not linked to your account), AI request metadata held by OpenRouter, and a subscription with Apple, which you cancel in iPhone Settings → your name → Subscriptions.",
         "Workouts and photos on your iPhone are not deleted with your account. Remove them with Settings → Manage data → Delete all data.",
         `You can also ask us to delete your data by contacting ${CONTACT}.`,
       ],
@@ -294,7 +319,7 @@ export const PRIVACY: LegalDocument = {
       id: "rights",
       title: "Your choices and rights",
       body: [
-        "In the app you can: use Stack without an account; turn Cloud Sync, Moments backup and each Circle sharing category on or off; withdraw AI consent; turn off analytics; export your history; and delete your account and your data.",
+        "In the app you can: use Stack without an account; manage or cancel a subscription; turn Cloud Sync, Moments backup and each Circle sharing category on or off; withdraw AI consent; turn off analytics; export your history; and delete your account and your data.",
         `Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal information, to object to or restrict some processing, and to withdraw consent. To make a request, contact ${CONTACT}. We may need to confirm the request comes from you, for example by asking you to send it while signed in. You can also complain to your local data protection authority.`,
         "We do not sell your personal information or share it for cross-context behavioural advertising, and Stack does not track you across other companies’ apps or websites.",
       ],
@@ -328,10 +353,10 @@ export const TERMS: LegalDocument = {
   eyebrow: "TERMS OF USE",
   h1: "Terms of Use",
   title: "Terms of Use — Stack (liftwithstack.com)",
-  description: "The terms for using Stack, including Circle’s rules, AI features, and how accounts are ended.",
+  description: "The terms for using Stack, including the free trial and subscription, Circle’s rules, AI features, and how accounts are ended.",
   updated: TERMS_VERSION,
   lead: [
-    `These terms are an agreement between you and ${OPERATOR_NAME} (“Stack”, “we”, “us”) for the Stack (liftwithstack.com) iPhone app, its online features and liftwithstack.com. By using Stack you agree to them. If you don’t agree, don’t use Stack.`,
+    `These terms are an agreement between you and ${OPERATOR_NAME}, the individual developer who makes and runs Stack (“Stack”, “we”, “us”), for the Stack (liftwithstack.com) iPhone app, its online features and liftwithstack.com. By using Stack you agree to them. If you don’t agree, don’t use Stack.`,
     "Our [Privacy Policy](/privacy) explains how we handle your information.",
   ],
   sections: [
@@ -346,7 +371,7 @@ export const TERMS: LegalDocument = {
       id: "account",
       title: "Your account",
       body: [
-        "You can use Stack without an account. Cloud Sync, Moments backup and Circle need one, created with Sign in with Apple or Google. Keep access to that sign-in secure; you’re responsible for what happens in your account. Tell us if you think someone else is using it.",
+        "You can use Stack without an account, including the free trial and a subscription. Cloud Sync, Moments backup and Circle need one, created with Sign in with Apple or Google. Keep access to that sign-in secure; you’re responsible for what happens in your account. Tell us if you think someone else is using it.",
       ],
     },
     {
@@ -384,7 +409,7 @@ export const TERMS: LegalDocument = {
       id: "reporting",
       title: "Reporting and moderation",
       body: [
-        "You can report a person, photo, workout or Circle page from the “…” menu where it appears, and block anyone. See [Support](/support#report) for the steps. We review reports and remove content or suspend accounts that break the Circle rules.",
+        "You can report a person, photo, workout, Circle page or a nudge you received from the “…” menu where it appears, and block anyone. See [Support](/support#report) for the steps. We review reports and remove content or suspend accounts that break the Circle rules.",
         "We may review reported content, hide or remove content, restrict an account’s access to Circle, or suspend or end an account, with or without notice, when we reasonably believe it breaks these terms or the law, or puts someone at risk. We may keep records of reports as described in the Privacy Policy. If you think we made a mistake, contact us.",
       ],
     },
@@ -422,7 +447,7 @@ export const TERMS: LegalDocument = {
       id: "third-party",
       title: "Other services",
       body: [
-        "Stack works with services run by others: Apple and Google for sign-in, YouTube for videos, Hevy for imports, Spotify for playlist links, and the providers named in the Privacy Policy. Their own terms apply to your use of them, and we are not responsible for them.",
+        "Stack works with services run by others: Apple and Google for sign-in, Apple for subscription payments, YouTube for videos, Spotify for playlist links, and the providers named in the Privacy Policy. Stack can read an export file from Hevy but is not connected to Hevy. Their own terms apply to your use of them, and we are not responsible for them.",
       ],
     },
     {
@@ -433,17 +458,29 @@ export const TERMS: LegalDocument = {
       ],
     },
     {
-      id: "paid",
-      title: "Paid features",
+      id: "subscriptions",
+      title: "Free trial and subscription",
       body: [
-        "Stack has no paid features today. If we add any, their terms will be shown before you buy, and purchases will be handled by Apple.",
+        "This section applies to Stack from the App Store. Beta test builds from TestFlight may include neither a trial nor a subscription; they sell nothing.",
+        "**Free trial.** You get 14 days of full access. The trial starts when you finish your first workout, not when you install Stack. You don’t give payment details to start it, and **nothing is charged when it ends**. It is Stack’s own trial, not an App Store introductory offer, and it is meant to be used once per person.",
+        "**After the trial.** Starting a new workout needs a subscription. Everything you have logged stays yours and stays open without one: your history, Progress, My Stack, routines, Circle, export, and deleting your data or account. A workout you started before your access ended can be finished and saved.",
+        "**Plans and price.** Stack offers a monthly and an annual subscription. The price, in your currency and including any tax Apple collects, is shown in the app before you buy. A subscription gives full access to Stack for as long as it is active.",
+        "**Payment and automatic renewal.** Payment is charged to your Apple Account when you confirm the purchase. The subscription renews automatically for the same period at the then-current price unless you cancel at least 24 hours before the current period ends. Your Apple Account is charged for the renewal within the 24 hours before the period ends.",
+        "**Subscribing during the trial.** You don’t need to subscribe during your trial. If you choose to, from Settings → Subscription, billing starts that day and the free days you had left end.",
+        "**Cancelling.** Cancel any time in iPhone Settings → your name → Subscriptions, or in Stack: Settings → Subscription → Manage subscription. You keep access until the end of the period you paid for. Deleting the app or your Stack account does **not** cancel a subscription.",
+        "**Refunds.** Apple handles payments and refunds under its own policies. Ask for a refund at [reportaproblem.apple.com](https://reportaproblem.apple.com). Stack can’t issue refunds for App Store purchases.",
+        "**Restoring a purchase.** On a new iPhone or after reinstalling, sign in to the same Stack account if you used one, or tap Restore purchases in Settings → Subscription. A purchase belongs to the Apple Account that paid for it and unlocks Stack for one person: restoring it under a different Stack account moves it to that account.",
+        "**If a payment fails.** Apple may retry the payment for a time. Access ends if the payment isn’t completed.",
+        "**Price changes.** If the price of your subscription goes up, Apple tells you in advance and, where the law requires it, asks you to agree first. If you don’t agree, the subscription ends at the end of the period you paid for.",
+        "**Changes.** We may change what Stack includes or stop offering subscriptions. If we stop, we will tell you in the app and your subscription will not renew.",
+        "How subscription information is handled is in the [Privacy Policy](/privacy#subscription).",
       ],
     },
     {
       id: "ending",
       title: "Ending your use, and deleting your account",
       body: [
-        "You can stop using Stack at any time. You can delete your account in Settings → Account → Delete account; the [Privacy Policy](/privacy#delete) explains what is deleted and when. Data on your iPhone stays until you remove it.",
+        "You can stop using Stack at any time. You can delete your account in Settings → Account → Delete account; the [Privacy Policy](/privacy#delete) explains what is deleted and when. Data on your iPhone stays until you remove it. If you have a subscription, cancel it with Apple as well; deleting your account does not cancel it.",
         "We may suspend or end your access to online features if you break these terms, if the law requires it, or if we stop offering a feature. Where reasonable, we will tell you first and give you a chance to export your data.",
       ],
     },
@@ -451,7 +488,7 @@ export const TERMS: LegalDocument = {
       id: "changes-to-stack",
       title: "Changes to Stack",
       body: [
-        "Stack is being developed and some features are in beta. We may add, change or remove features. We try to keep your data safe through changes, but please keep your own exports or backups of anything important.",
+        "Stack is being developed and some features are new. We may add, change or remove features. We try to keep your data safe through changes, but please keep your own exports or backups of anything important.",
       ],
     },
     {
@@ -497,10 +534,10 @@ export const SUPPORT: LegalDocument = {
   eyebrow: "SUPPORT",
   h1: "Support",
   title: "Support — Stack (liftwithstack.com)",
-  description: "Get help with Stack: reporting someone in Circle, deleting your account, AI features and data requests.",
+  description: "Get help with Stack: your subscription, reporting someone in Circle, deleting your account, AI features and data requests.",
   updated: SUPPORT_UPDATED,
   lead: [
-    "Help with Stack (liftwithstack.com): how to report someone in Circle, delete your account or data, manage AI features and analytics, and contact us.",
+    "Help with Stack (liftwithstack.com): how to manage a subscription, report someone in Circle, delete your account or data, manage AI features and analytics, and contact us.",
   ],
   sections: [
     {
@@ -512,10 +549,23 @@ export const SUPPORT: LegalDocument = {
       ],
     },
     {
+      id: "subscription",
+      title: "Free trial and subscription",
+      body: [
+        "Your 14-day free trial starts when you finish your first workout. Nothing is charged when it ends. After it, starting a new workout needs a subscription; everything you have logged stays open. See your trial or plan in Settings → Subscription.",
+        "**Subscribe:** Settings → Subscription → Choose a plan. Apple shows the price and takes the payment.",
+        "**Cancel or change plan:** Settings → Subscription → Manage subscription, or iPhone Settings → your name → Subscriptions. You keep access until the end of the period you paid for. Deleting the app or your account does not cancel a subscription.",
+        "**Restore a purchase:** on a new iPhone or after reinstalling, sign in to the same Stack account if you used one, or tap Settings → Subscription → Restore purchases. Use the Apple Account that paid.",
+        "**Refunds:** Apple handles refunds. Ask at [reportaproblem.apple.com](https://reportaproblem.apple.com).",
+        `**Something looks wrong:** in Settings → Subscription, tap Copy support details and send them to ${CONTACT}. They contain no payment details.`,
+        "The full terms are in the [Terms of Use](/terms#subscriptions).",
+      ],
+    },
+    {
       id: "report",
       title: "Report someone in Circle",
       body: [
-        "You can report a person, a photo, a workout or a Circle page. The person isn’t told who reported them.",
+        "You can report a person, a photo, a workout, a Circle page or a nudge you received. The person isn’t told who reported them.",
         { steps: [
           "A person: in Circle, tap your friend, then “…” at the top right → Report. Or Circle → Sharing settings → Your circle → tap the friend → Report.",
           "A photo: open it, then “…” → Report photo. In a photo grid, touch and hold the photo → Report Photo.",
@@ -523,7 +573,7 @@ export const SUPPORT: LegalDocument = {
           "A friend request or invite: the request’s “…” → Report, or Report on the invite screen.",
           "Pick a reason, add a note if you like (up to 300 characters), and send. You can block the person at the same time.",
         ] },
-        "A photo you report disappears from your view straight away. We review reports and remove content or suspend accounts that break the [Circle rules](/terms#circle).",
+        "A photo or nudge you report disappears from your view straight away. We review reports and remove content or suspend accounts that break the [Circle rules](/terms#circle).",
       ],
     },
     {

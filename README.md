@@ -163,7 +163,10 @@ Plain reference pages in the /about frame (`components/legal/LegalDoc.tsx`, `app
   email, minimum age, retention periods). It renders as a highlighted placeholder, never as plain text.
 - `LEGAL_IS_DRAFT` shows "Draft — not yet in effect" on all three pages. Flip it to `false` only when every
   placeholder is replaced; the smoke test then fails if any placeholder is left.
-- `SUPPORT_EMAIL` stays `null` until the mailbox is verified; the pages show a placeholder instead of an address.
+- `SUPPORT_EMAIL` is wik@liftwithstack.com and the operator is an individual (wik, 9 Dec 2026). Three answers are still
+  open: minimum age, OpenRouter logging, PostHog IP and retention.
+- The Terms and Privacy Policy describe the free trial and the subscription (Stack 1.0). No price is written on the
+  pages; a test fails if one appears. Circle messages and photo captions are not described while they are off.
 - The app opens these URLs from `constants/legal.ts` (`LEGAL_URLS`); keep the paths stable.
 
 ## /science: Remember when 10 kg felt heavy?
