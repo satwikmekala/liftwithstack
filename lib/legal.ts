@@ -21,8 +21,10 @@
  *
  * Subscriptions (Stack 1.0): the trial, plans and RevenueCat are described from docs/subscriptions.md and
  * the billing migrations in the app repo. No price is written here: the app shows Apple's price.
- * Not described because they are switched off in production: Circle messages and photo captions
- * (CIRCLE_TALK_ENABLED, MOMENT_CAPTIONS_ENABLED). Add them here before either switch is turned on.
+ * Circle messages and photo captions (wik, 9 Dec 2026: both on in production with the beta) are described
+ * from migrations 20261202120000, 20261203090000 and 20261203120000. A single message can't be reported yet:
+ * the pages say to report or block the person. Change that sentence when report-a-message ships. The line
+ * on a shared workout (stack.social_workout_notes) has no screen in the app and is not described.
  */
 
 export const LEGAL_IS_DRAFT = false;
@@ -137,6 +139,7 @@ export const PRIVACY: LegalDocument = {
         "Moments are photos you take with Stack’s own camera during a workout. Stack asks for camera access to take them, to take a profile picture and to scan Circle invitation codes. It asks for permission to add to your Photos only when you tap Save, and never reads your library. Photos are saved without location or other camera metadata.",
         "**Backup (optional):** if you turn on Back up Moments, your photos are copied to Stack’s cloud storage after each workout. They are private to you.",
         "**Sharing with your Circle (optional):** photos are shared only while both Automatically share workouts and Photos are on in Circle’s Sharing settings. Then the photos from this week’s workouts that you share go to your friends, unless you lock a photo. A shared photo is uploaded to Stack’s cloud storage even if Back up Moments is off. Only your friends in Circle can see it, through links that expire after a few minutes. Locking a photo, making its workout private, or removing a friend stops sharing it with them.",
+        "**Captions:** a line you write under a photo (up to 120 characters) stays on your iPhone unless that photo is shared with your Circle. While it is shared, the caption is stored with the shared photo and shown to the same friends. When the photo stops being shared, or is locked, deleted or removed, the caption goes with it.",
         "**Removing:** “Remove your Moments from Stack Cloud” stops sharing at once and deletes the photos from our storage after 7 days. Photos on your iPhone are not touched.",
       ],
     },
@@ -148,7 +151,8 @@ export const PRIVACY: LegalDocument = {
         "**What friends see:** your display name and handle always, and your profile picture if you add one. Your Stack and your current week are on by default, and you can turn them off. Your past weeks, weights and reps, photos, routines and a gym playlist link are shared only if you turn them on. When you set up your Circle page, Stack suggests turning on your past weeks, Automatically share workouts, weights and reps, and photos; nothing is shared until you confirm on your page, and you can change each one later in Sharing settings.",
         "**Workouts, one at a time:** each workout is shared or private. When you save a workout, a Share to Circle switch starts from your Automatically share workouts setting, and you choose for that workout. You can change it later from the workout in My Stack (Share to Circle or Make Workout Private). A shared workout shows friends its date, name and exercises, plus its weights and reps if that is on. Which workouts you chose to share is kept on your iPhone. Notes and unfinished workouts are never shared. When you make a workout private or turn a category off, what was shared for it is deleted.",
         "**Profile picture (optional):** you can add one from Your page in Circle by taking a photo or choosing one. Stack crops it square and sends a new small copy (512 × 512 pixels) without location or other camera details to Stack’s cloud storage. It is shown to you, your friends, and someone you have a pending friend request with, through links that expire after a few minutes; never to someone you blocked or who blocked you, or to someone who only looked up your handle or opened your invite. When you replace or remove it, the old picture is deleted from our storage within about 10 minutes.",
-        "**What we store:** your handle and display name; your profile picture, if you add one; your sharing settings; invitations (we store a scrambled form of the invite code, never the code itself; invites expire after 7 days); friend requests, friendships and blocks; what you chose to share; nudges (a fixed phrase, or up to 80 characters you write yourself, checked against a short list of words Circle doesn’t allow) and bolts (reactions); and the date and time of each.",
+        "**Messages:** you and a friend can send each other messages in Circle: a ready-made line, or up to 280 characters of your own, which are checked against a short list of words Circle doesn’t allow. A message can be about a workout one of you shared or a nudge between you, or answer an earlier message. No other person in Circle can read them. For each message we store who sent it to whom, the words or the ready-made line, what it is about, when it was sent and when it was read, and a bolt if the person who received it adds one. Messages are shown for 30 days. If you stop being friends or one of you blocks the other, they are hidden from both of you.",
+        "**What we store:** your handle and display name; your profile picture, if you add one; your sharing settings; invitations (we store a scrambled form of the invite code, never the code itself; invites expire after 7 days); friend requests, friendships and blocks; what you chose to share; nudges (a fixed phrase, or up to 80 characters you write yourself, checked against a short list of words Circle doesn’t allow), messages, captions on photos you share, and bolts (reactions); and the date and time of each.",
         "**Why:** to run Circle and show your friends what you chose to share.",
         "A previous handle is held for 30 days after you change it, so nobody else can take it straight away.",
       ],
@@ -157,9 +161,9 @@ export const PRIVACY: LegalDocument = {
       id: "reports",
       title: "Reports, blocking and moderation",
       body: [
-        "You can report a person, a photo, a workout, a Circle page or a nudge you received, and block anyone. A report stores who reported whom, what kind of thing was reported, the reason you picked, an optional note of up to 300 characters, and a small record of what was reported (the handle, display name and a reference to the photo or workout, the words of the nudge, or the person’s profile picture when a person is reported) so we can review it. A nudge you report disappears from your Circle at once.",
+        "You can report a person, a photo, a workout, a Circle page or a nudge you received, and block anyone. A report stores who reported whom, what kind of thing was reported, the reason you picked, an optional note of up to 300 characters, and a small record of what was reported (the handle, display name and a reference to the photo or workout, the words of the nudge, or the person’s profile picture when a person is reported) so we can review it. A nudge you report disappears from your Circle at once. A single message can’t be reported on its own: report or block the person who sent it. A report about a person does not include the words of their messages. Reporting a photo covers its caption.",
         "We review reports to keep Circle safe and to enforce the Terms of Use. We may hide content, remove a profile picture, and restrict an account’s access to Circle. A restricted account’s profile picture is hidden. The person you report is not told who reported them. Stack may send its team an alert that a new report arrived; the alert contains no names or content.",
-        "To keep reporting possible after someone leaves your circle, we note who has seen whom in Circle (an ended friendship, an opened invite, a handle you looked up) for 180 days. We also keep the date you agreed to the Circle rules and which version you agreed to, a record of content we removed so it can’t be shared again, and any restriction on an account. Handles, display names, workout names, page names and nudges you write are checked against a short list of words Circle doesn’t allow.",
+        "To keep reporting possible after someone leaves your circle, we note who has seen whom in Circle (an ended friendship, an opened invite, a handle you looked up) for 180 days. We also keep the date you agreed to the Circle rules and which version you agreed to, a record of content we removed so it can’t be shared again, and any restriction on an account. Handles, display names, workout names, page names, and nudges and messages you write are checked against a short list of words Circle doesn’t allow.",
         "Resolved reports are deleted 180 days after they are resolved. If you delete your account, reports you made are kept without the link to you, and reports about you are closed: the link to you, the record of what was reported and the notes are cleared, and only a reference to the reported photo or workout stays until the report is deleted 180 days after it closed.",
       ],
     },
@@ -283,6 +287,8 @@ export const PRIVACY: LegalDocument = {
           ["Old handle", "30 days after you change it"],
           ["Circle invites", "Expire after 7 days; deleted 30 days after that"],
           ["Nudges", "Shown for 24 hours; deleted within 3 days"],
+          ["Circle messages", "Shown for 30 days. After that, deleted the next time a message is sent between the two of you, or when either of you deletes their account"],
+          ["Photo captions shared in Circle", "Until the photo stops being shared, is locked, deleted or removed, or you delete your account"],
           ["Reports", "180 days after they are resolved"],
           ["Who has seen whom in Circle (for reporting only)", "180 days"],
           ["A restriction on an account’s Circle access", "While it applies; deleted 180 days after it is lifted, or when the account is deleted"],
@@ -303,7 +309,7 @@ export const PRIVACY: LegalDocument = {
       title: "Deleting your account and data",
       body: [
         "**Delete your account:** in Stack, go to Settings → Account → Delete account. You’ll be asked to sign in again first. Deletion is permanent.",
-        "Your account stops working at once. Within 7 days (usually within an hour) we delete your account and sign-in records, Cloud Sync copies and checkpoints, your Circle profile and profile picture, friends, requests, nudges, bolts and what you shared, photos you backed up, and your subscription record (we also ask RevenueCat to delete its record of you). If you signed in with Apple, we also revoke Stack’s access to your Apple ID. We keep a record of the account ID, the sign-in service’s user IDs, the dates and whether Apple confirmed the revocation, with no name, email or content, so the account stays deleted if we ever restore our systems. Reports you made and reports about you are kept for up to 180 days as described under Reports, blocking and moderation.",
+        "Your account stops working at once. Within 7 days (usually within an hour) we delete your account and sign-in records, Cloud Sync copies and checkpoints, your Circle profile and profile picture, friends, requests, nudges, messages (those you sent and those sent to you, so they also leave your friends’ conversations), bolts and what you shared, including captions, photos you backed up, and your subscription record (we also ask RevenueCat to delete its record of you). If you signed in with Apple, we also revoke Stack’s access to your Apple ID. We keep a record of the account ID, the sign-in service’s user IDs, the dates and whether Apple confirmed the revocation, with no name, email or content, so the account stays deleted if we ever restore our systems. Reports you made and reports about you are kept for up to 180 days as described under Reports, blocking and moderation.",
         "Not covered by account deletion: usage analytics (not linked to you), shared routine links (not linked to your account), AI request metadata held by OpenRouter, and a subscription with Apple, which you cancel in iPhone Settings → your name → Subscriptions.",
         "Workouts and photos on your iPhone are not deleted with your account. Remove them with Settings → Manage data → Delete all data.",
         `You can also ask us to delete your data by contacting ${CONTACT}.`,
@@ -313,7 +319,7 @@ export const PRIVACY: LegalDocument = {
       id: "security",
       title: "Security",
       body: [
-        "Data between the app, Stack’s servers and our providers travels over encrypted connections (HTTPS/TLS). Supabase states that it encrypts stored data. Stack’s database is closed to direct access from the app, every request is checked against your account, and shared photos are reached only through links that expire within minutes. Photos and workouts stored on Stack’s servers are not end-to-end encrypted. We open a stored photo only to review a report, to help when you ask us to, or when the law requires it. No system is perfectly secure; if a breach affects you, we will tell you as the law requires.",
+        "Data between the app, Stack’s servers and our providers travels over encrypted connections (HTTPS/TLS). Supabase states that it encrypts stored data. Stack’s database is closed to direct access from the app, every request is checked against your account, and shared photos are reached only through links that expire within minutes. Photos, messages and workouts stored on Stack’s servers are not end-to-end encrypted. We open a stored photo or message only to review a report, to help when you ask us to, or when the law requires it. No system is perfectly secure; if a breach affects you, we will tell you as the law requires.",
       ],
     },
     {
@@ -394,7 +400,7 @@ export const TERMS: LegalDocument = {
       id: "circle",
       title: "Circle rules",
       body: [
-        "Circle is for friends who train together. To use it, you agree to these rules:",
+        "Circle is for friends who train together. To use it, you agree to these rules. They apply to everything you share or send in Circle, including photos, captions, nudges and messages:",
         { list: [
           "Add only people you know.",
           "Be respectful.",
@@ -410,7 +416,7 @@ export const TERMS: LegalDocument = {
       id: "reporting",
       title: "Reporting and moderation",
       body: [
-        "You can report a person, photo, workout, Circle page or a nudge you received from the “…” menu where it appears, and block anyone. See [Support](/support#report) for the steps. We review reports and remove content or suspend accounts that break the Circle rules.",
+        "You can report a person, photo, workout, Circle page or a nudge you received from the “…” menu where it appears, and block anyone. To report a message, report or block the person who sent it. See [Support](/support#report) for the steps. We review reports and remove content or suspend accounts that break the Circle rules.",
         "We may review reported content, hide or remove content, restrict an account’s access to Circle, or suspend or end an account, with or without notice, when we reasonably believe it breaks these terms or the law, or puts someone at risk. We may keep records of reports as described in the Privacy Policy. If you think we made a mistake, contact us.",
       ],
     },
@@ -571,6 +577,7 @@ export const SUPPORT: LegalDocument = {
           "A person: in Circle, tap your friend, then “…” at the top right → Report. Or Circle → Sharing settings → Your circle → tap the friend → Report.",
           "A photo: open it, then “…” → Report photo. In a photo grid, touch and hold the photo → Report Photo.",
           "A workout: on the This Week card, “…” → Report workout, or open the workout → “…” → Report workout.",
+          "A message: a single message can’t be reported on its own. Report or block the person who sent it (the first step above).",
           "A friend request or invite: the request’s “…” → Report, or Report on the invite screen.",
           "Pick a reason, add a note if you like (up to 300 characters), and send. You can block the person at the same time.",
         ] },
@@ -582,7 +589,7 @@ export const SUPPORT: LegalDocument = {
       title: "Community and safety",
       body: [
         "Circle is for friends who train together, and Stack has zero tolerance for harassment, hate, sexual or violent content, spam and impersonation. Read the [Circle rules](/terms#circle) any time in the app: Circle → Sharing settings → Safety → Circle rules.",
-        "**Block someone:** tap the friend → “…” → Block, or Circle → Sharing settings → Your circle → tap the friend → Block. Blocking removes them from your circle, cancels requests between you and deletes their nudges; they can’t find you, send you a request or use your invite. Unblock in Circle → Sharing settings → Blocked.",
+        "**Block someone:** tap the friend → “…” → Block, or Circle → Sharing settings → Your circle → tap the friend → Block. Blocking removes them from your circle, cancels requests between you, deletes their nudges and hides the messages between you; they can’t find you, send you a request or use your invite. Unblock in Circle → Sharing settings → Blocked.",
         "**Leave someone’s circle:** tap the friend → “…” → Remove from circle.",
         "**Your profile picture:** on Your page in Circle, tap your picture → Take photo, Choose photo or Remove picture. To report someone’s picture, report the person.",
         "**Keep a workout to yourself:** when you save a workout, turn off Share to Circle. For a workout you already saved, open it in My Stack → Make Workout Private. Circle → Sharing settings → Automatically share workouts sets where new workouts start.",
