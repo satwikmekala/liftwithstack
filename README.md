@@ -163,8 +163,9 @@ Plain reference pages in the /about frame (`components/legal/LegalDoc.tsx`, `app
   email, minimum age, retention periods). It renders as a highlighted placeholder, never as plain text.
 - `LEGAL_IS_DRAFT` shows "Draft — not yet in effect" on all three pages. Flip it to `false` only when every
   placeholder is replaced; the smoke test then fails if any placeholder is left.
-- `SUPPORT_EMAIL` is wik@liftwithstack.com and the operator is an individual (wik, 9 Dec 2026). Three answers are still
-  open: minimum age, OpenRouter logging, PostHog IP and retention.
+- Answered by wik on 9 Dec 2026: the operator is an individual (Satwik Mekala), support is wik@liftwithstack.com, the
+  minimum age is 16, OpenRouter may not use inputs or outputs, PostHog discards IPs and keeps events 1 year (free
+  plan). `LEGAL_IS_DRAFT` is `false`; if the PostHog plan or the OpenRouter settings change, update `lib/legal.ts`.
 - The Terms and Privacy Policy describe the free trial and the subscription (Stack 1.0). No price is written on the
   pages; a test fails if one appears. Circle messages and photo captions are not described while they are off.
 - The app opens these URLs from `constants/legal.ts` (`LEGAL_URLS`); keep the paths stable.

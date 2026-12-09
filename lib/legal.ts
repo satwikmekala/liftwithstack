@@ -15,8 +15,9 @@
  * Stack 1.0 edition (2026-12-09): only facts established from the code, the dashboards or wik's answers.
  * Anything still open (lawyer review, postal address, governing law, liability cap, DPAs, transfer
  * safeguards) is left out rather than guessed. Answered 9 Dec 2026 by wik: the operator is an individual
- * (wik himself, no company yet) and the support address is wik@liftwithstack.com. Three answers remain,
- * numbered as in the release questionnaire: MINIMUM_AGE (3), OpenRouter logging (4), PostHog (5).
+ * (wik himself, Satwik Mekala; no company yet), the support address is wik@liftwithstack.com, the minimum
+ * age is 16, OpenRouter is not allowed to use inputs or outputs (account privacy settings, screenshot), and
+ * PostHog discards IP addresses on the free plan (1 year of events). No answer is open.
  *
  * Subscriptions (Stack 1.0): the trial, plans and RevenueCat are described from docs/subscriptions.md and
  * the billing migrations in the app repo. No price is written here: the app shows Apple's price.
@@ -24,7 +25,7 @@
  * (CIRCLE_TALK_ENABLED, MOMENT_CAPTIONS_ENABLED). Add them here before either switch is turned on.
  */
 
-export const LEGAL_IS_DRAFT = true;
+export const LEGAL_IS_DRAFT = false;
 
 /** The last material change to each document (YYYY-MM-DD). Matches constants/legal.ts in the app. */
 export const PRIVACY_POLICY_VERSION = "2026-12-09";
@@ -60,8 +61,8 @@ export type LegalDocument = {
 const CONTACT = SUPPORT_EMAIL ? `[${SUPPORT_EMAIL}](mailto:${SUPPORT_EMAIL})` : "[CONFIRM: 2. support email]";
 /** Question 1: the name shown as Stack's operator. An individual for now (wik, 9 Dec 2026); no company is registered. */
 const OPERATOR: string | null = "Satwik Mekala";
-/** Question 3: the minimum age, 13 or 16. */
-const MINIMUM_AGE: number | null = null;
+/** Question 3: the minimum age (wik, 9 Dec 2026). */
+const MINIMUM_AGE: number | null = 16;
 const OPERATOR_NAME = OPERATOR ?? "[CONFIRM: 1. operator name]";
 const AGE = MINIMUM_AGE === null ? "[CONFIRM: 3. minimum age]" : String(MINIMUM_AGE);
 
@@ -182,7 +183,7 @@ export const PRIVACY: LegalDocument = {
         "Two features use an AI model. Neither sends anything until you allow AI features in the app; one choice covers both. You can withdraw it at any time in Settings → Manage data → AI features. Turning it off stops all later requests at once and deletes AI-written Highlights from your iPhone. Your choice is stored on your iPhone.",
         "**Paste my routine:** the text you paste, exactly as you wrote it, and nothing else from your account or workouts. Stack’s routine server sends it to OpenRouter, an AI service, which passes it to the model provider (currently Google’s Gemini model, run by Google), to turn it into workouts you review before anything is saved.",
         "**Highlights:** short summaries Stack writes on your iPhone about your recent lifts and records (exercise and workout names, weights, reps and dates) and your weight unit, with a random code for your iPhone that limits how often it asks. Not your full history, your name, your notes, your photos or your account. Stack’s server sends them to OpenRouter, which passes them to the model provider (currently a DeepSeek model, run by one of the zero data retention hosting providers OpenRouter chooses for each request). Stack checks every sentence against your workouts before showing it.",
-        "Stack does not use this to identify you. Stack’s server does not store the text or summaries; its logs keep sizes, timings, token counts and error codes, a scrambled form of the Highlights code, and sometimes an exercise name when a highlight is rejected. We ask OpenRouter to send requests only to model providers that don’t train on what you send and don’t keep it after answering (OpenRouter’s zero data retention providers). One exception: for Google’s Gemini model, Google may keep a request its safety systems flag, for up to 90 days, only to detect and prevent abuse and never for training. OpenRouter doesn’t store the text of requests or answers; it keeps request metadata (such as time, model, size and token counts). [CONFIRM: 4. input and output logging is off in Stack’s OpenRouter account settings]",
+        "Stack does not use this to identify you. Stack’s server does not store the text or summaries; its logs keep sizes, timings, token counts and error codes, a scrambled form of the Highlights code, and sometimes an exercise name when a highlight is rejected. We ask OpenRouter to send requests only to model providers that don’t train on what you send and don’t keep it after answering (OpenRouter’s zero data retention providers). One exception: for Google’s Gemini model, Google may keep a request its safety systems flag, for up to 90 days, only to detect and prevent abuse and never for training. OpenRouter doesn’t store the text of requests or answers, and Stack’s OpenRouter account does not allow it to use them to improve its product; it keeps request metadata (such as time, model, size and token counts).",
         "Models can change; this policy names the current ones. AI output can be wrong; check it before you use it.",
       ],
     },
@@ -192,8 +193,8 @@ export const PRIVACY: LegalDocument = {
       body: [
         "Stack uses PostHog, hosted in the EU, to understand how the app is used. Analytics are on by default in App Store and TestFlight builds; you can turn them off in Settings → Manage data → Share anonymous usage data.",
         "**What is sent:** screens opened (by screen type, never by what is on them), app opened and closed, and counts such as workouts started, finished or discarded, number of sets, a duration range, photos taken, routines created, Explore workouts opened, started or finished (by the fixed name Stack gives them), shares and invites, Cloud Sync turned on, and app reliability problems. The PostHog code also sends device and app details such as iPhone model, iOS version, app version, language and time zone.",
-        "**What is not sent:** your name, email, account ID, exercise names, weights, notes, photos or friends. Events carry a random ID created on your iPhone and are not linked to your Stack account. PostHog does not create a profile for you, and screen recording is off. [CONFIRM: 5. PostHog is set to discard IP addresses]",
-        "PostHog keeps events for up to [CONFIRM: 5. analytics retention on Stack’s PostHog plan; 1 year on the free plan]. Because they are not linked to you, we cannot find or delete a particular person’s events.",
+        "**What is not sent:** your name, email, account ID, exercise names, weights, notes, photos or friends. Events carry a random ID created on your iPhone and are not linked to your Stack account. PostHog does not create a profile for you, screen recording is off, and PostHog is set to discard IP addresses.",
+        "PostHog keeps events for up to 1 year. Because they are not linked to you, we cannot find or delete a particular person’s events.",
       ],
     },
     {
@@ -292,7 +293,7 @@ export const PRIVACY: LegalDocument = {
           ["Subscription status", "On Stack’s servers and at RevenueCat until you delete your account"],
           ["Subscription event log", "90 days"],
           ["Shared routine links", "Indefinitely"],
-          ["Usage analytics", "[CONFIRM: 5. analytics retention on Stack’s PostHog plan; 1 year on the free plan]"],
+          ["Usage analytics", "Up to 1 year"],
           ["Server logs", "Stack’s servers (Railway): up to 90 days. Website (Vercel): as set out in Vercel’s privacy policy"],
         ],
       } }],
