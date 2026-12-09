@@ -313,7 +313,7 @@ export const PRIVACY: LegalDocument = {
       id: "security",
       title: "Security",
       body: [
-        "Data between the app, Stack’s servers and our providers travels over encrypted connections (HTTPS/TLS). Supabase states that it encrypts stored data. Stack’s database is closed to direct access from the app, every request is checked against your account, and shared photos are reached only through links that expire within minutes. No system is perfectly secure; if a breach affects you, we will tell you as the law requires.",
+        "Data between the app, Stack’s servers and our providers travels over encrypted connections (HTTPS/TLS). Supabase states that it encrypts stored data. Stack’s database is closed to direct access from the app, every request is checked against your account, and shared photos are reached only through links that expire within minutes. Photos and workouts stored on Stack’s servers are not end-to-end encrypted. We open a stored photo only to review a report, to help when you ask us to, or when the law requires it. No system is perfectly secure; if a breach affects you, we will tell you as the law requires.",
       ],
     },
     {
