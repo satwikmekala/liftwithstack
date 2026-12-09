@@ -87,6 +87,7 @@ export const PRIVACY: LegalDocument = {
         "Workouts, routines, notes, records and photos are stored on your iPhone. No account is needed to use Stack.",
         "If you sign in (with Apple or Google), Stack keeps a small account record. Cloud Sync, Moments backup and Circle send data to Stack’s servers only when you turn them on.",
         "AI features send the text or summaries they need to an AI provider, only after you allow it in the app. You can withdraw that at any time.",
+        "Stack in ChatGPT receives only the routine ChatGPT is building and the exercises it searches for. It keeps none of it and can’t see your Stack account or workouts.",
         "Usage analytics are not linked to your account, name or email, and you can turn them off.",
         "If you subscribe, Apple takes the payment. Stack sees whether your subscription is active, never your card details.",
         "Stack shows no ads, contains no advertising or tracking code, and does not sell your personal information.",
@@ -230,6 +231,20 @@ export const PRIVACY: LegalDocument = {
       ],
     },
     {
+      id: "chatgpt",
+      title: "Stack in ChatGPT",
+      body: [
+        "Stack in ChatGPT is an optional plugin you can use in ChatGPT to plan a routine and open it in Stack. It needs no Stack account, and it can’t see your Stack account, your workouts or anything on your iPhone.",
+        { list: [
+          "**What Stack receives.** When ChatGPT uses the plugin, it sends Stack’s server the routine it is building (the routine and workout names, exercises, sets, reps or seconds, rest, supersets and, if you mentioned it, the equipment you have) or the words it is searching Stack’s exercise library for. Stack does not receive your conversation, your name or your ChatGPT account details. Don’t put personal details in a routine’s name.",
+          "**What Stack keeps.** Nothing. The server checks the routine, prepares the card and answers; it does not store routines or searches. Its logs record only the kind of request, the tool used, the result and how long it took: never a routine, search words or an IP address.",
+          "**Exercise pictures.** The card loads exercise pictures from mcp.liftwithstack.com, so that server receives your device’s IP address and browser details, like any website. Stack does not log them. Railway, which hosts the server, keeps standard server logs (see How long we keep data).",
+          "**Build my routine.** The routine travels inside the link (liftwithstack.com/r/…), not on Stack’s servers. On an iPhone with Stack, the link opens Stack directly, and Stack saves the routine only when you tap Add to My Routines. Opened in a browser, liftwithstack.com shows the routine from the link without storing it; because the link contains the routine, it can appear in standard hosting logs (Vercel, Railway). Anyone you give the link to can see the routine.",
+          "**ChatGPT.** ChatGPT is run by OpenAI. Your conversation, and what ChatGPT does with it, is covered by OpenAI’s privacy policy, not this one.",
+        ] },
+      ],
+    },
+    {
       id: "videos",
       title: "Exercise form videos",
       body: [
@@ -254,7 +269,7 @@ export const PRIVACY: LegalDocument = {
           rows: [
             ["Supabase", "Sign-in, account database, Cloud Sync, Circle, Moments and profile picture storage", "India (Mumbai)"],
             ["Railway", "Stack’s API servers", "Singapore"],
-            ["Railway", "Routine import, Highlights, shared routine links", "United States (West)"],
+            ["Railway", "Routine import, Highlights, shared routine links, Stack in ChatGPT", "United States (West)"],
             ["OpenRouter and the AI model provider (currently Google and DeepSeek models)", "AI features, after you allow them", "OpenRouter: United States. Gemini: Google’s locations. DeepSeek: wherever the hosting provider OpenRouter chooses runs, in the United States or other countries"],
             ["RevenueCat", "Subscription status", "United States"],
             ["PostHog", "Usage analytics", "European Union (Germany)"],
@@ -299,6 +314,7 @@ export const PRIVACY: LegalDocument = {
           ["Subscription status", "On Stack’s servers and at RevenueCat until you delete your account"],
           ["Subscription event log", "90 days"],
           ["Shared routine links", "Indefinitely"],
+          ["Stack in ChatGPT", "Routines and searches are not stored. Request logs (no routine, search words or IP address): as Server logs below"],
           ["Usage analytics", "Up to 1 year"],
           ["Server logs", "Stack’s servers (Railway): up to 90 days. Website (Vercel): as set out in Vercel’s privacy policy"],
         ],
@@ -434,6 +450,13 @@ export const TERMS: LegalDocument = {
       title: "AI features",
       body: [
         "Paste my routine and Highlights use AI models run by other companies, and only after you allow it. AI output can be incomplete or wrong. Check imported routines and highlights before you rely on them, and especially before you lift. You can turn AI features off in Settings → Manage data → AI features.",
+      ],
+    },
+    {
+      id: "chatgpt",
+      title: "Stack in ChatGPT",
+      body: [
+        "Stack in ChatGPT lets ChatGPT build a routine from Stack’s exercise library and open it in Stack. ChatGPT’s suggestions come from OpenAI’s model, not from Stack, and can be incomplete or wrong. Check a routine before you add it and before you lift. Nothing is saved in Stack until you tap Add to My Routines. Your use of ChatGPT is governed by OpenAI’s terms.",
       ],
     },
     {
@@ -624,6 +647,14 @@ export const SUPPORT: LegalDocument = {
         "Paste my routine and Highlights use an AI model. Stack asks before sending anything, and explains what is sent and to whom.",
         "**Withdraw consent:** Settings → Manage data → AI features, then turn off Allow AI features. Nothing more is sent, requests in progress are cancelled, and AI-written Highlights are deleted from your iPhone. Everything else in Stack works the same.",
         "AI can be wrong. Check imported routines and highlights before you use them.",
+      ],
+    },
+    {
+      id: "chatgpt",
+      title: "Stack in ChatGPT",
+      body: [
+        "In ChatGPT, ask for a routine for Stack. ChatGPT shows it on Stack’s card; change it by asking or by tapping the card, then tap Build my routine. On an iPhone with Stack, Stack opens with the routine ready to add. On a computer, the link shows the routine; open the same link on your iPhone to add it.",
+        "It needs no Stack account and can’t see your workouts. To stop using it, disconnect Stack in ChatGPT’s settings. Questions or a routine that came out wrong: email us and include the link.",
       ],
     },
     {
