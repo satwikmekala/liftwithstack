@@ -30,7 +30,9 @@
  * of their recent messages to the reporter (commit 176c1a5); encrypted backups are kept in Cloudflare R2
  * (docs/backup-and-recovery.md in the app repo); “free trial” is now “14 days of free access” (wik, 10 Dec).
  * Analytics are opt-in with no fitness measures or link addresses (1.0 branch 632bf4e, features/analytics).
- * Open items are marked [CONFIRM: …] and LEGAL_IS_DRAFT is true until each is settled: the 24-hour report review, photo screening, routine link takedown, and scheduled backup runs
+ * Open items are marked [CONFIRM: …] and LEGAL_IS_DRAFT is true until each is settled: the 24-hour report review, photo screening going live (wik chose screening
+ * with OpenAI’s moderation endpoint, 10 Dec; /v1/moderations: no training, no retention, per
+ * developers.openai.com/api/docs/guides/your-data), routine link takedown, and scheduled backup runs
  * (photo copies under production/media/ are pruned by a run, not by the bucket rule). Checked 10 Dec from wik’s dashboards: Supabase production is on the Pro plan (daily
  * backups kept 7 days, supabase.com/docs/guides/platform/backups); the R2 bucket stack-backups is in
  * Asia-Pacific and has an enabled rule that deletes objects under production/runs/ after 35 days (wik);
@@ -97,6 +99,7 @@ export const PRIVACY: LegalDocument = {
         "Workouts, routines, notes, records and photos are stored on your iPhone. No account is needed to use Stack.",
         "If you sign in (with Apple or Google), Stack keeps a small account record. Cloud Sync, Moments backup and Circle send data to Stack’s servers only when you turn them on.",
         "AI features send the text or summaries they need to an AI provider, only after you allow it in the app. You can withdraw that at any time.",
+        "A photo you share in Circle, or a profile picture, is checked automatically for unsafe content before friends can see it. Photos that stay on your iPhone are never checked or sent anywhere.",
         "Stack in ChatGPT receives only the routine ChatGPT is building and the exercises it searches for. It keeps none of it and can’t see your Stack account or workouts.",
         "Usage analytics are off until you turn them on. They are not linked to your account, name or email, and you can turn them off again at any time.",
         "If you subscribe, Apple takes the payment. Stack sees whether your subscription is active, never your card details.",
@@ -152,7 +155,7 @@ export const PRIVACY: LegalDocument = {
         "**Sharing with your Circle (optional):** photos are shared only while both Automatically share workouts and Photos are on in Circle’s Sharing settings. Then the photos from this week’s workouts that you share go to your friends, unless you lock a photo. A shared photo is uploaded to Stack’s cloud storage even if Back up Moments is off. Only your friends in Circle can see it, through links that expire after a few minutes. Locking a photo, making its workout private, or removing a friend stops sharing it with them.",
         "**Captions:** a line you write under a photo (up to 120 characters) stays on your iPhone unless that photo is shared with your Circle. While it is shared, the caption is stored with the shared photo and shown to the same friends. When the photo stops being shared, or is locked, deleted or removed, the caption goes with it.",
         "**Removing:** “Remove your Moments from Stack Cloud” stops sharing at once and deletes the photos from our storage after 7 days. Photos on your iPhone are not touched.",
-        "[CONFIRM: photo screening. Either describe how a shared photo or profile picture is checked before friends can see it, and name the provider that checks it, or remove photo sharing and profile pictures from these pages if they are switched off for 1.0. Photos that stay on the iPhone are never checked or sent]",
+        "**Safety check before sharing:** a photo is checked automatically at the moment you share it with your Circle, and a profile picture when you upload it, before any friend can see it. Stack’s server sends the image itself (never a link, and nothing about you) to OpenAI’s moderation service, which looks for sexual content, graphic violence and self-harm imagery. A photo that is refused is not shown to anyone and stays private on your iPhone; a refused profile picture is not stored. If the check can’t run, the photo waits and is tried again; nothing is shown unchecked. OpenAI’s published terms say it does not use these images to train its models and does not keep content sent to this check. Photos that stay on your iPhone, and photos you only back up, are never checked or sent to OpenAI. When a photo is refused, Stack may send its team an alert that contains no names or content. [CONFIRM: photo screening is live in production]",
       ],
     },
     {
@@ -293,6 +296,7 @@ export const PRIVACY: LegalDocument = {
             ["Railway", "Stack’s API servers", "Singapore"],
             ["Railway", "Routine import, Highlights, shared routine links, Stack in ChatGPT", "United States (West)"],
             ["OpenRouter and the AI model provider (currently Google and DeepSeek models)", "AI features, after you allow them", "OpenRouter: United States. Gemini: Google’s locations. DeepSeek: wherever the hosting provider OpenRouter chooses runs, in the United States or other countries"],
+            ["OpenAI", "Safety check of photos you share in Circle and of profile pictures", "United States"],
             ["RevenueCat", "Subscription status", "United States"],
             ["PostHog", "Usage analytics", "European Union (Germany)"],
             ["Apple", "Sign in with Apple, app distribution, subscription payments, crash reports you allow", "Apple’s locations"],
@@ -448,7 +452,7 @@ export const TERMS: LegalDocument = {
           "No spam, and no pretending to be someone else.",
           "Share photos only of yourself, or of people who agreed to it.",
         ] },
-        "**Stack has zero tolerance for objectionable content and abusive users.** We remove content that breaks these rules and suspend or end the accounts that post it. You can report or block anyone, at any time.",
+        "**Stack has zero tolerance for objectionable content and abusive users.** Photos are checked automatically before they are shared, and a photo that fails the check is not shared. We remove content that breaks these rules and suspend or end the accounts that post it. You can report or block anyone, at any time. [CONFIRM: photo screening is live in production]",
       ],
     },
     {
