@@ -30,11 +30,11 @@
  * of their recent messages to the reporter (commit 176c1a5); encrypted backups are kept in Cloudflare R2
  * (docs/backup-and-recovery.md in the app repo); “free trial” is now “14 days of free access” (wik, 10 Dec).
  * Analytics are opt-in with no fitness measures or link addresses (1.0 branch 632bf4e, features/analytics).
- * Open items are marked [CONFIRM: …] and LEGAL_IS_DRAFT is true until each is settled: the PostHog IP setting,
- * the 24-hour report review, photo screening, routine link takedown, and the day count
- * on the R2 deletion rule. Checked 10 Dec from wik’s dashboards: Supabase production is on the Pro plan (daily
+ * Open items are marked [CONFIRM: …] and LEGAL_IS_DRAFT is true until each is settled: the 24-hour report review, photo screening, routine link takedown, and scheduled backup runs
+ * (photo copies under production/media/ are pruned by a run, not by the bucket rule). Checked 10 Dec from wik’s dashboards: Supabase production is on the Pro plan (daily
  * backups kept 7 days, supabase.com/docs/guides/platform/backups); the R2 bucket stack-backups is in
- * Asia-Pacific and has an enabled rule that deletes objects under production/runs/.
+ * Asia-Pacific and has an enabled rule that deletes objects under production/runs/ after 35 days (wik);
+ * PostHog “Discard client IP data” is on (wik’s screenshot).
  */
 
 export const LEGAL_IS_DRAFT = true;
@@ -209,7 +209,7 @@ export const PRIVACY: LegalDocument = {
       body: [
         "Stack uses PostHog, hosted in the EU, to understand how the app is used. Analytics are optional and off unless you turn them on in Settings → Manage data → Share anonymous usage data. Until you do, nothing is sent to PostHog. You can turn it off again at any time, which stops all later events.",
         "**What is sent:** which screens you open (by screen type, never by what is on them) and which features you use: that setup was finished, that a workout was started, finished, discarded or logged for a past day (with how it was started and whether it was tracked or quick, nothing else about it), a routine created, a photo taken, a share card copied, an invite link shared or accepted, Cloud Sync turned on, an Explore or shared workout opened, started, finished or saved (by the fixed name Stack gives it), a workout shared or asked for in Circle, and app reliability problems. Each event carries the app version and a random ID created on your iPhone. The PostHog code also adds device and app details such as iPhone model, iOS version, language and time zone.",
-        "**What is not sent:** your name, email, account ID, exercise names, weights, notes, photos or friends; how long a workout took, how hard it was, or how many exercises or sets it had; or the address of a link you opened Stack from, an invitation code or a shared routine. Events are not linked to your Stack account. PostHog does not create a profile for you, screen recording is off, and PostHog is set not to look up a location from IP addresses and to discard them. [CONFIRM: PostHog “Discard client IP data” setting checked in the dashboard]",
+        "**What is not sent:** your name, email, account ID, exercise names, weights, notes, photos or friends; how long a workout took, how hard it was, or how many exercises or sets it had; or the address of a link you opened Stack from, an invitation code or a shared routine. Events are not linked to your Stack account. PostHog does not create a profile for you, screen recording is off, and PostHog is set not to look up a location from IP addresses and to discard them.",
         "PostHog keeps events for up to 1 year. Because they are not linked to you, we cannot find or delete a particular person’s events.",
       ],
     },
@@ -275,7 +275,7 @@ export const PRIVACY: LegalDocument = {
       title: "Backup copies",
       body: [
         "We keep encrypted backup copies of what Stack’s servers hold, so we can recover from a failure: the account database (accounts and sign-in records, Cloud Sync copies, Circle, reports and subscription status), photos and profile pictures in cloud storage, and shared routine links. Nothing that exists only on your iPhone is in them.",
-        "Backups are encrypted before they leave our systems and are stored with Cloudflare (R2 storage) in its Asia-Pacific region. Each backup is deleted within 35 days. [CONFIRM: the number of days on the bucket’s deletion rule, and a scheduled backup run that succeeds and removes old photo copies]",
+        "Backups are encrypted before they leave our systems and are stored with Cloudflare (R2 storage) in its Asia-Pacific region. Each backup is deleted within 35 days. [CONFIRM: backup copies of photos are removed by the next backup run, not by the 35-day rule; needs a backup run that succeeds on schedule]",
         "Supabase, our database provider, also makes its own daily backup of the database and keeps each one for 7 days. These do not include photos.",
         "When you delete your account, your data leaves the live systems as described under Deleting your account and data, and drops out of the backups within 35 days. If we ever restore from a backup, we delete again anything that was deleted after the backup was made, before the restored systems are used.",
       ],
