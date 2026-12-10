@@ -34,8 +34,9 @@
  * developers.openai.com/api/docs/guides/your-data) is live in production (API deploy 5454c52e at ae05a52, 10 Dec 14:48Z);
  * routine link takedown is live and tested on the routine server (deploy 3c090d61).
  * Open items are marked [CONFIRM: …] and LEGAL_IS_DRAFT is true until each is settled: the 24-hour report
- * review and scheduled backup runs
- * (photo copies under production/media/ are pruned by a run, not by the bucket rule). Checked 10 Dec from wik’s dashboards: Supabase production is on the Pro plan (daily
+ * review.
+ * Backup runs are deleted by a completed run after 30 days (ops/backup/src/retention.mjs) and by the R2 rule at 35;
+ * photo copies under production/media/ are pruned by the same pass of a run, not by the bucket rule. Checked 10 Dec from wik’s dashboards: Supabase production is on the Pro plan (daily
  * backups kept 7 days, supabase.com/docs/guides/platform/backups); the R2 bucket stack-backups is in
  * Asia-Pacific and has an enabled rule that deletes objects under production/runs/ after 35 days (wik);
  * PostHog “Discard client IP data” is on (wik’s screenshot).
@@ -281,9 +282,9 @@ export const PRIVACY: LegalDocument = {
       title: "Backup copies",
       body: [
         "We keep encrypted backup copies of what Stack’s servers hold, so we can recover from a failure: the account database (accounts and sign-in records, Cloud Sync copies, Circle, reports and subscription status), photos and profile pictures in cloud storage, and shared routine links. Nothing that exists only on your iPhone is in them.",
-        "Backups are encrypted before they leave our systems and are stored with Cloudflare (R2 storage) in its Asia-Pacific region. Each backup is deleted within 35 days. [CONFIRM: backup copies of photos are removed by the next backup run, not by the 35-day rule; needs a backup run that succeeds on schedule]",
+        "Backups are encrypted before they leave our systems and are stored with Cloudflare (R2 storage) in its Asia-Pacific region. Each backup is deleted within 35 days. Backup copies of photos are stored once and shared between backups; a photo’s copy is deleted once no remaining backup includes it, which happens at the next backup after that.",
         "Supabase, our database provider, also makes its own daily backup of the database and keeps each one for 7 days. These do not include photos.",
-        "When you delete your account, your data leaves the live systems as described under Deleting your account and data, and drops out of the backups within 35 days. If we ever restore from a backup, we delete again anything that was deleted after the backup was made, before the restored systems are used.",
+        "When you delete your account, your data leaves the live systems as described under Deleting your account and data, and drops out of the backups as they are deleted, within 35 days; backup copies of photos follow at the next backup after that. If we ever restore from a backup, we delete again anything that was deleted after the backup was made, before the restored systems are used.",
       ],
     },
     {
@@ -343,7 +344,7 @@ export const PRIVACY: LegalDocument = {
           ["Subscription status", "On Stack’s servers and at RevenueCat until you delete your account"],
           ["Subscription event log", "90 days"],
           ["Shared routine links", "Until you ask us to remove one"],
-          ["Backup copies", "Up to 35 days"],
+          ["Backup copies", "Up to 35 days; photo copies until the next backup after that"],
           ["Stack in ChatGPT", "Routines and searches are not stored. Request logs (no routine, search words or IP address): as Server logs below"],
           ["Usage analytics", "Up to 1 year"],
           ["Server logs", "Stack’s servers (Railway): up to 90 days. Website (Vercel): as set out in Vercel’s privacy policy"],
