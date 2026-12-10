@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { track, type TrackEvent } from "@/lib/analytics";
+import { landingSource, track, type TrackEvent } from "@/lib/analytics";
 
 /**
  * One listener for the whole page: clicks on anything marked `data-track`, and chapters
@@ -9,6 +9,14 @@ import { track, type TrackEvent } from "@/lib/analytics";
  */
 export function Analytics() {
   useEffect(() => {
+    // Once per visit: how the person arrived, as a category only.
+    try {
+      if (!sessionStorage.getItem("stack:landed")) {
+        sessionStorage.setItem("stack:landed", "1");
+        const { source, name } = landingSource(document.referrer, new URLSearchParams(location.search).get("utm_source") ?? "", location.hostname);
+        track("landing", { source, name, page: location.pathname });
+      }
+    } catch { /* private windows without storage: skip the landing event */ }
     const onClick = (event: MouseEvent) => {
       const element = (event.target as Element | null)?.closest<HTMLElement>("[data-track]");
       if (!element) return;

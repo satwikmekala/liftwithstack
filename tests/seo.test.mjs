@@ -131,3 +131,21 @@ test("llms.txt is generated from the same facts and links only to public pages",
   for (const slug of GUIDES) assert.ok(links.includes(`/guides/${slug}`));
   assert.ok(!/Smart Stacking|Apple Watch|Stack in ChatGPT|\/review/.test(llms));
 });
+
+test("landing source is a category and a site name, never a query", async () => {
+  const { readFileSync } = await import("node:fs");
+  const ts = (await import("typescript")).default;
+  const source = readFileSync(new URL("../lib/analytics.ts", import.meta.url), "utf8");
+  const mod = { exports: {} };
+  new Function("module", "exports", ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText)(mod, mod.exports);
+  const { landingSource } = mod.exports;
+  assert.deepEqual(landingSource("https://www.google.com/search?q=private+workout+tracker"), { source: "search", name: "google" });
+  assert.deepEqual(landingSource("https://chatgpt.com/"), { source: "assistant", name: "chatgpt" });
+  assert.deepEqual(landingSource("", "chatgpt.com"), { source: "assistant", name: "chatgpt" });
+  assert.deepEqual(landingSource("https://www.perplexity.ai/search/abc"), { source: "assistant", name: "perplexity" });
+  assert.deepEqual(landingSource("https://www.instagram.com/"), { source: "social", name: "instagram" });
+  assert.deepEqual(landingSource(""), { source: "direct", name: "none" });
+  assert.deepEqual(landingSource("https://www.liftwithstack.com/about"), { source: "direct", name: "none" });
+  assert.deepEqual(landingSource("https://example.org/post"), { source: "other", name: "other" });
+  assert.ok(!JSON.stringify(landingSource("https://www.google.com/search?q=secret")).includes("secret"));
+});
