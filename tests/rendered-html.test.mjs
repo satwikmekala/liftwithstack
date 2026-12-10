@@ -289,7 +289,7 @@ test("privacy, terms and support are server-rendered, linked from the footer and
     }
   }
   const support = (await (await render("/support")).text()).replace(/<[^>]+>/g, "");
-  for (const heading of ["Free trial and subscription", "Report someone in Circle", "Delete your account", "AI features", "Data requests"]) assert.ok(support.includes(heading), heading);
+  for (const heading of ["Free access and subscription", "Report someone in Circle", "Delete your account", "AI features", "Data requests"]) assert.ok(support.includes(heading), heading);
   // Apple reads these on the support page: a way to reach a person, and how to cancel.
   assert.match(support, /wik@liftwithstack\.com/);
   assert.match(support, /Manage subscription/);

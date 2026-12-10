@@ -187,7 +187,7 @@ export const PAGES: { path: string; title: string; text: string }[] = [
   { path: "/science", title: "Remember when 10 kg felt heavy?", text: "A six-stop interactive lesson on why the same weight gets easier, with cited sources." },
   { path: "/support", title: "Support", text: "How to get help, manage a subscription, report someone in Circle, delete your account, manage AI features and make data requests." },
   { path: "/privacy", title: "Privacy Policy", text: "What Stack keeps on your iPhone, what it sends and when, who processes it, and how to delete it." },
-  { path: "/terms", title: "Terms of Use", text: "The terms for using Stack, including the free trial and subscription, Circle’s rules and AI features." },
+  { path: "/terms", title: "Terms of Use", text: "The terms for using Stack, including the 14 days of free access and the subscription, Circle’s rules and AI features." },
 ];
 
 export const abs = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
