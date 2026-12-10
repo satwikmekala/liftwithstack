@@ -68,7 +68,7 @@ test("server-renders the Stack marketing page", async () => {
   assert.match(html, /This week’s blocks are on your Home Screen too\./);
   assert.doesNotMatch(html, /HeroPhone|hero__phone/);
   // The founder's note celebrates training and never measures how much anyone should do.
-  assert.match(html, /Good training deserves a better experience\.[\s\S]*as much as I’ve enjoyed building it\.[\s\S]*Wik, founder/);
+  assert.match(html, /WHY I BUILT STACK[\s\S]*Good training deserves a better experience\.[\s\S]*I hope Stack does the same for you\.[\s\S]*Keep stacking up\.[\s\S]*Wik, founder/);
   assert.doesNotMatch(html, /whole life|outside the gym|other way around/i);
   // Example data is labelled, never presented as an expected result.
   assert.match(html, /Example data[\s\S]*isn’t a forecast of your results/);

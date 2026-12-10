@@ -227,10 +227,12 @@ export function llmsText() {
 export const FOUNDER_NOTE = {
   title: "Good training deserves a better experience.",
   body: [
-    "There’s a great feeling that comes with getting stronger. Remembering a weight you once struggled with, hitting a personal best, or looking back at a really good month of training.",
-    "I wanted to build an app that captured more of those moments. Something simple to train with, beautiful to look back on, and genuinely enjoyable to use.",
+    "I’ve been training for a long time, and a while back I stopped getting stronger. I was eating well and taking my protein, but I was walking into the gym and lifting whatever felt right. Same weights, week after week, without really knowing what I was doing.",
+    "The apps I tried didn’t fit my life. So I started building something for me and my friends, the same few people who keep each other accountable. A simple way to see what we’re training, how we’re improving, and who showed up this week.",
+    "Hundreds of versions later, shaped by their feedback and my own workouts, I enjoy the gym again. I push myself more, and I can see it when I get stronger.",
+    "I hope Stack does the same for you.",
   ],
-  close: "I hope you enjoy training with Stack as much as I’ve enjoyed building it.",
+  close: "Keep stacking up.",
   sign: "Wik, founder",
 };
 

@@ -25,7 +25,7 @@ export function Closing({ pricing = false }: { pricing?: boolean }) {
       </div>
 
       <Reveal className="founder" aria-labelledby="founder-title">
-        <p className="eyebrow">WHY WE MADE STACK</p>
+        <p className="eyebrow">WHY I BUILT STACK</p>
         <h3 id="founder-title" className="founder__title">{FOUNDER_NOTE.title}</h3>
         <div className="founder__body">
           {FOUNDER_NOTE.body.map((text) => <p key={text}>{text}</p>)}
