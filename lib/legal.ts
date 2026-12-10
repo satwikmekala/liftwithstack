@@ -29,8 +29,9 @@
  * reported (migration 20261203150000, features/circle/TalkScreen.tsx); a report about a person keeps up to 20
  * of their recent messages to the reporter (commit 176c1a5); encrypted backups are kept in Cloudflare R2
  * (docs/backup-and-recovery.md in the app repo); “free trial” is now “14 days of free access” (wik, 10 Dec).
- * Open items are marked [CONFIRM: …] and LEGAL_IS_DRAFT is true until each is settled: analytics opt-in and
- * its final event list, the 24-hour report review, photo screening, routine link takedown, and the day count
+ * Analytics are opt-in with no fitness measures or link addresses (1.0 branch 632bf4e, features/analytics).
+ * Open items are marked [CONFIRM: …] and LEGAL_IS_DRAFT is true until each is settled: the PostHog IP setting,
+ * the 24-hour report review, photo screening, routine link takedown, and the day count
  * on the R2 deletion rule. Checked 10 Dec from wik’s dashboards: Supabase production is on the Pro plan (daily
  * backups kept 7 days, supabase.com/docs/guides/platform/backups); the R2 bucket stack-backups is in
  * Asia-Pacific and has an enabled rule that deletes objects under production/runs/.
@@ -97,7 +98,7 @@ export const PRIVACY: LegalDocument = {
         "If you sign in (with Apple or Google), Stack keeps a small account record. Cloud Sync, Moments backup and Circle send data to Stack’s servers only when you turn them on.",
         "AI features send the text or summaries they need to an AI provider, only after you allow it in the app. You can withdraw that at any time.",
         "Stack in ChatGPT receives only the routine ChatGPT is building and the exercises it searches for. It keeps none of it and can’t see your Stack account or workouts.",
-        "Usage analytics are off until you turn them on. They are not linked to your account, name or email, and you can turn them off again at any time. [CONFIRM: analytics are opt-in in Build 24]",
+        "Usage analytics are off until you turn them on. They are not linked to your account, name or email, and you can turn them off again at any time.",
         "If you subscribe, Apple takes the payment. Stack sees whether your subscription is active, never your card details.",
         "Stack shows no ads, contains no advertising or tracking code, and does not sell your personal information.",
         "You can delete your account in the app. We delete what we hold for it within 7 days.",
@@ -206,9 +207,9 @@ export const PRIVACY: LegalDocument = {
       id: "analytics",
       title: "Usage analytics",
       body: [
-        "Stack uses PostHog, hosted in the EU, to understand how the app is used. Analytics are optional and off until you turn them on: Stack asks once and explains what is sent. You can change your mind at any time in Settings → Manage data → Share anonymous usage data; turning it off stops all later events. [CONFIRM: opt-in prompt and the name of the switch in Build 24]",
-        "**What is sent:** screens opened (by screen type, never by what is on them), app opened and closed, that a workout was started, finished or discarded, photos taken, routines created, Explore workouts opened, started or finished (by the fixed name Stack gives them), shares and invites, Cloud Sync turned on, and app reliability problems. The PostHog code also sends device and app details such as iPhone model, iOS version, app version, language and time zone. [CONFIRM: final event and property list in Build 24, and whether iPhone model appears on a live event]",
-        "**What is not sent:** your name, email, account ID, exercise names, weights, notes, photos or friends; how long a workout took, how hard it was, or how many exercises or sets it had; or the address of a link you opened Stack from, an invitation code or a shared routine. [CONFIRM: fitness measures and link addresses removed in Build 24] Events carry a random ID created on your iPhone and are not linked to your Stack account. PostHog does not create a profile for you, screen recording is off, and PostHog is set to discard IP addresses and not to look up a location from them. [CONFIRM: PostHog “Discard client IP data” setting checked in the dashboard]",
+        "Stack uses PostHog, hosted in the EU, to understand how the app is used. Analytics are optional and off unless you turn them on in Settings → Manage data → Share anonymous usage data. Until you do, nothing is sent to PostHog. You can turn it off again at any time, which stops all later events.",
+        "**What is sent:** which screens you open (by screen type, never by what is on them) and which features you use: that setup was finished, that a workout was started, finished, discarded or logged for a past day (with how it was started and whether it was tracked or quick, nothing else about it), a routine created, a photo taken, a share card copied, an invite link shared or accepted, Cloud Sync turned on, an Explore or shared workout opened, started, finished or saved (by the fixed name Stack gives it), a workout shared or asked for in Circle, and app reliability problems. Each event carries the app version and a random ID created on your iPhone. The PostHog code also adds device and app details such as iPhone model, iOS version, language and time zone.",
+        "**What is not sent:** your name, email, account ID, exercise names, weights, notes, photos or friends; how long a workout took, how hard it was, or how many exercises or sets it had; or the address of a link you opened Stack from, an invitation code or a shared routine. Events are not linked to your Stack account. PostHog does not create a profile for you, screen recording is off, and PostHog is set not to look up a location from IP addresses and to discard them. [CONFIRM: PostHog “Discard client IP data” setting checked in the dashboard]",
         "PostHog keeps events for up to 1 year. Because they are not linked to you, we cannot find or delete a particular person’s events.",
       ],
     },
@@ -683,7 +684,7 @@ export const SUPPORT: LegalDocument = {
       id: "analytics",
       title: "Usage data",
       body: [
-        "Usage data is sent only if you turned it on. To stop, turn off Settings → Manage data → Share anonymous usage data. [CONFIRM: analytics are opt-in in Build 24]",
+        "Usage data is sent only if you turned it on. To stop, turn off Settings → Manage data → Share anonymous usage data.",
       ],
     },
     {
