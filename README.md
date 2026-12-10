@@ -25,27 +25,34 @@ program, session, sealed, volume, lbs, exclamation marks…) reaches the page.
 
 ## How the page is built
 
-| Section | What it shows | Source of truth in the app |
-| --- | --- | --- |
-| Hero | Your Stack in 3D; this week's three blocks drop in | `features/build/model.ts`, `geometry.ts` |
-| Thesis | Easier to start, keep going, look back on | — |
-| Story (sticky phone) | Train with Slide to start → logger → Lock Screen Live Activity → workout complete | `app/(tabs)/index.tsx`, `components/home/SlideToStart.tsx`, `app/workout.tsx`, `components/ActiveSetCard.tsx`, `components/live-activity/WorkoutLiveActivityLayout.tsx`, `features/build/CastingScreen.tsx`, `castingCopy.ts` |
-| Your Stack | Last week presses into a layer (`fusionFrame`), then the camera pulls back; pick any week | `features/build/fusion.ts`, `Monolith.tsx`, `monolithModel.ts` |
-| Story, history and form | Check history opens Exercise history; Check form opens the info sheet and plays the Bench Press clip (YouTube, loaded only on tap) | `components/ExerciseHistory.tsx`, `components/ExerciseInfo.tsx`, `components/ExerciseFormVideo.tsx`, `constants/exerciseVideos.ts` |
-| Private Circle | Friends' this-week Stacks on one floor; one friend's Stack (week or full), recent training and photos; nudges | `features/circle/CircleScreen.tsx`, `FriendStack.tsx`, `MiniStack.tsx`, `nudges.ts` |
-| Moments | This week's photo pile, opening into the grid by workout, with locks | `features/moments/WeekMoments.tsx`, `MomentsCluster.tsx`, `MomentLock.tsx` |
-| Little things | Supersets, notes, past workouts, editing | `components/SupersetSheet.tsx`, `ExerciseNotes.tsx`, `app/log-workout.tsx`, `app/edit-workout.tsx` |
-| Progress | This week, lift progress, records and history | `app/(tabs)/profile.tsx`, `components/LiftProgressCard.tsx` |
-| Routines | Paste a routine and see the workouts Stack builds; four ways to get a routine | `app/paste-routine.tsx`, `features/routineImport/exerciseAliases.ts` |
+Website 2.0 tells one story in seven chapters. Working documents (audit, availability matrix, creative direction,
+QA report, release checklist) are in `docs/website-2.0/`.
 
-- The page carries one Push workout from the story to Your Stack, Moments and the Circle (`DemoJourney`): the mode, sets, photos and locks the visitor chooses.
-- `public/exercises/` holds the app's exercise art resized to 640 px. Moments prints are that art in a lit room with the app's label: illustration, not photography. Circle people (Ben, Maya, Sam) and their weeks are examples.
-- Log sets off (Just train) and the in-story camera chapter are built (`GuidedScreen`, `SummaryScreen`, `lib/guided.ts`) but not shown yet; the Train switch is drawn on, as in the app.
-- Circle's routines and gym playlist are "Coming later" in the app, so the site labels them Coming soon.
-- Private Circle and photo sharing are behind build flags in the app (`EXPO_PUBLIC_CIRCLE`, `EXPO_PUBLIC_MOMENTS_CLOUD`); check they ship to beta testers before promoting them more widely.
-- `lib/tokens.ts` mirrors `constants/theme.ts`. Phone screens are drawn at 402 × 874 pt with the app's own point metrics and scaled as a whole (`components/phone/Phone.tsx`).
-- `lib/stack/` is a port of the app's block geometry, layout, drop physics and week-close motion, rendered with three.js. Example history is deterministic and illustration only.
-- Copy follows the Stack content style sheet (5 Oct 2026). Verify any new claim against the app before adding it.
+| # | Chapter | Components | Source of truth in the app |
+| --- | --- | --- | --- |
+| 01 | The promise | `sections/Hero.tsx`, `HeroPhone.tsx`, `stack/HeroStack.tsx` | `features/build/model.ts`, `app/(tabs)/index.tsx` |
+| 02 | Make it yours | `sections/Plan.tsx`, `RoutineImportDemo.tsx`, `lib/plan.ts` | `features/stacked-plan`, `features/explore/catalog.ts`, `app/paste-routine.tsx` |
+| 03 | Experience the lift | `sections/Lift.tsx`, `Story.tsx`, `components/phone/*` | `app/workout.tsx`, `components/ActiveSetCard.tsx`, the Live Activity layout, `features/build/CastingScreen.tsx` |
+| 04 | Every workout stacks up | `stack/StackFinale.tsx`, `sections/StackEverywhere.tsx` | `features/build/fusion.ts`, `fusionCopy.ts`, `features/my-stack-widget` |
+| 05 | See yourself getting stronger | `sections/Stronger.tsx`, `Progress.tsx`, `BodyMap.tsx`, `Recap.tsx` | `app/(tabs)/profile.tsx`, `components/body-map`, `app/workout-summary.tsx` |
+| 06 | Better together | `sections/Together.tsx`, `Circle.tsx`, `Moments.tsx` | `features/circle`, `features/moments` |
+| 07 | Start your journey | `sections/Closing.tsx`, `ClosingParts.tsx` | `lib/facts.ts`, `lib/commerce.ts` |
+
+- **`DemoJourney`** carries the visitor's choices down the page: training days (02) become the plan and the week's
+  goal (05); the hero's slider starts the workout (03); logged sets become the block (03, 04), the widget (04), the
+  workout summary (05), their Stack in Circle (06) and the block that closes the page (07). A visitor who does
+  nothing sees one curated workout throughout (`EXAMPLE_WORKOUT` in `lib/workout.ts`). State resets on reload.
+- **`lib/availability.ts`** decides what may be said. `public` always shows; `confirm` shows only on preview
+  deployments (Vercel sets `VERCEL_ENV`) or with `STACK_SITE_STAGE=preview npm run dev`, under a ribbon; `future`
+  never shows. Evidence is in `docs/website-2.0/02-product-availability-matrix.md`.
+- **`lib/commerce.ts`** holds the trial and prices. Nothing prints in production until `verified` is true.
+- **`lib/site.ts` `ACQUISITION`** is the one destination behind every Get Stack control.
+- **`lib/analytics.ts`** defines the events. No provider is wired, so nothing leaves the page until one is chosen.
+- `public/exercises/` holds the app's exercise art. Circle people and all figures are examples and are labelled.
+- `lib/tokens.ts` mirrors `constants/theme.ts`. Phone screens are drawn at 402 × 874 pt and scaled as a whole.
+- `lib/stack/` is a port of the app's block geometry, layout, drop physics and week-close motion (three.js).
+- Copy follows the Stack content style sheet. Verify any new claim against the app before adding it.
+- Styles: `globals.css`, `chapters.css`, `refresh.css` are 1.0's; `v2.css` is loaded last and holds everything new.
 
 ## Launch handoff
 
@@ -82,8 +89,8 @@ examples, not a live parser. They show workout and exercise structure only:
 the current app editor. On mobile, reading brings the result into view.
 
 The app tab is My Stack; the object remains Your Stack. The site follows the
-content style sheet except for that current native-tab label. Hevy Free imports
-history; Hevy Pro imports history and routines. The builder copy promises exercise
+content style sheet except for that current native-tab label. Hevy import is workout history from
+an export file (the API-key route was removed from the app). The builder copy promises exercise
 selection and ordering, not editable targets. Privacy copy avoids claiming that
 all workout content always stays on-device: paste parsing and routine sharing
 use the app backend.

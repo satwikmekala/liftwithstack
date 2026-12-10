@@ -87,7 +87,10 @@ export class Stage {
     const distance = Math.max(1, top / 10);
     this.target.set(0, frame.targetY, 0);
     this.camera.zoom = frame.zoom;
-    this.camera.position.set(8 * distance, frame.targetY + 6 * distance, 10 * distance);
+    // The app's view from (8, 6, 10); a turn swings it around the tower at the same height and distance.
+    const angle = Math.atan2(8, 10) + (frame.turn ?? 0);
+    const radius = Math.hypot(8, 10) * distance;
+    this.camera.position.set(Math.sin(angle) * radius, frame.targetY + 6 * distance, Math.cos(angle) * radius);
     this.camera.lookAt(this.target);
     this.camera.updateProjectionMatrix();
     this.camera.updateMatrixWorld();

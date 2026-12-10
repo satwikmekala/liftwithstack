@@ -102,7 +102,7 @@ export default function About() {
             <p className="eyebrow">GET THE BETA</p>
             <h2 id="get">Want to try Stack?</h2>
             <p>{BETA}</p>
-            <Download />
+            <Download location="about" />
             <p className="about__more">
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a href="/">See the app in action</a>

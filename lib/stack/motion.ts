@@ -1,6 +1,7 @@
 import { BASE_HEIGHT, type BuildSlab } from "./model";
 
-export type Frame = { targetY: number; zoom: number };
+/** `turn`: an optional turn of the camera around the tower, in radians, for a controlled change of view. */
+export type Frame = { targetY: number; zoom: number; turn?: number };
 
 /** The app's camera framing (features/build/monolithModel.ts). */
 export function focusFrame(top: number, width: number, height: number, focus?: { bottom: number; top: number }): Frame {

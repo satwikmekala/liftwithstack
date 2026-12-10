@@ -12,6 +12,8 @@ type Props = {
   selected?: BodyRegion | null;
   /** Muscles to lift briefly whenever this key changes. */
   pulse?: { key: number; regions: readonly BodyRegion[] } | null;
+  /** Turn in and light these muscles once, when this changes (the grid coming into view). Never while dragging. */
+  arrive?: { key: number; regions: readonly BodyRegion[] } | null;
   /** Drag to turn, tap a muscle. Off for a figure that only illustrates. */
   interactive?: boolean;
   onSelect?: (region: BodyRegion | null) => void;
@@ -24,7 +26,7 @@ type Props = {
  * The app's 3D figure. WebGL and the sculpt load as the canvas approaches the screen; it draws
  * only when something changes, and only while it is on screen.
  */
-export function BodyFigure({ states, focus = null, side = "front", selected = null, pulse = null, interactive = true, onSelect, onSideChange, className = "", label }: Props) {
+export function BodyFigure({ states, focus = null, side = "front", selected = null, pulse = null, arrive = null, interactive = true, onSelect, onSideChange, className = "", label }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<BodyStage | null>(null);
   const [ready, setReady] = useState(false);
@@ -104,6 +106,15 @@ export function BodyFigure({ states, focus = null, side = "front", selected = nu
 
   // Drag turns the figure; a press that barely moves is a tap on a muscle.
   const drag = useRef<{ id: number; x: number; y: number; moved: boolean; last: number; at: number; vx: number } | null>(null);
+  const arrived = useRef(0);
+  useEffect(() => {
+    const current = stage.current;
+    if (!arrive || !ready || !current || arrived.current === arrive.key || drag.current) return;
+    arrived.current = arrive.key;
+    current.spinIn();
+    current.pulse(arrive.regions, 700);
+    wake.current();
+  }, [arrive, ready]);
   const onPointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (!interactive || !stage.current) return;
     drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, last: event.clientX, at: event.timeStamp, vx: 0 };

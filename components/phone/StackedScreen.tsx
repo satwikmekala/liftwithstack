@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CAST_BEATS, CastStack } from "@/components/stack/CastStack";
 import type { DemoBlock } from "@/lib/demo-block";
-import { formatWeight } from "@/lib/workout";
+import { EXAMPLE_WORKOUT, formatWeight } from "@/lib/workout";
 import { StatusBar } from "./Phone";
 
 /** Workout complete: the block is made (features/build/CastingScreen.tsx and castingCopy.ts). */
@@ -57,9 +57,9 @@ export function StackedScreen({ startedAt, demo }: { startedAt: number | null; d
         <CastStack startedAt={startedAt} demo={demo} />
       </div>
       <div className={`stacked__metrics${beat === 4 ? " is-on" : ""}`}>
-        <p><b>{demo ? `${formatWeight(demo.movedKg)} kg` : "4,280 kg"}</b><span>MOVED</span></p>
-        <p><b>{demo ? demo.improved : 2}</b><span>LIFTS UP</span></p>
-        <p><b>{demo ? demo.sets : 1}</b><span>{demo ? "SETS" : "PR"}</span></p>
+        <p><b>{demo ? `${formatWeight(demo.movedKg)} kg` : `${EXAMPLE_WORKOUT.movedKg.toLocaleString("en-GB")} kg`}</b><span>MOVED</span></p>
+        <p><b>{demo ? demo.improved : EXAMPLE_WORKOUT.liftsUp}</b><span>LIFTS UP</span></p>
+        <p><b>{demo ? demo.sets : EXAMPLE_WORKOUT.records}</b><span>{demo ? "SETS" : "PR"}</span></p>
       </div>
       <span className="stacked__done" aria-hidden="true">Done</span>
     </div>

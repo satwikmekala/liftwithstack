@@ -49,6 +49,12 @@ export type WorkoutAction =
 
 export const SUGGESTED_WEIGHT = 82.5;
 
+/**
+ * The curated example of this Push workout, for visitors who don't log anything: the same
+ * figures on the workout-complete screen, the summary and this week's total in Your Stack.
+ */
+export const EXAMPLE_WORKOUT = { title: "Chest and Triceps", day: "Thursday, 8 Oct", exercises: 6, sets: 19, minutes: 52, movedKg: 4280, liftsUp: 2, records: 1 } as const;
+
 export function workoutReducer(state: WorkoutState, action: WorkoutAction): WorkoutState {
   const exercises = state.exercises.map((exercise) => ({ ...exercise, sets: exercise.sets.map((set) => ({ ...set })) }));
   const current = exercises[state.exercise];

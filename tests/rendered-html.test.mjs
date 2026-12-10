@@ -30,9 +30,19 @@ test("server-renders the Stack marketing page", async () => {
   const html = await response.text();
   assert.match(html, /<title>Stack \(liftwithstack\.com\): the iPhone workout tracker where every workout stacks up<\/title>/);
   assert.match(html, /Every workout[\s\S]*stacks up\./);
-  assert.match(html, /Log your training\. See your progress take shape\.[\s\S]*Bring your gym friends along\./);
+  assert.match(html, /STRENGTH TRAINING[\s\S]*FOR IPHONE/);
+  assert.match(html, /Plan your training\. Log your lifts\. See yourself getting stronger\./);
+  // Eight chapters, in order, each readable from its headline alone.
+  const chapters = ["Every workout", "Lift effortlessly.", "More lifting. Less looking at your phone.", "One workout.", "One year.", "There’s a lot to discover in your progress.", "For the workouts you’re proud of.", "Keep up with your gym friends.", "What are we training today?", "Remember when 10", "It starts with one workout."];
+  let at = 0;
+  for (const headline of chapters) {
+    const next = html.indexOf(headline, at);
+    assert.ok(next > at, `${headline} comes in order`);
+    at = next;
+  }
+  for (const id of ["overture", "lift", "how", "your-stack", "progress", "circle", "plan", "start"]) assert.match(html, new RegExp(`id="${id}"`));
   assert.match(html, /Don’t overthink it\./);
-  assert.match(html, /Every week becomes a layer\./);
+  assert.match(html, /One week\.[\s\S]*WEEKLY RECAP[\s\S]*One month\.[\s\S]*One year\./);
   // The story: history, form check, then Your Stack, your circle and Moments.
   assert.match(html, /Chest and Triceps/);
   assert.match(html, /Forgot what you lifted last time\?/);
@@ -40,28 +50,62 @@ test("server-renders the Stack marketing page", async () => {
   assert.match(html, /Not sure about the form\?/);
   assert.match(html, />Check form</);
   assert.doesNotMatch(html, />Just train</);
-  assert.match(html, /id="circle"[\s\S]*Stack up together\.[\s\S]*id="moments"[\s\S]*Some workouts are worth remembering\./);
-  assert.match(html, /Coming soon|COMING SOON/);
-  assert.match(html, /Made for how you actually train\./);
+  // Private Circle in production: friends' Stacks and nudges only. The weekly feed, cheers, For you and
+  // conversations wait for their server flags to be confirmed (lib/availability.ts).
+  assert.match(html, /id="circle"[\s\S]*Keep up with your gym friends\.[\s\S]*See how your friends’ weeks are going and send a nudge when they need one\./);
+  assert.match(html, /Your Circle is invite-only, and you decide which workouts and details to share\./);
+  assert.doesNotMatch(html, /Conversations stay between you and your friend|cheer them on when they hit a PR/);
+  // Ani is a he, everywhere.
+  assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /\b(she|her|hers)\b/i);
+  assert.match(html, /Say something to (<!-- -->)?Ani[\s\S]*Or tap one to send it/);
+  assert.doesNotMatch(html, /Only the two of you|Conversations stay between|ANI’S PHONE|FOR YOU|Save to my routines/);
+  // Nothing unreleased is promised: no "coming soon", and features awaiting confirmation stay out of production.
+  assert.doesNotMatch(html, /Coming soon|COMING SOON/);
+  assert.doesNotMatch(html, /Smart Stacking|Cheer them on|Cheered on by|Monthly recap|Stackers|preview-ribbon|Apple Watch/);
+  // Pricing, confirmed by the founder: a 14-day trial with no payment details, ₹129 a month, ₹999 a year.
+  assert.match(html, /id="pricing"[\s\S]*14(<!-- -->)? days to train with Stack\.[\s\S]*no subscription and no payment details/);
+  assert.match(html, /₹129[\s\S]*a month[\s\S]*₹999[\s\S]*a year/);
+  assert.match(html, /SAVE 35%/);
+  assert.match(html, /Subscriptions renew automatically, and you can cancel anytime in your App Store settings\./);
+  assert.doesNotMatch(html, /₹99(?!9)/);
+  assert.match(html, /Also in every workout[\s\S]*Supersets/);
+  // The weekly recap belongs to the Stack; the Home Screen widget is a one-line detail.
+  assert.match(html, /This week’s blocks are on your Home Screen too\./);
+  assert.doesNotMatch(html, /HeroPhone|hero__phone/);
+  // The founder's note celebrates training and never measures how much anyone should do.
+  assert.match(html, /WHY I BUILT STACK[\s\S]*Good training deserves a better experience\.[\s\S]*I hope Stack does the same for you\.[\s\S]*Keep stacking up\.[\s\S]*Wik, founder/);
+  assert.doesNotMatch(html, /whole life|outside the gym|other way around/i);
+  // Example data is labelled, never presented as an expected result.
+  assert.match(html, /Example data[\s\S]*isn’t a forecast of your results/);
+  assert.match(html, /Questions, answered\./);
+  // One acquisition destination, with its place on the page labelled for measurement.
+  for (const location of ["nav", "hero", "closing"]) assert.match(html, new RegExp(`data-track="cta_click" data-track-location="${location}"`));
   // Form Check is a hand-picked video, never an analysis of your own lifting; it loads only when asked.
   assert.doesNotMatch(html, /\bAI\b|analy[sz]e your form|real-time feedback/i);
   assert.doesNotMatch(html, /<iframe/);
   // The RC6 refresh: Body Map, the recap, the new Progress tab, Get Stack's Plan.
-  assert.match(html, /id="body-map"[\s\S]*See what you’re training, live\.[\s\S]*id="recap"[\s\S]*Every workout gets a proper recap\./);
+  // Progress: the Progress grid is the chapter, no pinned scene before it. Example lifts end on the week's workouts.
+  assert.match(html, /YOUR PROGRESS[\s\S]*There’s a lot to discover in your progress\.[\s\S]*YOUR STRENGTH[\s\S]*Up 12\.5 kg since 30 Jul \(\+17\.9%\)/);
+  assert.doesNotMatch(html, /Same 8 reps|What did you train today|Remember when 70|class="lit/);
+  assert.match(html, /<button[^>]*class="lifts-card__row is-on"[^>]*aria-pressed="true"/);
+  // Sharing: the founder's real Stories, and the true flow (copy a card, paste it in Instagram).
+  assert.match(html, /id="share"[\s\S]*SHARE YOUR STACK[\s\S]*For the workouts you’re proud of\./);
+  assert.equal((html.match(/src="\/share\/story-[a-z-]+-900\.webp"/g) ?? []).length, 3);
+  assert.match(html, /Copy a card in Stack, then paste it onto your photo in an Instagram Story\./);
+  // The science comes after the product story, before the closing.
+  const teaser = html.indexOf('aria-labelledby="teaser-title"');
+  assert.ok(html.indexOf('id="plan"') < teaser && teaser < html.indexOf('id="start"'), "science teaser sits between routines and the closing");
   assert.match(html, /YOUR STRENGTH[\s\S]*Your chest lifts are improving together\./);
-  assert.match(html, /Not sure what to train\?[\s\S]*Upper \/ Lower/);
+  assert.match(html, /Build my plan[\s\S]*Paste my routine[\s\S]*Explore workouts[\s\S]*Create my routine[\s\S]*Upper \/ Lower/);
   assert.match(html, /Cloud Sync/);
-  // Photo sharing to a circle is not live yet, so it is never promised as available.
-  assert.match(html, /ROLLING OUT/);
+  // Photo sharing to a circle is not confirmed, so it is never promised as available.
   assert.doesNotMatch(html, /the photos they share/);
-  assert.match(html, /Progress has substance\./);
-  assert.match(html, /Already training\? Bring it with you\./);
+  assert.doesNotMatch(html, /Hevy Pro|API key/);
   assert.match(html, /From ChatGPT/);
-  assert.match(html, /Ready to build your own\?/);
   assert.match(html, /instagram\.com\/liftwithstack/);
-  assert.match(html, /for beta access/);
   assert.match(html, /Request beta access/);
   assert.match(html, /<a[^>]*class="download download--large"[^>]*href="https:\/\/www.instagram.com\/liftwithstack"/);
+  assert.doesNotMatch(html, /apps\.apple\.com|Download on the App Store/);
   assert.equal((html.match(/<link[^>]*rel="preload"[^>]*as="font"/g) ?? []).length, 3);
   assert.match(html, /Read routine/);
   assert.match(html, /From Notes/);
@@ -72,6 +116,13 @@ test("server-renders the Stack marketing page", async () => {
     assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ""), banned);
   }
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
+});
+
+test("design review routes do not exist in production", async () => {
+  for (const path of ["/review", "/review/opening-b", "/review/circle-c", "/review/chatgpt", "/review/smart-stacking"]) {
+    const response = await render(path);
+    assert.equal(response.status, 404, path);
+  }
 });
 
 test("server-renders the science of getting stronger", async () => {
@@ -125,7 +176,7 @@ const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json"
 test("the home page tells search engines and assistants what Stack is", async () => {
   const html = await (await render()).text();
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.liftwithstack\.com\/?"/);
-  assert.match(html, /<meta name="description" content="Stack is a workout tracker for iPhone, built for people/);
+  assert.match(html, /<meta name="description" content="Stack is a strength-training app for iPhone that makes training easier to start/);
   const graph = jsonLd(html);
   const app = graph.find((node) => [].concat(node["@type"]).includes("MobileApplication"));
   assert.equal(app.operatingSystem, "iOS");
@@ -148,8 +199,9 @@ test("the About page states the facts in plain HTML, and its FAQ data matches wh
   assert.match(html, /<h1[^>]*>What is Stack\?<\/h1>/);
   const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "");
   const text = body.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
-  assert.match(text, /Stack is an iPhone workout tracker built for people who want to get stronger/);
-  assert.match(text, /The gym is part of your life\. Not the other way around\./);
+  assert.match(text, /Stack is an iPhone workout tracker for people who train/);
+  assert.match(text, /Good training deserves a better experience\./);
+  assert.doesNotMatch(text, /whole life|outside the gym|other way around|Hevy Pro/i);
   for (const heading of ["At a glance", "Why Stack exists", "What you can do with Stack", "How Stack fits into a workout", "Questions and answers", "Want to try Stack?"]) assert.ok(text.includes(heading), heading);
   assert.match(text, /TestFlight beta\. Not on the App Store/);
   // Nothing unverified: no price and no promises.

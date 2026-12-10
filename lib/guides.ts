@@ -70,7 +70,7 @@ export const GUIDES: Guide[] = [
       { title: "How circles work", points: [
         "Invite only. You add the people you know.",
         "See their week. Open a friend’s Stack to see their blocks and what they trained this week.",
-        "Send a nudge. A few kind words. Nudges have no replies.",
+        "Send a nudge. A few kind words, no streaks and no leaderboard.",
         "You choose what friends see. By default, this week’s Stack. Share more, or pause sharing, any time.",
         "No public feed, no leaderboard and no streaks.",
       ] },
@@ -86,25 +86,21 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "switch-from-hevy",
-    title: "Moving from Hevy to Stack: import your workouts and routines",
+    title: "Moving from Hevy to Stack: import your workout history",
     h1: "Moving from Hevy to Stack",
     eyebrow: "GUIDE · SWITCHING APPS",
-    description: "Bring your workout history from Hevy into Stack, and your routines too with Hevy Pro. What transfers, how to do it, and what changes once you’re in Stack.",
+    description: "Bring your workout history from Hevy into Stack. What transfers, how to do it, and what changes once you’re in Stack.",
     intro: [
       "If you’ve been logging in Hevy, you don’t start from zero in Stack. Your history comes with you, so last time’s weights and your lift history are there from your first workout.",
     ],
     sections: [
-      { title: "Two ways to import", points: [
-        "Hevy Pro: connect with your Hevy API key, and Stack imports your routines and your workout history.",
-        "Hevy Free: export your workouts from Hevy as a CSV file, then choose the file in Stack to import your history.",
+      { title: "How to import", steps: [
+        "In Hevy, export your workouts as a CSV file.",
+        "In Stack, open Settings, then Manage data, and choose Import workout history.",
+        "Pick the file, check what Stack found, then import.",
       ] },
-      { title: "Importing with Hevy Pro", steps: [
-        "Open Hevy’s website and sign in with your Hevy Pro account.",
-        "In Settings → Developer, copy your API key. Generate one if you don’t have one yet.",
-        "In Stack, paste the key and tap Connect.",
-        "Check what Stack found, routines, workouts and exercises, then import.",
-      ], note: "Your key is used only to read Hevy for the import. Stack doesn’t save it." },
-      { title: "What carries over", body: ["Your workouts with their exercises, sets, reps and weights, and with Hevy Pro your routines. Exercises Stack doesn’t know are added as custom exercises. Anything already in Stack is kept."] },
+      { title: "Bringing a routine", body: ["Routines aren’t in the export file. Paste the routine as text and Stack builds the workouts for you to review, or put it together in the routine builder."] },
+      { title: "What carries over", body: ["Your workouts with their exercises, sets, reps and weights. Exercises Stack doesn’t know are added as custom exercises. Anything already in Stack is kept."] },
       { title: "What’s new once you’re in Stack", points: [
         "Your Stack: every workout becomes a block, every week a layer",
         "A 3D Body Map of the muscles each workout reaches",
@@ -114,7 +110,7 @@ export const GUIDES: Guide[] = [
       ] },
     ],
     faq: [
-      { q: "Can I import my Hevy workouts into Stack?", a: "Yes. Stack imports workout history from a Hevy CSV export with Hevy Free, and routines as well as history from Hevy Pro using your Hevy API key." },
+      { q: "Can I import my Hevy workouts into Stack?", a: "Yes. Stack imports your workout history from a Hevy CSV export. Routines can be pasted as text or rebuilt in Stack." },
       { q: "Will I lose my training history if I move from Hevy to Stack?", a: "No. Imported workouts keep their exercises, sets, reps and weights, so your lift history comes with you." },
       { q: "Is Stack a good alternative to Hevy?", a: "If you want progress you can see, with every workout as a block in Your Stack, and to train with a few friends in a private circle rather than a public feed, Stack is worth trying. It is iPhone only and in TestFlight beta." },
     ],

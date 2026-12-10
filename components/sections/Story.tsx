@@ -14,22 +14,32 @@ import { makeDemoBlock } from "@/lib/demo-block";
 import { momentSetLine } from "@/lib/moments";
 import { scrollToPosition } from "@/lib/scroll";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { isExerciseDone } from "@/lib/workout";
+import { isExerciseDone, type WorkoutAction } from "@/lib/workout";
+import { track } from "@/lib/analytics";
 
 type StepId = "start" | "log" | "form" | "lock" | "done";
 type Step = { id: StepId; chapter: string; eyebrow: string; title: string; body: string; hint: string | null; action?: { label: string; icon: IconName } };
 
 const STEPS: Step[] = [
-  { id: "start", chapter: "Start", eyebrow: "START", title: "Don’t overthink it.", body: "Your workout is ready before you are. Slide, and you’re lifting.", hint: "Slide the handle" },
-  { id: "log", chapter: "Log", eyebrow: "LOG", title: "Forgot what you lifted last time?", body: "Not a problem. Stack remembers, and your last weights are already filled in.", hint: "Tap Log", action: { label: "Check history", icon: "history" } },
+  { id: "start", chapter: "Start", eyebrow: "START", title: "Don’t overthink it.", body: "Today’s workout is already waiting when you open the app. Slide to start. Not in the mood to count? Turn Log sets off and just tick off exercises.", hint: "Slide the handle" },
+  { id: "log", chapter: "Log", eyebrow: "LOG", title: "Forgot what you lifted last time?", body: "Stack remembers. Last time’s weights are already filled in, and when you go heavier the next set starts from there.", hint: "Turn the wheel, then tap Log", action: { label: "Check history", icon: "history" } },
   { id: "form", chapter: "Form", eyebrow: "FORM CHECK", title: "Not sure about the form?", body: "That’s okay. Every exercise shows you how it’s done, with a short video one tap away.", hint: null, action: { label: "Check form", icon: "play" } },
-  { id: "lock", chapter: "Lock", eyebrow: "LOCK SCREEN", title: "Don’t even unlock your phone.", body: "Log reps and weight from your Lock Screen or the Dynamic Island.", hint: "Tap + or the check" },
-  { id: "done", chapter: "Stack", eyebrow: "WORKOUT COMPLETE", title: "One workout. One block.", body: "Keep stacking up your week. Beat last time and it lands thicker. Hit a PR and it lands with a line of gold.", hint: null },
+  { id: "lock", chapter: "Lock", eyebrow: "LOCK SCREEN", title: "Don’t even unlock your phone.", body: "Log weight and reps from the Lock Screen or the Dynamic Island, without unlocking.", hint: "Tap + or the check" },
+  { id: "done", chapter: "Stack", eyebrow: "WORKOUT COMPLETE", title: "One workout. One block.", body: "Every workout you finish adds a block to your week. Beat last time and it’s thicker. Hit a PR and it gets a line of gold.", hint: null },
 ];
 
 /** Start → log (with history) → check form → Lock Screen → workout complete, on one phone that stays in view. */
 export function Story() {
-  const { workout, dispatch, photos, takePhoto, completed, finish } = useDemoJourney();
+  const { workout, dispatch: rawDispatch, photos, takePhoto, completed, finish, started } = useDemoJourney();
+  // Count logged sets by where they were logged; nothing about the set itself is recorded.
+  const dispatch = useCallback((action: WorkoutAction) => {
+    if (action.type === "log") track("demo_set_logged", { surface: "logger" });
+    rawDispatch(action);
+  }, [rawDispatch]);
+  const lockDispatch = useCallback((action: WorkoutAction) => {
+    if (action.type === "log") track("demo_set_logged", { surface: "lock" });
+    rawDispatch(action);
+  }, [rawDispatch]);
   const [step, setStep] = useState(0);
   const [launch, setLaunch] = useState<{ x: number; y: number } | null>(null);
   const [resetKey, setResetKey] = useState(0);
@@ -89,6 +99,7 @@ export function Story() {
   }, [exerciseDone, workout.exercise, dispatch]);
 
   const start = useCallback((origin: { x: number; y: number }) => {
+    track("demo_start", { location: "story" });
     setLaunch(origin);
     const next = stepRefs.current[1];
     setTimeout(() => {
@@ -121,6 +132,15 @@ export function Story() {
     if (id === "log") setSheet((open) => (open === "history" ? null : "history"));
     if (id === "form") { setSheet("info"); setPlaying(true); }
   };
+  // The hero's slider starts this same workout: go straight to the logger.
+  const jumpRef = useRef(jump);
+  useEffect(() => { jumpRef.current = jump; });
+  useEffect(() => {
+    if (!started) return;
+    track("demo_start", { location: "hero" });
+    const timer = setTimeout(() => jumpRef.current(1), 420);
+    return () => clearTimeout(timer);
+  }, [started]);
   const doneIndex = STEPS.length - 1;
   const copy = (item: Step, index: number) => (
     <StepCopy item={item} onAction={() => act(item.id)} active={(item.id === "log" && sheet === "history") || (item.id === "form" && playing)}
@@ -130,7 +150,7 @@ export function Story() {
   const logging = screen === "log" || screen === "form";
 
   return (
-    <section ref={story} className="story" id="how" aria-label="How Stack works">
+    <section ref={story} className="story" id="how" aria-label="A workout in Stack, step by step">
       <div className="story__steps">
         {STEPS.map((item, index) => (
           <article key={item.id} ref={(node) => { stepRefs.current[index] = node; }} data-step={index}
@@ -149,7 +169,7 @@ export function Story() {
               onHistory={() => setSheet("history")} onInfo={() => setSheet("info")} />
           </div>
           <div className={`screen-slot${screen === "lock" ? " is-on" : ""}`} inert={screen !== "lock"}>
-            <LockScreen state={workout} dispatch={dispatch} />
+            <LockScreen state={workout} dispatch={lockDispatch} />
           </div>
           <div className={`screen-slot${screen === "done" ? " is-on" : ""}`} inert={screen !== "done"}>
             <StackedScreen startedAt={castAt} demo={completed} />
@@ -191,7 +211,7 @@ function StepCopy({ item, onAction, active, onReplay, canFinish, onFinish, perso
   return (
     <div className="story__copy">
       <p className="eyebrow">{item.eyebrow}</p>
-      <h2 className="story__title">{personal ? "Your first block." : item.title}</h2>
+      <h3 className="story__title">{personal ? "Your first block." : item.title}</h3>
       <p className="story__body">{personal ? "The sets you just logged, made visible. Find your orange block at the top of the stack." : item.body}</p>
       {item.action && (
         <button type="button" className={`story__action${active ? " is-active" : ""}`} onClick={onAction} aria-pressed={active}>
