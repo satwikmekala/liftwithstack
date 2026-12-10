@@ -243,7 +243,8 @@
 .ask__option.is-tried .ask__key { color: var(--ash-dim); }
 .ask__option.is-right { background: var(--tension); color: #160b06; box-shadow: none; font-weight: 600; animation: land 0.45s var(--ease-spring); }
 .ask__option.is-right .ask__key { background: #160b06; color: var(--tension); box-shadow: none; }
-.ask.is-solved .ask__option.is-open { opacity: 0.38; }
+/* Answered: the other options step back by colour, not opacity, so their text keeps WCAG AA contrast (#958b7d on #15110e ≈ 5.5:1). */
+.ask.is-solved .ask__option.is-open { color: #958b7d; box-shadow: inset 0 0 0 1px rgba(245, 240, 232, 0.06); }
 @keyframes land { 0% { transform: scale(0.97); } 60% { transform: scale(1.015); } 100% { transform: none; } }
 .ask__feedback { min-height: 3em; font-size: 15.5px; line-height: 1.5; color: var(--ash-dim); }
 .ask__feedback.is-shown { color: var(--text); }

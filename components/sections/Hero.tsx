@@ -1,4 +1,3 @@
-import { HeroPhone } from "@/components/sections/HeroPhone";
 import { HeroStack } from "@/components/stack/HeroStack";
 import { Download } from "@/components/ui/Download";
 import { Icon, StackMark } from "@/components/ui/Icon";
@@ -18,7 +17,7 @@ export function Nav({ home = true, pricing = false }: { home?: boolean; pricing?
         <span>Stack</span>
       </a>
       <nav className="nav__links" aria-label="Site">
-        <a href={anchor("plan")} data-track="nav_click" data-track-value="product">Product</a>
+        <a href={anchor("overture")} data-track="nav_click" data-track-value="product">Product</a>
         <a href="/science" data-track="nav_click" data-track-value="training">Training</a>
         {pricing && <a href={anchor("pricing")} data-track="nav_click" data-track-value="pricing">Pricing</a>}
       </nav>
@@ -28,8 +27,8 @@ export function Nav({ home = true, pricing = false }: { home?: boolean; pricing?
 }
 
 /**
- * Chapter 01, the promise. The Stack itself is the picture; the app sits beside it on desktop,
- * and its Slide to start really starts the demo workout further down the page.
+ * Chapter 01, the promise. The Stack itself is the picture, as it has been since 1.0; the product
+ * opens out of it in the next chapter.
  * Everything here reads with scripts and motion off: label, headline, line and one clear action.
  */
 export function Hero() {
@@ -51,7 +50,6 @@ export function Hero() {
       </div>
       <div className="hero__object">
         <HeroStack />
-        <HeroPhone />
       </div>
     </section>
   );

@@ -3,21 +3,22 @@ import { Analytics } from "@/components/ui/Analytics";
 import { PreviewRibbon } from "@/components/ui/PreviewRibbon";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { DemoJourney } from "@/components/stack/DemoJourney";
+import { CircleChapter } from "@/components/sections/CircleChapter";
 import { Closing, Footer } from "@/components/sections/Closing";
 import { Hero, Nav } from "@/components/sections/Hero";
 import { Lift } from "@/components/sections/Lift";
+import { Overture } from "@/components/sections/Overture";
 import { Plan } from "@/components/sections/Plan";
 import { ScienceTeaser } from "@/components/sections/ScienceTeaser";
-import { StackEverywhere } from "@/components/sections/StackEverywhere";
 import { Stronger } from "@/components/sections/Stronger";
-import { Together } from "@/components/sections/Together";
 import { StackFinale } from "@/components/stack/StackFinale";
-import { isShown } from "@/lib/availability";
+import { circleAvailability, isShown } from "@/lib/availability";
 
 /**
- * One workout, an entire journey, in seven chapters:
- * 01 the promise · 02 make it yours · 03 experience the lift · 04 every workout stacks up ·
- * 05 see yourself getting stronger · 06 better together · 07 start your journey.
+ * One workout, an entire journey, in eight chapters:
+ * 01 every workout stacks up · 02 this is Stack · 03 experience the lift · 04 look what showing up
+ * becomes · 05 your training, illuminated (then the science) · 06 good things grow together ·
+ * 07 make training yours · 08 it starts with one workout.
  * DemoJourney carries the visitor's choices and their demo workout from one chapter to the next;
  * anyone who doesn't interact sees the same story told with a curated example.
  */
@@ -33,13 +34,13 @@ export default function Home() {
         <main>
           <PreviewRibbon />
           <Hero />
-          <Plan stackers={isShown("stackers")} />
+          <Overture />
           <Lift />
           <StackFinale />
-          <StackEverywhere monthlyRecap={isShown("monthlyRecap")} />
           <Stronger />
           <ScienceTeaser />
-          <Together cheers={isShown("circleCheers")} sharing={isShown("momentsSharing")} />
+          <CircleChapter features={circleAvailability()} />
+          <Plan stackers={isShown("stackers")} />
           <Closing pricing={pricing} />
         </main>
       </DemoJourney>

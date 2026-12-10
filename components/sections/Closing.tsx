@@ -17,7 +17,7 @@ export function Closing({ pricing = false }: { pricing?: boolean }) {
     <section className="chapter closing2" id="start" data-chapter="start" aria-labelledby="start-title">
       <div className="closing2__lead">
         <ClosingStack />
-        <ChapterHead number="07" label="START YOUR JOURNEY" id="start-title" title="It starts with one workout." />
+        <ChapterHead number="08" label="START YOUR JOURNEY" id="start-title" title="It starts with one workout." />
         <div className="closing2__cta">
           <Download location="closing" />
           <p className="closing__access">{ACQUISITION.note}</p>

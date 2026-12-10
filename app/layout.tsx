@@ -6,6 +6,9 @@ import "./globals.css";
 import "./chapters.css";
 import "./refresh.css";
 import "./v2.css";
+import "./world.css";
+import "./circle2.css";
+import "./pass2.css";
 
 // The same app typefaces, using the existing Latin assets. The Google-font
 // loader in this runtime preloads every subset even when preload is disabled.

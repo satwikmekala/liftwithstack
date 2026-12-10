@@ -15,10 +15,10 @@ import { RoutineImportDemo } from "./RoutineImportDemo";
 
 type WayId = "plan" | "paste" | "pick" | "build";
 const WAYS: { id: WayId; title: string; line: string; icon: IconName }[] = [
-  { id: "plan", title: "Get Stack’s plan", line: "Four questions, one plan.", icon: "calendarDays" },
-  { id: "paste", title: "Bring your routine", line: "Paste it. Stack builds it.", icon: "notebook" },
-  { id: "pick", title: "Pick a workout", line: "Eight ready to start.", icon: "dumbbell" },
-  { id: "build", title: "Build your own", line: "Your lifts, your order.", icon: "pencil" },
+  { id: "plan", title: "Build my plan", line: "Four questions, one plan.", icon: "calendarDays" },
+  { id: "paste", title: "Paste my routine", line: "Stack sorts it out.", icon: "notebook" },
+  { id: "pick", title: "Explore workouts", line: "Ready to start.", icon: "dumbbell" },
+  { id: "build", title: "Create my routine", line: "Your lifts, your order.", icon: "pencil" },
 ];
 
 /** The four questions Get Stack’s plan asks (features/stacked-plan/steps). The second is the one you answer here. */
@@ -40,8 +40,9 @@ const CURATED = [
 const BUILD_PICKS = ["Bench Press", "Incline Dumbbell Press", "Seated Dumbbell Shoulder Press", "Lateral Raise", "Triceps Pushdown"];
 
 /**
- * Chapter 02, Make it yours. Four ways to have a workout ready, one at a time. The only question
- * asked is how many days you train; the answer follows you down the page as your week's goal.
+ * Chapter 07, Make training yours: after the visitor has seen what Stack does, how easy it is to
+ * begin. The four ways to start are the app's own (Routines → + and the empty Mine tab, Build 22);
+ * each turns an intention into a workout. The only question asked here is how many days you train.
  */
 export function Plan({ stackers = false }: { stackers?: boolean }) {
   const { days, setDays } = useDemoJourney();
@@ -52,8 +53,8 @@ export function Plan({ stackers = false }: { stackers?: boolean }) {
 
   return (
     <section className="chapter plan2" id="plan" data-chapter="plan" aria-labelledby="plan-title">
-      <ChapterHead number="02" label="MAKE IT YOURS" id="plan-title" title="Good training starts with a plan that fits you.">
-        Know exactly how you train, or want somewhere to begin. Either way, your workout is ready before you reach the gym.
+      <ChapterHead number="07" label="MAKE TRAINING YOURS" id="plan-title" title="From “I should train” to your first set.">
+        First week in a gym or tenth year, your workout is ready before you get there. Four ways to start.
       </ChapterHead>
 
       <div className="ways2" role="tablist" aria-label="Ways to start">
@@ -115,7 +116,7 @@ export function Plan({ stackers = false }: { stackers?: boolean }) {
       </div>
 
       <div className="ways2__panel" role="tabpanel" id="way-panel-paste" aria-labelledby="way-paste" hidden={way !== "paste"}>
-        <p className="ways2__lede">Already have a routine in your notes, or one a chatbot wrote for you? Paste the text and Stack turns it into workouts you can review and edit.</p>
+        <p className="ways2__lede">Paste what you already train, from your notes or anywhere else. Stack sorts it into workouts you can review and edit.</p>
         <RoutineImportDemo />
       </div>
 
@@ -146,9 +147,9 @@ export function Plan({ stackers = false }: { stackers?: boolean }) {
 
       <ul className="also">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <li><Icon name="download" size={17} stroke={1.8} /><span>Coming from Hevy? <a href="/guides/switch-from-hevy">Bring your workout history</a>.</span></li>
+        <li><Icon name="download" size={17} stroke={1.8} /><span>Coming from Hevy? <a href="/guides/switch-from-hevy">Bring your workout history</a> from its export file.</span></li>
         <li><Icon name="link" size={17} stroke={1.8} /><span>Send a routine as a link. They save their own copy.</span></li>
-        {stackers && <li><Icon name="userPlus" size={17} stroke={1.8} /><span>Stackers: workouts the people in your circle share.</span></li>}
+        {stackers && <li><Icon name="userPlus" size={17} stroke={1.8} /><span>Stackers: workouts friends in your circle send you, saved as your own copy.</span></li>}
       </ul>
     </section>
   );
