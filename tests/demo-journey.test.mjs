@@ -129,3 +129,49 @@ test('chapter 3 frames exist on disk at both sizes', () => {
     }
   }
 });
+
+const { EXAMPLE_PLANS, PLAN_DAYS, weekGoalLine, DONE_THIS_WEEK } = load('lib/plan.ts');
+const { FEATURES, isShown, awaitingConfirmation } = load('lib/availability.ts');
+const { COMMERCE, storefrontFor, trialLine } = load('lib/commerce.ts');
+const { EXAMPLE_WORKOUT } = load('lib/workout.ts');
+const { bucket } = load('lib/analytics.ts');
+
+test('the chosen training days carry forward as a plan and a weekly goal', () => {
+  for (const days of PLAN_DAYS) {
+    assert.equal(EXAMPLE_PLANS[days].workouts.length, days);
+    assert.equal(EXAMPLE_PLANS[days].days, days);
+  }
+  assert.equal(weekGoalLine(3), 'Week complete');
+  assert.equal(weekGoalLine(4), '1 to go');
+  assert.equal(weekGoalLine(6), `${6 - DONE_THIS_WEEK} to go`);
+});
+
+test('unconfirmed features never show in production, and future ones never show at all', () => {
+  for (const feature of Object.keys(FEATURES)) {
+    const status = FEATURES[feature];
+    assert.equal(isShown(feature, 'production'), status === 'public', feature);
+    assert.equal(isShown(feature, 'preview'), status !== 'future', feature);
+  }
+  for (const feature of ['smartStacking', 'chatgptApp']) assert.equal(FEATURES[feature], 'future');
+  assert.ok(awaitingConfirmation().includes('pricing'));
+});
+
+test('pricing stays planned until verified, and a storefront is only shown for its own region', () => {
+  assert.equal(COMMERCE.verified, false);
+  assert.equal(FEATURES.pricing, 'confirm');
+  assert.equal(storefrontFor('en-IN').monthly, '₹99');
+  assert.equal(storefrontFor('en-GB'), null);
+  assert.equal(storefrontFor(undefined), null);
+  assert.match(trialLine(), /^14 days of full access, starting with your first finished workout\.$/);
+});
+
+test('the curated example is one workout everywhere: its weight is in this week and a year is 52 weeks', () => {
+  const history = finaleHistory();
+  assert.equal(history.weeks.length, 52);
+  assert.equal(history.weeks.at(-1).movedKg, 8680 + EXAMPLE_WORKOUT.movedKg);
+  assert.equal(history.weeks.at(-1).records, EXAMPLE_WORKOUT.records);
+});
+
+test('measurement records a size band, never the workout', () => {
+  assert.deepEqual([1, 3, 8, 18].map(bucket), ['1', '2-5', '6-10', '11+']);
+});

@@ -30,7 +30,17 @@ test("server-renders the Stack marketing page", async () => {
   const html = await response.text();
   assert.match(html, /<title>Stack \(liftwithstack\.com\): the iPhone workout tracker where every workout stacks up<\/title>/);
   assert.match(html, /Every workout[\s\S]*stacks up\./);
-  assert.match(html, /Log your training\. See your progress take shape\.[\s\S]*Bring your gym friends along\./);
+  assert.match(html, /STRENGTH TRAINING[\s\S]*FOR IPHONE/);
+  assert.match(html, /Plan your training\. Log your lifts\. See yourself getting stronger\./);
+  // Seven chapters, in order, each readable from its headline alone.
+  const chapters = ["Every workout", "Good training starts with a plan that fits you.", "More lifting. Less looking at your phone.", "Every week becomes a layer.", "Progress has substance.", "Your people. Your progress.", "It starts with one workout."];
+  let at = 0;
+  for (const headline of chapters) {
+    const next = html.indexOf(headline, at);
+    assert.ok(next > at, `${headline} comes in order`);
+    at = next;
+  }
+  for (const id of ["plan", "lift", "how", "your-stack", "progress", "together", "start"]) assert.match(html, new RegExp(`id="${id}"`));
   assert.match(html, /Don’t overthink it\./);
   assert.match(html, /Every week becomes a layer\./);
   // The story: history, form check, then Your Stack, your circle and Moments.
@@ -41,27 +51,40 @@ test("server-renders the Stack marketing page", async () => {
   assert.match(html, />Check form</);
   assert.doesNotMatch(html, />Just train</);
   assert.match(html, /id="circle"[\s\S]*Stack up together\.[\s\S]*id="moments"[\s\S]*Some workouts are worth remembering\./);
-  assert.match(html, /Coming soon|COMING SOON/);
-  assert.match(html, /Made for how you actually train\./);
+  // Nothing unreleased is promised: no "coming soon", and features awaiting confirmation stay out of production.
+  assert.doesNotMatch(html, /Coming soon|COMING SOON/);
+  assert.doesNotMatch(html, /Smart Stacking|Cheer them on|Cheered on by|Monthly recap|Stackers|Try all of it first|What does Stack cost|preview-ribbon|Apple Watch/);
+  assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /[₹€£]\s?\d|\$\d/);
+  assert.match(html, /Also in every workout[\s\S]*Supersets/);
+  // Released since 1.0 of the site: the weekly recap and the Home Screen widget.
+  assert.match(html, /A week closes\. A layer stays\.[\s\S]*Weekly recap[\s\S]*On your Home Screen/);
+  // The founder's note celebrates training and never measures how much anyone should do.
+  assert.match(html, /Good training deserves a better experience\.[\s\S]*That’s Stack\./);
+  assert.doesNotMatch(html, /whole life|outside the gym|other way around/i);
+  // Example data is labelled, never presented as an expected result.
+  assert.match(html, /Example data[\s\S]*isn’t a forecast of your results/);
+  assert.match(html, /Questions, answered\./);
+  // One acquisition destination, with its place on the page labelled for measurement.
+  for (const location of ["nav", "hero", "closing"]) assert.match(html, new RegExp(`data-track="cta_click" data-track-location="${location}"`));
   // Form Check is a hand-picked video, never an analysis of your own lifting; it loads only when asked.
   assert.doesNotMatch(html, /\bAI\b|analy[sz]e your form|real-time feedback/i);
   assert.doesNotMatch(html, /<iframe/);
   // The RC6 refresh: Body Map, the recap, the new Progress tab, Get Stack's Plan.
   assert.match(html, /id="body-map"[\s\S]*See what you’re training, live\.[\s\S]*id="recap"[\s\S]*Every workout gets a proper recap\./);
   assert.match(html, /YOUR STRENGTH[\s\S]*Your chest lifts are improving together\./);
-  assert.match(html, /Not sure what to train\?[\s\S]*Upper \/ Lower/);
+  assert.match(html, /Get Stack’s plan[\s\S]*Upper \/ Lower/);
   assert.match(html, /Cloud Sync/);
   // Photo sharing to a circle is not live yet, so it is never promised as available.
   assert.match(html, /ROLLING OUT/);
   assert.doesNotMatch(html, /the photos they share/);
   assert.match(html, /Progress has substance\./);
-  assert.match(html, /Already training\? Bring it with you\./);
+  assert.match(html, /Bring your routine/);
+  assert.doesNotMatch(html, /Hevy Pro|API key/);
   assert.match(html, /From ChatGPT/);
-  assert.match(html, /Ready to build your own\?/);
   assert.match(html, /instagram\.com\/liftwithstack/);
-  assert.match(html, /for beta access/);
   assert.match(html, /Request beta access/);
   assert.match(html, /<a[^>]*class="download download--large"[^>]*href="https:\/\/www.instagram.com\/liftwithstack"/);
+  assert.doesNotMatch(html, /apps\.apple\.com|Download on the App Store/);
   assert.equal((html.match(/<link[^>]*rel="preload"[^>]*as="font"/g) ?? []).length, 3);
   assert.match(html, /Read routine/);
   assert.match(html, /From Notes/);
@@ -125,7 +148,7 @@ const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json"
 test("the home page tells search engines and assistants what Stack is", async () => {
   const html = await (await render()).text();
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.liftwithstack\.com\/?"/);
-  assert.match(html, /<meta name="description" content="Stack is a workout tracker for iPhone, built for people/);
+  assert.match(html, /<meta name="description" content="Stack is a strength-training app for iPhone that makes training easier to start/);
   const graph = jsonLd(html);
   const app = graph.find((node) => [].concat(node["@type"]).includes("MobileApplication"));
   assert.equal(app.operatingSystem, "iOS");
@@ -148,8 +171,9 @@ test("the About page states the facts in plain HTML, and its FAQ data matches wh
   assert.match(html, /<h1[^>]*>What is Stack\?<\/h1>/);
   const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "");
   const text = body.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
-  assert.match(text, /Stack is an iPhone workout tracker built for people who want to get stronger/);
-  assert.match(text, /The gym is part of your life\. Not the other way around\./);
+  assert.match(text, /Stack is an iPhone workout tracker for people who train/);
+  assert.match(text, /Good training deserves a better experience\./);
+  assert.doesNotMatch(text, /whole life|outside the gym|other way around|Hevy Pro/i);
   for (const heading of ["At a glance", "Why Stack exists", "What you can do with Stack", "How Stack fits into a workout", "Questions and answers", "Want to try Stack?"]) assert.ok(text.includes(heading), heading);
   assert.match(text, /TestFlight beta\. Not on the App Store/);
   // Nothing unverified: no price and no promises.

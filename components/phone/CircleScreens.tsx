@@ -179,7 +179,7 @@ export function FriendPhoneScreen({ friend, open, onBack, onNudge, sent }: {
               <div className="cs-sheet__options">
                 {NUDGES.map((message) => <button key={message} type="button" onClick={() => send(message)}>{message}</button>)}
               </div>
-              <p className="cs-sheet__note">{NUDGES_PER_DAY - sent === 1 ? "Your last nudge to them today" : `Up to ${NUDGES_PER_DAY} a day`} · No replies, just a nudge</p>
+              <p className="cs-sheet__note">{NUDGES_PER_DAY - sent === 1 ? "Your last nudge to them today" : `Up to ${NUDGES_PER_DAY} a day`}</p>
             </>}
           </div>
         </div>

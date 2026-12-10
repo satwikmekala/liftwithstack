@@ -27,7 +27,7 @@ const SHOWN = ["mon-deadlift", "wed-squat", "thu-bench", "thu-raise"];
  * behind the week's Stack and settle around it, each labelled with its day and workout, each
  * with the app's lock: open goes to your circle, closed stays yours.
  */
-export function Moments() {
+export function Moments({ sharing = false }: { sharing?: boolean }) {
   const { photos, locks, toggleLock, completed } = useDemoJourney();
   const [open, setOpen] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
@@ -56,7 +56,7 @@ export function Moments() {
     <section className="moments" id="moments" aria-labelledby="moments-title">
       <Reveal className="section-head">
         <p className="eyebrow">MOMENTS</p>
-        <h2 id="moments-title" className="section-title">Some workouts are worth remembering.</h2>
+        <h3 id="moments-title" className="sub-title">Some workouts are worth remembering.</h3>
         <p className="section-body">Take a photo between sets. It stays with that workout, so looking back holds more than numbers.</p>
       </Reveal>
 
@@ -86,7 +86,9 @@ export function Moments() {
       <div className="moments__notes">
         <p><Icon name="camera" size={16} stroke={2} />One tap from any workout. No filters, no feed.</p>
         <p><Icon name="lock" size={15} stroke={2.2} className="is-private" />Yours by default, kept with the workout.</p>
-        <p className="moments__soon"><span className="mono">ROLLING OUT</span><Icon name="lockOpen" size={15} stroke={2.2} />Sharing a photo with your circle.</p>
+        {sharing
+          ? <p><Icon name="lockOpen" size={15} stroke={2.2} />Unlocked photos from this week go to your circle. Lock one to keep it private.</p>
+          : <p className="moments__soon"><span className="mono">ROLLING OUT</span><Icon name="lockOpen" size={15} stroke={2.2} />Sharing a photo with your circle.</p>}
       </div>
     </section>
   );

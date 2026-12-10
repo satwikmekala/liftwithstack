@@ -44,6 +44,9 @@ export default defineConfig(async () => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
+    // The Worker runtime has no host environment, so the review stage is fixed at build time here.
+    // (On Vercel the page is built by Next in Node, where lib/availability.ts reads VERCEL_ENV itself.)
+    define: process.env.STACK_SITE_STAGE ? { "process.env.STACK_SITE_STAGE": JSON.stringify(process.env.STACK_SITE_STAGE) } : {},
     server: isCodexSeatbeltSandbox
       ? { watch: { useFsEvents: false, usePolling: true } }
       : undefined,

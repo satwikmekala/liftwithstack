@@ -26,13 +26,13 @@ export type Week = {
 const movedFor = (index: number, blockIndex: number) => 2600 + (((index + 3) * 7919 + blockIndex * 104729) % 3800);
 
 /**
- * Example history for Your Stack: 39 finished weeks, last week (28 Sep–4 Oct) still as
+ * Example history for Your Stack, one year in all: 50 finished weeks, last week (28 Sep–4 Oct) still as
  * four separate blocks so it can press into a layer, then this week’s three blocks.
  */
 export function finaleHistory(demo: DemoBlock | null = null) {
   const lastWeekStart = new Date(2026, 8, 28);
   const earlierStart = new Date(2026, 8, 21);
-  const earlier = exampleHistory(39, earlierStart, 23);
+  const earlier = exampleHistory(50, earlierStart, 23);
   const lastWeekBlocks: BuildLayer[] = [
     { color: muscle.chest, height: 1.3, record: false },
     { color: muscle.back, height: 1.15, record: true },

@@ -52,7 +52,7 @@ export function sharingSummary(settings: ShareSettings) {
   return `Friends see ${list}.`;
 }
 
-/** Nudges: a few set words, at most two a day to one person, and no replies. */
+/** Nudges: a few set words. The demo stops after two to one person so the "Nudged" state can be seen. */
 export const NUDGES = ["Proud of you 🫶", "Keep going 🤝", "Good work today 🙌", "Gym when? 👀"] as const;
 export const NUDGES_PER_DAY = 2;
 

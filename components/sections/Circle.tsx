@@ -12,7 +12,7 @@ import { FRIENDS, thisWeekSlabs } from "@/lib/circle";
  * Private Circle, on the app's own screens: your circle, and any friend's Stack opened over it.
  * The visitor's own block from the story is the newest block on their tower.
  */
-export function Circle() {
+export function Circle({ cheers = false }: { cheers?: boolean }) {
   const { completed } = useDemoJourney();
   const you = useMemo(() => thisWeekSlabs(completed), [completed]);
   const [visiting, setVisitingState] = useState<string | null>(null);
@@ -49,14 +49,14 @@ export function Circle() {
     <section className="circle" id="circle" aria-labelledby="circle-title">
       <Reveal className="circle__copy">
         <p className="eyebrow">PRIVATE CIRCLE</p>
-        <h2 id="circle-title" className="section-title">Stack up together.</h2>
-        <p className="section-body">Bring in the few people you train with. See how their Stacks are growing, and nudge them when they need it.</p>
+        <h3 id="circle-title" className="sub-title">Stack up together.</h3>
+        <p className="section-body">{completed ? "The block you just made is on your Stack, where the people you invite can see it." : "Bring in the people you train with."} See how their Stacks are growing, and nudge them when they need it.</p>
         <ul className="circle__points">
           <li><Icon name="eye" size={18} stroke={1.8} /><span><b>See their week.</b> Open anyone’s Stack for their blocks and what they trained this week.</span></li>
-          <li><Bolt width={14} height={18} color="currentColor" /><span><b>Send a nudge.</b> A few kind words. No replies, no streaks, no leaderboard.</span></li>
+          <li><Bolt width={14} height={18} color="currentColor" /><span><b>Send a nudge.</b> A few kind words. No streaks, no leaderboard.</span></li>
+          {cheers && <li><Bolt width={14} height={18} color="currentColor" /><span><b>Cheer them on.</b> One tap on a friend’s workout. They see your name, never a count.</span></li>}
           <li><Icon name="lock" size={17} stroke={1.8} /><span><b>Yours to decide.</b> Invite only. You choose what friends see, and can change it any time.</span></li>
         </ul>
-        <p className="circle__soon"><span className="mono">COMING SOON</span>Your friends’ routines and gym playlists.</p>
         <div className="circle__picks" role="group" aria-label="Open a friend’s Stack">
           {FRIENDS.map((item) => (
             <button key={item.id} type="button" className={visiting === item.id ? "is-on" : ""} onClick={() => setVisiting(item.id)} aria-pressed={visiting === item.id}>{item.name}</button>
@@ -71,6 +71,7 @@ export function Circle() {
           </div>
           <FriendPhoneScreen key={friend.id} friend={friend} open={visiting !== null} onBack={() => setVisiting(null)} onNudge={nudge} sent={sent[friend.id] ?? 0} />
         </Phone>
+        {cheers && nudgedBy && !visiting && <p className="circle__cheer" role="status"><Bolt width={11} height={14} color="currentColor" />Cheered on by Ani</p>}
         <p className="circle__hint"><span className="story__hint-dot" />{visiting ? "Try Full Stack, or send a nudge" : "Tap a friend’s Stack"}</p>
       </div>
     </section>

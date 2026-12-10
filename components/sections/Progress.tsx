@@ -8,6 +8,8 @@ import { LAST4_STATES, MUSCLE_LIFTS, WEEK_STATES, regionsOf } from "@/lib/body/d
 import { REGION_INFO, regionColor, type BodyRegion, type BodySide } from "@/lib/body/regions";
 import { artFor } from "@/lib/exercises";
 import { color, muscle } from "@/lib/tokens";
+import { useDemoJourney } from "@/components/stack/DemoJourney";
+import { DONE_THIS_WEEK, weekGoalLine } from "@/lib/plan";
 
 const WEEK = [
   { letter: "M", name: "Monday", state: "trained" },
@@ -15,13 +17,15 @@ const WEEK = [
   { letter: "W", name: "Wednesday", state: "trained" },
   { letter: "T", name: "Thursday", state: "trained", today: true },
   { letter: "F", name: "Friday", state: "rest" },
-  { letter: "S", name: "Saturday", state: "planned" },
+  { letter: "S", name: "Saturday", state: "rest" },
   { letter: "S", name: "Sunday", state: "rest" },
 ] as const;
+/** Where the rest of the week's workouts would fall, in the order they fill: Saturday, Friday, Sunday. */
+const NEXT_DAYS = ["Saturday", "Friday", "Sunday"];
 
 /** Bench Press, heaviest set at 8 reps, one point per workout; a gold point set a record. */
 const BENCH = [70, 70, 72.5, 72.5, 75, 75, 77.5, 77.5, 80, 80, 82.5];
-const DATES = ["21 Aug", "2 Oct", "12 Nov"];
+const DATES = ["30 Jul", "3 Sep", "8 Oct"];
 const AXIS = { min: 67.5, max: 85, ticks: [70, 75, 80, 85] };
 const CHART = { w: 520, h: 200, left: 6, right: 40, top: 12, bottom: 26 };
 const px = (index: number) => CHART.left + (index / (BENCH.length - 1)) * (CHART.w - CHART.left - CHART.right);
@@ -48,14 +52,13 @@ export function Progress() {
   const count = regionsOf(frame.states).length;
   const lifts = selected ? MUSCLE_LIFTS[selected] ?? [] : [];
   const trained = selected ? Boolean(frame.states[selected]) : false;
+  // The week's goal is the number of days chosen in "Make it yours".
+  const { days } = useDemoJourney();
+  const planned = NEXT_DAYS.slice(0, Math.max(0, days - DONE_THIS_WEEK));
+  const goal = weekGoalLine(days);
 
   return (
-    <section className="progress" id="progress" aria-labelledby="progress-title">
-      <Reveal className="section-head">
-        <p className="eyebrow">PROGRESS</p>
-        <h2 id="progress-title" className="section-title">Progress has substance.</h2>
-        <p className="section-body">The muscles you’ve trained, how each lift is moving, and the highlights worth knowing.</p>
-      </Reveal>
+    <div className="progress">
 
       <div className="progress__board">
         <Reveal className="strength-card">
@@ -104,7 +107,7 @@ export function Progress() {
 
         <div className="progress__column">
           <Reveal className="graph-card" delay={80} style={{ "--c": muscle.chest } as CSSProperties}
-            aria-label="Bench Press. Last time, 82.5 kg × 8. Improving, up 12.5 kg since 21 Aug.">
+            aria-label="Bench Press, an example. Last time, 82.5 kg × 8. Improving, up 12.5 kg since 30 Jul.">
             <div className="graph-card__top">
               <div className="graph-card__head">
                 <b>Bench Press</b>
@@ -117,11 +120,11 @@ export function Progress() {
                 <p className="bm-label mono">LAST TIME</p>
                 <p className="graph-card__value mono"><b>82.5 kg × 8</b></p>
               </div>
-              <p className="graph-card__trend"><span><Icon name="trendingUp" size={14} stroke={2.4} />Improving</span>Up 12.5 kg since 21 Aug (+17.9%)</p>
+              <p className="graph-card__trend"><span><Icon name="trendingUp" size={14} stroke={2.4} />Improving</span>Up 12.5 kg since 30 Jul (+17.9%)</p>
             </div>
             <div className="graph-card__chart">
               <div className="graph-card__tabs" aria-hidden="true"><span className="is-on">Best set</span><span>Est. 1RM</span></div>
-              <svg viewBox={`0 0 ${CHART.w} ${CHART.h}`} role="img" aria-label="Bench Press best set, rising from 70 kg to 82.5 kg over twelve weeks">
+              <svg viewBox={`0 0 ${CHART.w} ${CHART.h}`} role="img" aria-label="Bench Press best set, rising from 70 kg to 82.5 kg over ten weeks">
                 <defs>
                   <linearGradient id="bench-fill" x1="0" x2="0" y1="0" y2="1">
                     <stop offset="0" stopColor={color.accent} stopOpacity="0.22" /><stop offset="1" stopColor={color.accent} stopOpacity="0" />
@@ -145,6 +148,7 @@ export function Progress() {
                 ))}
               </svg>
               <p className="graph-card__caption">Heaviest set at 8 reps. <span className="gold">Gold</span> marks a record.</p>
+              <p className="graph-card__meaning"><b>Same 8 reps. 12.5 kg more.</b> The reps didn’t change, the weight did: that is strength you can point to.</p>
             </div>
           </Reveal>
 
@@ -164,20 +168,23 @@ export function Progress() {
         </div>
 
         <Reveal className="week-card card-surface" style={{ "--c": color.accent } as CSSProperties}
-          aria-label="This week. 3 of 4 training days. 1 to go.">
+          aria-label={`This week. ${DONE_THIS_WEEK} of ${days} training days. ${goal}.`}>
           <div className="week-card__heading">
-            <span className="week-card__copy"><span className="week-card__label">This week</span><span className="week-card__caption">1 to go</span></span>
-            <span className="week-card__count">3<small>/4</small></span>
+            <span className="week-card__copy"><span className="week-card__label">This week</span><span className="week-card__caption">{goal}</span></span>
+            <span className="week-card__count">{DONE_THIS_WEEK}<small>/{days}</small></span>
           </div>
           <div className="week-card__days" aria-hidden="true">
-            {WEEK.map((day) => (
-              <span key={day.name} className="week-card__day">
-                <span className={`week-card__letter${"today" in day ? " is-today" : ""}`}>{day.letter}</span>
-                <span className={`week-card__mark is-${day.state}`}>
-                  {day.state === "trained" ? <Icon name="check" size={13} stroke={3} color={color.ink} /> : day.state === "planned" ? "○" : "–"}
+            {WEEK.map((day) => {
+              const state = planned.includes(day.name) ? "planned" : day.state;
+              return (
+                <span key={day.name} className="week-card__day">
+                  <span className={`week-card__letter${"today" in day ? " is-today" : ""}`}>{day.letter}</span>
+                  <span className={`week-card__mark is-${state}`}>
+                    {state === "trained" ? <Icon name="check" size={13} stroke={3} color={color.ink} /> : state === "planned" ? "○" : "–"}
+                  </span>
                 </span>
-              </span>
-            ))}
+              );
+            })}
           </div>
         </Reveal>
 
@@ -193,6 +200,7 @@ export function Progress() {
           ))}
         </Reveal>
       </div>
-    </section>
+      <p className="example-note example-note--center">Example data, to show the screens. It isn’t a forecast of your results.</p>
+    </div>
   );
 }

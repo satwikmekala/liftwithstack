@@ -54,7 +54,7 @@ export function BodyMap() {
     <section className="bodymap" id="body-map" aria-labelledby="bodymap-title">
       <Reveal className="bodymap__copy">
         <p className="eyebrow">BODY MAP</p>
-        <h2 id="bodymap-title" className="section-title">See what you’re training, live.</h2>
+        <h3 id="bodymap-title" className="sub-title">See what you’re training, live.</h3>
         <p className="section-body">Every workout lights up the muscles you’ve worked. Tap one to swap an exercise or add another.</p>
         <ul className="circle__points">
           <li><Icon name="eye" size={18} stroke={1.8} /><span><b>This exercise, or today.</b> What the lift in front of you trains, and everything the workout reaches.</span></li>

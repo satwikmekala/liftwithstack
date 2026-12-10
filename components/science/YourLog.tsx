@@ -50,7 +50,7 @@ export function YourLog() {
         </p>
         <p className="log-chapter__line">Every workout stacks up.</p>
         <div className="log-chapter__actions">
-          <Download />
+          <Download location="science" />
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a className="text-link" href="/">See how Stack works →</a>
         </div>

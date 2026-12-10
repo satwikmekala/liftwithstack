@@ -65,7 +65,7 @@ export default async function GuidePage({ params }: Params) {
           <p className="eyebrow">GET THE BETA</p>
           <h2 id="get">Want to try Stack?</h2>
           <p>Stack is in TestFlight beta for iPhone. Send a DM to @liftwithstack on Instagram to request access.</p>
-          <Download />
+          <Download location="guide" />
           <p className="about__more">
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/about">What is Stack?</a>
