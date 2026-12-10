@@ -227,12 +227,10 @@ export function llmsText() {
 export const FOUNDER_NOTE = {
   title: "Good training deserves a better experience.",
   body: [
-    "Getting stronger is one of the most rewarding things we can do for ourselves.",
-    "Whether you’re finding time for your first workout or you’ve been lifting for years, there’s something special about seeing your own effort turn into progress.",
-    "We wanted to build an app that made that experience even better. One that made training simpler, progress more meaningful, and showing up a little more rewarding.",
-    "Something you’d genuinely look forward to opening every time you train.",
+    "There’s a great feeling that comes with getting stronger. Remembering a weight you once struggled with, hitting a personal best, or looking back at a really good month of training.",
+    "I wanted to build an app that captured more of those moments. Something simple to train with, beautiful to look back on, and genuinely enjoyable to use.",
   ],
-  close: "That’s Stack.",
+  close: "I hope you enjoy training with Stack as much as I’ve enjoyed building it.",
   sign: "Wik, founder",
 };
 

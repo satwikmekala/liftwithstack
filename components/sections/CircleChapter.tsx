@@ -16,7 +16,7 @@ const FEED_FOR: Partial<Record<PersonId, (typeof WEEK_FEED)[number]["workouts"][
 /**
  * Chapter 06, Private Circle. Three fictional friends and the visitor over one week (5–11 Oct).
  * First the room: everyone's Stack, side by side, to explore. Then, where those features are
- * available, one workout travelling between two phones: Ani shares her Legs workout, it lands in
+ * available, one workout travelling between two phones: Ani shares his Legs workout, it lands in
  * your week, you cheer, and a few words become a conversation only the two of you see.
  * Each part takes its availability from lib/availability.ts; nothing unconfirmed renders in production.
  */
@@ -35,15 +35,15 @@ export function CircleChapter({ features }: { features: CircleAvailability }) {
       return <>
         {features.week && workout && share ? <WorkoutCard workout={workout} cheer={features.cheers} reply={features.talk} /> : <p className="cx-panel__line">This week: 3 workouts. {share ? "" : "Thursday stays private."}</p>}
         <ShareSwitch on={share} onToggle={() => setShare((value) => !value)} />
-        <p className="cx-hint">Each workout has its own switch when you save it. Turn it off and your friends never see it.</p>
+        <p className="cx-hint">Every workout gets its own Share to Circle switch when you save it.</p>
       </>;
     }
     if (features.week && workout) {
       return <>
         <WorkoutCard workout={workout} cheer={features.cheers} reply={features.talk} cheered={who === "ani" && cheered} lit={who === "ani" && cheered}
           onCheer={() => { setCheered((value) => !value); track("circle_interaction", { action: "cheer" }); }} />
-        <p className="cx-hint">{who === "ani" ? (features.cheers ? (cheered ? "Ani sees “Cheered on by Wik”. Only she sees who cheered." : "Tap the bolt to cheer.") : "Her PR shows because she shares weights and reps.")
-          : who === "dev" ? "Dev shares his workouts, not his weights, so there’s no PR line." : "Vishwa trained Pull on Wednesday."}</p>
+        <p className="cx-hint">{who === "ani" ? (features.cheers ? (cheered ? "Ani sees “Cheered on by Wik” on his workout." : "He just hit a squat PR. Tap the bolt to cheer him on.") : "He just hit a squat PR.")
+          : who === "dev" ? "Dev shares his workouts but keeps his weights to himself." : features.stackers ? "Vishwa trained Pull on Wednesday and sent you the workout." : "Vishwa trained Pull on Wednesday."}</p>
         {who === "vishwa" && features.stackers && <StackersRow saved={saved} onSave={() => setSaved((value) => !value)} />}
       </>;
     }
@@ -57,8 +57,10 @@ export function CircleChapter({ features }: { features: CircleAvailability }) {
     <section className="chapter cx cx-final" id="circle" data-chapter="together" aria-labelledby="circle-title">
       <header className="cx-intro">
         <p className="chapter-head__label mono"><span>06</span>PRIVATE CIRCLE</p>
-        <h2 id="circle-title" className="cx-intro__title">Good things grow together.</h2>
-        <p className="cx-intro__line">Different workouts. Different goals. Still showing up for each other.</p>
+        <h2 id="circle-title" className="cx-intro__title">Keep up with your gym friends.</h2>
+        <p className="cx-intro__line">{features.week && features.cheers
+          ? `See what your friends are training, cheer them on when they hit a PR${features.stackers ? " and share workouts with each other" : ""}.`
+          : "See how your friends’ weeks are going and send a nudge when they need one."}</p>
       </header>
 
       <div className="cx-room__stage">
@@ -78,17 +80,17 @@ export function CircleChapter({ features }: { features: CircleAvailability }) {
 
       {conversation && <Conversation cheers={features.cheers} />}
 
-      <p className="cx-privacy">Only people you both accept see anything. You choose what they see, down to each workout.{features.talk ? " Conversations stay between the two of you." : ""} No followers, no public feed, no leaderboard.</p>
+      <p className="cx-privacy">Your Circle is invite-only, and you decide which workouts and details to share.{features.talk ? " Conversations stay between you and your friend." : ""}</p>
       <p className="example-note example-note--center">Dev, Ani and Vishwa are examples.</p>
     </section>
   );
 }
 
 const STEPS = [
-  { title: "Ani finishes Legs.", body: "She leaves Share to Circle on. Her weights go with it, because she shares them." },
-  { title: "It lands in your week.", body: "Her card, her block, her PR. Only what she chose to share." },
-  { title: "You cheer.", body: "One tap on the bolt. Ani sees who cheered, in words, never a count." },
-  { title: "Then a few words.", body: "A reply about her Legs workout opens a conversation only the two of you can see." },
+  { title: "Ani just hit a new squat PR.", body: "He finishes his leg workout and shares it with his Circle." },
+  { title: "You see it in This Week.", body: "His workout includes his new personal record." },
+  { title: "Send him a cheer.", body: "Tap the bolt to congratulate him." },
+  { title: "Ask him how he did it.", body: "Reply directly to his workout and start a private conversation." },
 ] as const;
 
 /** One shared workout, seen from Ani's phone and from yours. */
@@ -97,7 +99,7 @@ function Conversation({ cheers }: { cheers: boolean }) {
   return (
     <div ref={scene} className="cx-talk__scroll" data-beat="0" style={{ "--beats": STEPS.length } as CSSProperties}>
       <div className="cx-talk__stage">
-        <ol className="cx-talk__steps">{STEPS.map((step, index) => (index === 2 && !cheers ? { title: "You reply.", body: "Tap reply on her card. It opens a conversation with Ani, not the circle." } : step)).map((step) => <li key={step.title}><b>{step.title}</b><span>{step.body}</span></li>)}</ol>
+        <ol className="cx-talk__steps">{STEPS.map((step, index) => (index === 2 && !cheers ? { title: "Reply to his workout.", body: "It opens a conversation with Ani, just the two of you." } : step)).map((step) => <li key={step.title}><b>{step.title}</b><span>{step.body}</span></li>)}</ol>
         <div className="cx-talk__devices" aria-hidden="true">
           <figure className="cx-talk__device">
             <figcaption className="mono"><i style={{ background: PEOPLE.ani.tone }} />ANI’S PHONE</figcaption>

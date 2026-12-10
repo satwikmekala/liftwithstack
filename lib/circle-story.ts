@@ -48,12 +48,12 @@ export const WEEK_FEED: { day: string; workouts: SharedWorkout[] }[] = [
 export const ANI_LEGS = WEEK_FEED[0].workouts[0];
 export const YOUR_PUSH = WEEK_FEED[1].workouts[0];
 
-/** A private conversation between you and Ani, about her Legs workout. Only the two of you see it. */
+/** A private conversation between you and Ani, about his Legs workout. Only the two of you see it. */
 export const THREAD: { from: "you" | "ani"; text: string; kind?: "nudge" | "words"; about?: string; time: string; liked?: boolean }[] = [
   { from: "you", text: "That squat 🔥", kind: "nudge", about: "Legs · Today", time: "6:12 PM" },
-  { from: "ani", text: "Finally. Been stuck at 80 since August.", time: "6:20 PM", liked: true },
-  { from: "you", text: "Paused reps?", time: "6:21 PM" },
-  { from: "ani", text: "Every Saturday. Legs tomorrow?", time: "6:24 PM" },
+  { from: "ani", text: "Finally bro, been stuck at 80 since August", time: "6:20 PM", liked: true },
+  { from: "you", text: "What did you change?", time: "6:21 PM" },
+  { from: "ani", text: "Started doing paused reps on Saturdays", time: "6:24 PM" },
 ];
 
 /** For you: what friends said or did to you this week. Only you see it. */

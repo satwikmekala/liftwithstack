@@ -10,8 +10,8 @@ import { THURSDAY_ID, THURSDAY_STATES, WORLD_FRIENDS, yourWorld } from "@/lib/wo
 
 const PARTS = [
   { word: "Lift effortlessly.", line: "Last time’s weights are already there. One tap logs a set, even from the Lock Screen." },
-  { word: "See your progress.", line: "Every workout becomes a block. The muscles it trained, and how each lift is moving." },
-  { word: "Grow together.", line: "A private circle of friends you choose. Your Stacks, side by side." },
+  { word: "See your progress.", line: "Every workout adds a block to your Stack and shows you the muscles you worked and how your lifts are moving." },
+  { word: "Grow together.", line: "Invite your gym friends and keep up with each other’s training." },
 ] as const;
 
 /**

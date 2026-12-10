@@ -23,7 +23,7 @@ export function Lift() {
   return (
     <div className="chapter lift" id="lift" data-chapter="lift">
       <ChapterHead number="03" label="EXPERIENCE THE LIFT" id="lift-title" title="More lifting. Less looking at your phone.">
-        This is the real logger, running here. Start the workout, log a set, and carry on down the page with it.
+        This is the actual logger. Start the workout, log a few sets, then keep scrolling.
       </ChapterHead>
       <Story />
       <details className="more">

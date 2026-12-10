@@ -43,7 +43,7 @@ export function CircleRoom() {
           })}
         </div>
         <div className="cx-room__panel" aria-live="polite">
-          {who === "ani" && <><WorkoutCard workout={ANI_LEGS} cheer reply cheered={cheered} onCheer={() => setCheered((value) => !value)} lit={cheered} /><p className="cx-hint">{cheered ? "Ani sees “Cheered on by You”. Only she sees who cheered." : "Tap the bolt to cheer."}</p></>}
+          {who === "ani" && <><WorkoutCard workout={ANI_LEGS} cheer reply cheered={cheered} onCheer={() => setCheered((value) => !value)} lit={cheered} /><p className="cx-hint">{cheered ? "Ani sees “Cheered on by You”. Only he sees who cheered." : "Tap the bolt to cheer."}</p></>}
           {who === "you" && <><WorkoutCard workout={YOUR_PUSH} cheer reply /><ShareSwitch on /></>}
           {who === "dev" && <><WorkoutCard workout={WEEK_FEED[3].workouts[0]} cheer reply /><p className="cx-hint">Dev shares his Stack and workouts, but not weights and reps, so no PR line.</p></>}
           {who === "vishwa" && <StackersRow saved={saved} onSave={() => setSaved((value) => !value)} />}
@@ -90,10 +90,10 @@ export function CircleWeek() {
 
 /* ── C: a conversation through training ────────────────────────────── */
 const STEPS = [
-  { title: "Ani finishes Legs.", body: "She leaves Share to Circle on. Her weights go with it, because she shares them." },
-  { title: "It lands in your week.", body: "Her card, her block, her PR. Nobody else’s workouts, and nothing she kept private." },
+  { title: "Ani just hit a new squat PR.", body: "He finishes his leg workout and shares it with his Circle." },
+  { title: "You see it in This Week.", body: "His workout includes his new personal record." },
   { title: "You cheer.", body: "One tap on the bolt. Ani sees who cheered, in words, never a count." },
-  { title: "Then a few words.", body: "A reply about her Legs workout opens a conversation only the two of you can see." },
+  { title: "Ask him how he did it.", body: "Reply directly to his workout and start a private conversation." },
 ] as const;
 
 export function CircleConversation() {

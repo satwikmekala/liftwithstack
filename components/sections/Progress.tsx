@@ -148,8 +148,7 @@ export function Progress() {
                 ))}
               </svg>
               <p className="graph-card__caption">Heaviest set at 8 reps. <span className="gold">Gold</span> marks a record.</p>
-              <p className="graph-card__meaning"><b>Same 8 reps. 12.5 kg more.</b> The reps didn’t change, the weight did: that is strength you can point to.</p>
-            </div>
+                          </div>
           </Reveal>
 
           <Reveal className="highlight-card card-surface" delay={140} style={{ "--c": muscle.chest } as CSSProperties}>

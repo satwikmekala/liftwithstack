@@ -14,10 +14,9 @@ import { THURSDAY } from "@/lib/world";
 const BEATS = 4;
 
 /**
- * Chapter 05's opening: one workout, understood. The workout finishes; the app's 3D figure, at
- * full height outside any phone, lights the muscles those exercises trained (the visitor's own,
- * if they logged the demo); then Bench Press over three months, and the set that beat it.
- * An example of how Stack shows a lift moving, not a promise of how fast anyone's will.
+ * Chapter 05, Your progress. The workout (the visitor's own, if they logged the demo) lights the
+ * muscles it trained on the app's 3D figure at full height; then Bench Press from 30 July (70 kg × 8)
+ * to 8 October (82.5 kg × 8), ten weeks of example history, kept apart from the visitor's own result.
  */
 export function Illuminated() {
   const { completed } = useDemoJourney();
@@ -25,7 +24,6 @@ export function Illuminated() {
   const names = useMemo(() => (yours ? yours.exercises : THURSDAY.exercises.map((item) => item.name)), [yours]);
   const states = useMemo(() => statesOf(names), [names]);
   const primary = BODY_REGIONS.filter((region) => states[region] === "primary");
-  const secondary = BODY_REGIONS.filter((region) => states[region] === "secondary");
   const [pulse, setPulse] = useState<{ key: number; regions: readonly BodyRegion[] } | null>(null);
   const scene = useScene<HTMLElement>(BEATS, (beat) => {
     if (beat === 1) setPulse({ key: Date.now(), regions: regionsOf(states) });
@@ -42,32 +40,34 @@ export function Illuminated() {
         </div>
 
         <div className="lit__copy">
-          <p className="chapter-head__label mono"><span>05</span>YOUR TRAINING, ILLUMINATED</p>
+          <p className="chapter-head__label mono"><span>05</span>YOUR PROGRESS</p>
           <div className="lit__beats">
             <div className="lit__beat">
-              <h2 id="lit-title" className="lit__title">Workout complete.</h2>
+              <h2 id="lit-title" className="lit__title">See how far you’ve come.</h2>
+              <p className="lit__body-copy">Every workout tells you a little more about your training.</p>
               <p className="lit__card"><span className="summary__pill"><Icon name="check" size={13} stroke={3} color="#FF7A3D" />WORKOUT COMPLETE</span><b>{THURSDAY.title}</b><small>{yours ? "Your demo workout" : THURSDAY.day} · {meta}</small></p>
             </div>
             <div className="lit__beat">
-              <p className="lit__title">This is what it trained.</p>
+              <p className="lit__title">What did you train today?</p>
+              <p className="lit__body-copy">See which muscles you’ve worked, right down to the exercises that trained them.</p>
               <ul className="lit__muscles">
                 {primary.map((region) => <li key={region}><i style={{ background: regionColor(region) }} />{REGION_INFO[region].name}</li>)}
               </ul>
-              {secondary.length > 0 && <p className="lit__secondary">And a little {secondary.slice(0, 3).map((region) => REGION_INFO[region].name.toLowerCase()).join(", ")}.</p>}
             </div>
             <div className="lit__beat">
-              <p className="lit__title">This is how it’s moving.</p>
-              <p className="lit__body-copy">Bench Press, the heaviest set of 8, every workout since July.</p>
+              <p className="lit__title">How’s your bench press coming along?</p>
+              <p className="lit__body-copy">Look back at your lifts over the past few weeks.</p>
             </div>
             <div className="lit__beat">
-              <p className="lit__title">Same 8 reps. <span className="gold">12.5 kg more.</span></p>
-              <p className="lit__body-copy">The day it happened, the summary said so in gold. An example; everyone’s lifts move at their own pace.</p>
+              <p className="lit__title">Remember when 70&nbsp;kg was your best?</p>
+              <p className="lit__body-copy">Ten weeks later, you’re lifting <span className="gold">82.5 kg</span> for the same eight reps.</p>
+              <p className="lit__example">Example history. Everyone’s lifts move at their own pace.</p>
             </div>
           </div>
         </div>
 
         <div className="lit__chart" aria-hidden="true">
-          <p className="lit__chart-head"><b>Bench Press</b><span className="mono">30 JUL → 8 OCT</span><em className="mono">82.5 KG × 8 · PR</em></p>
+          <p className="lit__chart-head"><b>Bench Press</b><span className="mono">HEAVIEST SET OF 8 · 30 JUL → 8 OCT</span><em className="mono">PR</em></p>
           <LiftLine width={980} height={260} />
         </div>
       </div>

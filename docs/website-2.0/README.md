@@ -13,7 +13,9 @@ Branch `feature/website-2.0`. Nothing here is deployed to production.
 | [06-circle-inventory.md](06-circle-inventory.md) | Private Circle in Build 22: every surface, its copy, flags and privacy model |
 | [07-routines-intelligence-study.md](07-routines-intelligence-study.md) | Routines, Get Stack's Plan, Smart Stacking engine and Stack in ChatGPT, as built |
 | [08-creative-pass-2.md](08-creative-pass-2.md) | Creative pass II: visitor review, explorations, chosen directions and why |
+| [09-editorial-pass.md](09-editorial-pass.md) | Final editorial pass and the share-card showcase: what changed and why |
 | `screens/` | Before-and-after and journey screenshots (first 2.0) |
+| `screens-pass3/` | Share showcase (desktop, mobile), progress, Circle conversation |
 | `screens-pass2/` | Pass II: 1.0 / 2.0 / pass II comparison, opening and Circle explorations, key compositions |
 
 Design review on a preview deployment: `/review` lists the opening and Circle explorations and the unreleased

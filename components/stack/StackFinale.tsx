@@ -243,15 +243,15 @@ export function StackFinale() {
         <p className="stack-fallback finale__fallback">Your Stack’s 3D view is unavailable here. Choose a week below to explore its workouts.</p>
 
         <div className="finale__copy">
-          <p className="chapter-head__label mono"><span>04</span>LOOK WHAT SHOWING UP BECOMES</p>
+          <p className="chapter-head__label mono"><span>04</span>YOUR STACK</p>
           <div className="finale__titles">
             <div className={`finale__beat${phase === 0 ? " is-on" : ""}`} aria-hidden={phase !== 0}>
               <h2 id="finale-title" className="section-title finale__big">One workout.</h2>
-              <p className="section-body">One block. Its colour is what you trained. A PR leaves a seam of gold.</p>
+              <p className="section-body">Every workout becomes a block, coloured by what you trained. A PR adds a line of gold.</p>
             </div>
             <div className={`finale__beat${phase === 1 ? " is-on" : ""}`} aria-hidden={phase !== 1}>
               <p className="section-title finale__big">One week.</p>
-              <p className="section-body">When the week ends, its blocks press into one layer, and Stack sums it up.</p>
+              <p className="section-body">At the end of the week, your blocks press into a layer and you get a recap of the week.</p>
               <div className="finale__recap">
                 <p className="mono">WEEKLY RECAP · {lastWeek.range.toUpperCase()}</p>
                 <b>{lastWeek.blocks.length} workouts{lastWeek.records ? ` · ${lastWeek.records} PR` : ""}</b>
@@ -261,11 +261,11 @@ export function StackFinale() {
             </div>
             <div className={`finale__beat${phase === 2 ? " is-on" : ""}`} aria-hidden={phase !== 2}>
               <p className="section-title finale__big">One month.</p>
-              <p className="section-body">Four layers, in the order you built them. You can read what you trained in the colours.</p>
+              <p className="section-body">Four weeks of training, stacked in order.</p>
             </div>
             <div className={`finale__beat${phase === 3 ? " is-on" : ""}`} aria-hidden={phase !== 3}>
               <p className="section-title finale__big">One year.</p>
-              <p className="section-body">{totals.layers} layers. {number(totals.blocks)} workouts. All of them still in there.</p>
+              <p className="section-body">{number(totals.blocks)} workouts over a year, and you can open any week to see what you did.</p>
             </div>
             <div className={`finale__beat${phase === 4 && !playing ? " is-on" : ""}`} aria-hidden={phase !== 4 || playing}>
               <p className="section-title">How high will you stack this year?</p>

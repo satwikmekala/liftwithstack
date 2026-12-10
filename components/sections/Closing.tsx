@@ -17,7 +17,7 @@ export function Closing({ pricing = false }: { pricing?: boolean }) {
     <section className="chapter closing2" id="start" data-chapter="start" aria-labelledby="start-title">
       <div className="closing2__lead">
         <ClosingStack />
-        <ChapterHead number="08" label="START YOUR JOURNEY" id="start-title" title="It starts with one workout." />
+        <ChapterHead number="08" label="GET STARTED" id="start-title" title="It starts with one workout." />
         <div className="closing2__cta">
           <Download location="closing" />
           <p className="closing__access">{ACQUISITION.note}</p>
@@ -50,9 +50,9 @@ export function Closing({ pricing = false }: { pricing?: boolean }) {
       </div>
 
       <ul className="trust">
-        <li><Icon name="lock" size={17} stroke={1.8} /><span><b>Private by default.</b> No public feed. Friends see only what you choose. <a href="/privacy">Privacy Policy</a></span></li>
+        <li><Icon name="lock" size={17} stroke={1.8} /><span><b>Private by default.</b> Your training stays yours unless you choose to share it. <a href="/privacy">Privacy Policy</a></span></li>
         <li><Icon name="cloud" size={18} stroke={1.8} /><span><b>Yours to keep.</b> Works offline, no account needed to start, and you can export or delete your data.</span></li>
-        <li><Icon name="message" size={17} stroke={1.8} /><span><b>A person answers.</b> Write to us from <a href="/support">Support</a>.</span></li>
+        <li><Icon name="message" size={17} stroke={1.8} /><span><b>Real support.</b> Write to us from <a href="/support">Support</a> and we’ll get back to you.</span></li>
       </ul>
 
       <div className="closing2__end">

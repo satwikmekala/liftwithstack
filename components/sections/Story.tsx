@@ -21,11 +21,11 @@ type StepId = "start" | "log" | "form" | "lock" | "done";
 type Step = { id: StepId; chapter: string; eyebrow: string; title: string; body: string; hint: string | null; action?: { label: string; icon: IconName } };
 
 const STEPS: Step[] = [
-  { id: "start", chapter: "Start", eyebrow: "START", title: "Don’t overthink it.", body: "Your workout is ready before you are. Slide, and you’re lifting. Rather not count today? Switch Log sets off and just tick off exercises.", hint: "Slide the handle" },
+  { id: "start", chapter: "Start", eyebrow: "START", title: "Don’t overthink it.", body: "Today’s workout is already waiting when you open the app. Slide to start. Not in the mood to count? Turn Log sets off and just tick off exercises.", hint: "Slide the handle" },
   { id: "log", chapter: "Log", eyebrow: "LOG", title: "Forgot what you lifted last time?", body: "Stack remembers. Last time’s weights are already filled in, and when you go heavier the next set starts from there.", hint: "Turn the wheel, then tap Log", action: { label: "Check history", icon: "history" } },
   { id: "form", chapter: "Form", eyebrow: "FORM CHECK", title: "Not sure about the form?", body: "That’s okay. Every exercise shows you how it’s done, with a short video one tap away.", hint: null, action: { label: "Check form", icon: "play" } },
   { id: "lock", chapter: "Lock", eyebrow: "LOCK SCREEN", title: "Don’t even unlock your phone.", body: "Log weight and reps from the Lock Screen or the Dynamic Island, without unlocking.", hint: "Tap + or the check" },
-  { id: "done", chapter: "Stack", eyebrow: "WORKOUT COMPLETE", title: "One workout. One block.", body: "Keep stacking up your week. Beat last time and it lands thicker. Hit a PR and it lands with a line of gold.", hint: null },
+  { id: "done", chapter: "Stack", eyebrow: "WORKOUT COMPLETE", title: "One workout. One block.", body: "Every workout you finish adds a block to your week. Beat last time and it’s thicker. Hit a PR and it gets a line of gold.", hint: null },
 ];
 
 /** Start → log (with history) → check form → Lock Screen → workout complete, on one phone that stays in view. */

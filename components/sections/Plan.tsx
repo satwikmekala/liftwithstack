@@ -15,10 +15,10 @@ import { RoutineImportDemo } from "./RoutineImportDemo";
 
 type WayId = "plan" | "paste" | "pick" | "build";
 const WAYS: { id: WayId; title: string; line: string; icon: IconName }[] = [
-  { id: "plan", title: "Build my plan", line: "Four questions, one plan.", icon: "calendarDays" },
-  { id: "paste", title: "Paste my routine", line: "Stack sorts it out.", icon: "notebook" },
-  { id: "pick", title: "Explore workouts", line: "Ready to start.", icon: "dumbbell" },
-  { id: "build", title: "Create my routine", line: "Your lifts, your order.", icon: "pencil" },
+  { id: "plan", title: "Build my plan", line: "A plan built around your goals, equipment and schedule.", icon: "calendarDays" },
+  { id: "paste", title: "Paste my routine", line: "Bring over the routine you’ve already been following.", icon: "notebook" },
+  { id: "pick", title: "Explore workouts", line: "Find something new to train today.", icon: "dumbbell" },
+  { id: "build", title: "Create my routine", line: "Put together your favourite exercises.", icon: "pencil" },
 ];
 
 /** The four questions Get Stack’s plan asks (features/stacked-plan/steps). The second is the one you answer here. */
@@ -53,8 +53,8 @@ export function Plan({ stackers = false }: { stackers?: boolean }) {
 
   return (
     <section className="chapter plan2" id="plan" data-chapter="plan" aria-labelledby="plan-title">
-      <ChapterHead number="07" label="MAKE TRAINING YOURS" id="plan-title" title="From “I should train” to your first set.">
-        First week in a gym or tenth year, your workout is ready before you get there. Four ways to start.
+      <ChapterHead number="07" label="MAKE TRAINING YOURS" id="plan-title" title="What are we training today?">
+        Bring your own routine, try something new or let Stack build a plan around your goals and the time you have.
       </ChapterHead>
 
       <div className="ways2" role="tablist" aria-label="Ways to start">
@@ -88,7 +88,7 @@ export function Plan({ stackers = false }: { stackers?: boolean }) {
                 </li>
               ))}
             </ol>
-            <p className="plan__hint"><span className="story__hint-dot" />Choose your days. The page remembers.</p>
+            <p className="plan__hint"><span className="story__hint-dot" />Pick how many days you train. The rest of the page uses your answer.</p>
           </Reveal>
           <Reveal className="plan-card" delay={100} aria-label="A plan Stack builds, as an example">
             <p className="plan-card__read mono">COMFORTABLE · BALANCED PHYSIQUE</p>
@@ -149,7 +149,7 @@ export function Plan({ stackers = false }: { stackers?: boolean }) {
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <li><Icon name="download" size={17} stroke={1.8} /><span>Coming from Hevy? <a href="/guides/switch-from-hevy">Bring your workout history</a> from its export file.</span></li>
         <li><Icon name="link" size={17} stroke={1.8} /><span>Send a routine as a link. They save their own copy.</span></li>
-        {stackers && <li><Icon name="userPlus" size={17} stroke={1.8} /><span>Stackers: workouts friends in your circle send you, saved as your own copy.</span></li>}
+        {stackers && <li><Icon name="userPlus" size={17} stroke={1.8} /><span>Stackers: save the workouts your friends send you.</span></li>}
       </ul>
     </section>
   );
