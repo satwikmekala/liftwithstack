@@ -33,8 +33,8 @@
  * Photo screening (OpenAI moderation endpoint; /v1/moderations: no training, no retention, per
  * developers.openai.com/api/docs/guides/your-data) is live in production (API deploy 5454c52e at ae05a52, 10 Dec 14:48Z);
  * routine link takedown is live and tested on the routine server (deploy 3c090d61).
- * Open items are marked [CONFIRM: …] and LEGAL_IS_DRAFT is true until each is settled: the 24-hour report
- * review.
+ * Reports are reviewed within 24 hours (wik’s choice, 10 Dec 14:51Z; each report alerts him). No open items remain,
+ * so LEGAL_IS_DRAFT is false again.
  * Backup runs are deleted by a completed run after 30 days (ops/backup/src/retention.mjs) and by the R2 rule at 35;
  * photo copies under production/media/ are pruned by the same pass of a run, not by the bucket rule. Checked 10 Dec from wik’s dashboards: Supabase production is on the Pro plan (daily
  * backups kept 7 days, supabase.com/docs/guides/platform/backups); the R2 bucket stack-backups is in
@@ -42,7 +42,7 @@
  * PostHog “Discard client IP data” is on (wik’s screenshot).
  */
 
-export const LEGAL_IS_DRAFT = true;
+export const LEGAL_IS_DRAFT = false;
 
 /** The last material change to each document (YYYY-MM-DD). Matches constants/legal.ts in the app. */
 export const PRIVACY_POLICY_VERSION = "2026-12-10";
@@ -463,7 +463,7 @@ export const TERMS: LegalDocument = {
       id: "reporting",
       title: "Reporting and moderation",
       body: [
-        "You can report a person, photo, workout or Circle page from the “…” menu where it appears, and block anyone. To report a message, nudge or reply, touch and hold it and choose Report; you can also report or block the person who sent it. See [Support](/support#report) for the steps. We review reports within 24 hours and remove content and suspend accounts that break the Circle rules. [CONFIRM: 24-hour review commitment, with cover when wik is unavailable]",
+        "You can report a person, photo, workout or Circle page from the “…” menu where it appears, and block anyone. To report a message, nudge or reply, touch and hold it and choose Report; you can also report or block the person who sent it. See [Support](/support#report) for the steps. We review reports within 24 hours and remove content and suspend accounts that break the Circle rules.",
         "We may review reported content, hide or remove content, restrict an account’s access to Circle, or suspend or end an account, with or without notice, when we reasonably believe it breaks these terms or the law, or puts someone at risk. We may keep records of reports as described in the Privacy Policy. If you think we made a mistake, contact us.",
       ],
     },
@@ -606,7 +606,7 @@ export const SUPPORT: LegalDocument = {
       title: "Get help",
       body: [
         `Email ${CONTACT}. Tell us what happened and which iPhone and iOS version you use. Please don’t send passwords, API keys or photos of other people.`,
-        "We aim to reply within 7 days. Reports made in the app about abusive or unsafe content are reviewed within 24 hours. [CONFIRM: 24-hour review commitment, with cover when wik is unavailable]",
+        "We aim to reply within 7 days. Reports made in the app about abusive or unsafe content are reviewed within 24 hours.",
       ],
     },
     {
@@ -635,7 +635,7 @@ export const SUPPORT: LegalDocument = {
           "A friend request or invite: the request’s “…” → Report, or Report on the invite screen.",
           "Pick a reason, add a note if you like (up to 300 characters), and send. You can block the person at the same time.",
         ] },
-        "A photo, message or nudge you report disappears from your view straight away. We review every report within 24 hours. Content that breaks the [Circle rules](/terms#circle) is removed and the account that posted it is suspended. [CONFIRM: 24-hour review commitment, with cover when wik is unavailable]",
+        "A photo, message or nudge you report disappears from your view straight away. We review every report within 24 hours. Content that breaks the [Circle rules](/terms#circle) is removed and the account that posted it is suspended.",
       ],
     },
     {

@@ -173,8 +173,8 @@ Plain reference pages in the /about frame (`components/legal/LegalDoc.tsx`, `app
 - Answered by wik on 9 Dec 2026: the operator is an individual (Satwik Mekala), support is wik@liftwithstack.com, the
   minimum age is 16, OpenRouter may not use inputs or outputs, PostHog discards IPs and keeps events 1 year (free
   plan). If the PostHog plan or the OpenRouter settings change, update `lib/legal.ts`.
-- 10 Dec 2026 (App Review reconciliation): `LEGAL_IS_DRAFT` is `true` again while the placeholders listed at the top
-  of `lib/legal.ts` are open. Do not merge or deploy until they are replaced and it is back to `false`.
+- 10 Dec 2026 (App Review reconciliation): the text was brought in line with Stack 1.0 in production (evidence at the
+  top of `lib/legal.ts`). All placeholders are settled and `LEGAL_IS_DRAFT` is `false`.
 - The Terms and Privacy Policy describe the 14 days of free access and the subscription (Stack 1.0). No price is written on the
   pages; a test fails if one appears. Circle messages and photo captions are not described while they are off.
 - The app opens these URLs from `constants/legal.ts` (`LEGAL_URLS`); keep the paths stable.
