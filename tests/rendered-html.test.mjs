@@ -61,8 +61,13 @@ test("server-renders the Stack marketing page", async () => {
   assert.doesNotMatch(html, /Only the two of you|Conversations stay between|ANI’S PHONE|FOR YOU|Save to my routines/);
   // Nothing unreleased is promised: no "coming soon", and features awaiting confirmation stay out of production.
   assert.doesNotMatch(html, /Coming soon|COMING SOON/);
-  assert.doesNotMatch(html, /Smart Stacking|Cheer them on|Cheered on by|Monthly recap|Stackers|days to train with Stack|What does Stack cost|preview-ribbon|Apple Watch/);
-  assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /[₹€£]\s?\d|\$\d/);
+  assert.doesNotMatch(html, /Smart Stacking|Cheer them on|Cheered on by|Monthly recap|Stackers|preview-ribbon|Apple Watch/);
+  // Pricing, confirmed by the founder: a 14-day trial with no payment details, ₹129 a month, ₹999 a year.
+  assert.match(html, /id="pricing"[\s\S]*14(<!-- -->)? days to train with Stack\.[\s\S]*no subscription and no payment details/);
+  assert.match(html, /₹129[\s\S]*a month[\s\S]*₹999[\s\S]*a year/);
+  assert.match(html, /SAVE 35%/);
+  assert.match(html, /Subscriptions renew automatically, and you can cancel anytime in your App Store settings\./);
+  assert.doesNotMatch(html, /₹99(?!9)/);
   assert.match(html, /Also in every workout[\s\S]*Supersets/);
   // The weekly recap belongs to the Stack; the Home Screen widget is a one-line detail.
   assert.match(html, /This week’s blocks are on your Home Screen too\./);

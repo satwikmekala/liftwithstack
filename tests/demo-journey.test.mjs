@@ -153,15 +153,18 @@ test('unconfirmed features never show in production, and future ones never show 
     assert.equal(isShown(feature, 'preview'), status !== 'future', feature);
   }
   for (const feature of ['smartStacking', 'chatgptApp']) assert.equal(FEATURES[feature], 'future');
-  assert.ok(awaitingConfirmation().includes('pricing'));
+  assert.ok(!awaitingConfirmation().includes('pricing'));
 });
 
-test('pricing stays planned until verified, and a storefront is only shown for its own region', () => {
-  assert.equal(COMMERCE.verified, false);
-  assert.equal(FEATURES.pricing, 'confirm');
-  assert.equal(storefrontFor('en-IN').monthly, '₹99');
-  assert.equal(storefrontFor('en-GB'), null);
-  assert.equal(storefrontFor(undefined), null);
+test('pricing: confirmed India prices, the trial as built, and the yearly saving computed', () => {
+  const { yearlySaving } = load('lib/commerce.ts');
+  assert.equal(COMMERCE.verified, true);
+  assert.equal(FEATURES.pricing, 'public');
+  assert.equal(storefrontFor('en-IN').monthly, '₹129');
+  assert.equal(storefrontFor('en-IN').yearly, '₹999');
+  assert.equal(yearlySaving(), 35);
+  assert.equal(COMMERCE.trial.days, 14);
+  assert.match(COMMERCE.trial.lead, /no payment details/);
   assert.match(trialLine(), /^14 days of full access, starting with your first finished workout\.$/);
 });
 

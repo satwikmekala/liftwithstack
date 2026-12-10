@@ -120,3 +120,27 @@
 .trial-track p { margin-top: 10px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ash); }
 .trial-track p span:first-child { color: var(--accent); }
 @media (max-width: 640px) { .trial-track ol { gap: 3px; } .trial-track li { border-radius: 4px; } }
+
+/* 08 Pricing, v3: the trial first, then two plans, each beside the founder's comparison. */
+.pricing.pricing--v3 { max-width: 1040px; padding: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px 48px; align-items: start; }
+.pricing--v3 .pricing__title { font-size: clamp(34px, 4vw, 54px); }
+.pricing--v3 .pricing__trial { color: var(--bone); }
+.pricing--v3 .pricing__trial--then { margin-top: 12px; color: var(--ash); }
+.pricing--v3 .pricing__plans { margin: 0; grid-template-columns: 1fr; gap: 12px; }
+.pricing--v3 .pricing__after { grid-column: 1 / -1; margin-top: 0; font-size: 14px; color: #958b7d; }
+.plan-price { padding: 22px 22px 20px; border-radius: 24px; background: #201a15; box-shadow: inset 0 0 0 1px rgba(58, 50, 42, 0.8); }
+.plan-price:last-child { background: linear-gradient(180deg, rgba(255, 122, 61, 0.1), #201a15 60%); box-shadow: inset 0 0 0 1.5px rgba(255, 122, 61, 0.5); }
+.plan-price__name { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.16em; color: var(--ash); }
+.plan-price__name span { padding: 4px 8px; border-radius: 8px; background: var(--accent); color: var(--ink); letter-spacing: 0.08em; font-weight: 700; }
+.plan-price__amount { margin-top: 12px; font: 700 clamp(44px, 5vw, 60px)/1 var(--display); letter-spacing: -0.04em; }
+.plan-price__amount small { margin-left: 6px; font: 400 16px/1 var(--ui); letter-spacing: 0; color: var(--ash); }
+.plan-price__note { margin-top: 6px; font-size: 14px; color: var(--ash); }
+.plan-price__line { margin-top: 16px; font-size: 16px; font-weight: 600; color: var(--bone); }
+.plan-price__bars { margin-top: 12px; display: grid; gap: 6px; }
+.plan-price__bars p { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ash); }
+.plan-price__bars p b { font-weight: 400; color: var(--bone); }
+.plan-price__bar { display: block; height: 10px; border-radius: 5px; background: rgba(245, 240, 232, 0.14); margin-bottom: 6px; }
+.plan-price__bar--stack { width: var(--w); min-width: 10px; background: var(--accent); }
+@media (max-width: 860px) {
+  .pricing.pricing--v3 { grid-template-columns: 1fr; padding: 24px 18px; }
+}

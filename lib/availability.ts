@@ -51,7 +51,8 @@ export const FEATURES = {
   stackers: "confirm",
   /** Only on the unmerged 1.0 release line. */
   monthlyRecap: "confirm",
-  pricing: "confirm",
+  /** Confirmed by the founder on 10 Dec 2026: 14-day app-managed trial, ₹129 a month, ₹999 a year. */
+  pricing: "public",
   /** Shadow mode only: never user-visible in Build 22. */
   smartStacking: "future",
   /** The service exists; the app isn't submitted to ChatGPT. */

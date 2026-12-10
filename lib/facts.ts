@@ -240,7 +240,7 @@ export const FOUNDER_NOTE = {
 export const HOME_FAQ: { q: string; a: string; pricing?: boolean }[] = [
   { q: "What is Stack?", a: "A strength-training app for iPhone. Plan your training, log your lifts, and see your progress, with every finished workout becoming a block in Your Stack." },
   { q: "Is Stack on the App Store?", a: `As of ${FACTS_UPDATED_LONG}, Stack is in beta through TestFlight. To join, send a DM to @liftwithstack on Instagram.` },
-  { q: "What does Stack cost?", a: "You get 14 days of full access, starting with your first finished workout. After that, a subscription is needed to log new workouts; your history, progress and Stack stay open either way. The App Store shows the price for your country before you subscribe.", pricing: true },
+  { q: "What does Stack cost?", a: "Stack is free for 14 days from your first finished workout, with no payment details. After that it’s ₹129 a month or ₹999 a year in India, and the App Store shows the price for your country. Without a subscription, your history, progress and Stack stay open; only new workouts need one.", pricing: true },
   { q: "Do I need an account?", a: "No. You can start and log workouts on your iPhone without one, including offline. Cloud Sync and circles need you to sign in." },
   { q: "I already train. Can I bring my history?", a: "Yes. Import your workout history from a Hevy export, or paste a routine as text and Stack builds the workouts for you to review." },
   { q: "Who can see my training?", a: "Only you, unless you invite people into a private circle. Circles are invite only, there is no public feed, and you choose what friends see." },
