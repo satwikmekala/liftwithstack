@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import { GuideJsonLd } from "@/components/seo/JsonLd";
 import { RefShell } from "@/components/seo/RefShell";
 import { Download } from "@/components/ui/Download";
-import { FACTS_UPDATED, FACTS_UPDATED_LONG } from "@/lib/facts";
-import { GUIDES, guide as findGuide } from "@/lib/guides";
+import { GUIDES, guide as findGuide, longDate } from "@/lib/guides";
 import "../../about/about.css";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -22,8 +21,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: guide.title,
     description: guide.description,
     alternates: { canonical: path },
-    openGraph: { title: guide.title, description: guide.description, siteName: "Stack", type: "article", locale: "en_GB", url: path, images: [{ url: "/og.png", width: 1200, height: 630, alt: "Stack. Every workout stacks up." }] },
-    twitter: { card: "summary_large_image", title: guide.title, description: guide.description, images: ["/og.png"] },
+    openGraph: { title: guide.title, description: guide.description, siteName: "Stack", type: "article", locale: "en_GB", url: path, images: [{ url: `/og/guide-${guide.slug}.png`, width: 1200, height: 630, alt: "Stack. Every workout stacks up." }] },
+    twitter: { card: "summary_large_image", title: guide.title, description: guide.description, images: [`/og/guide-${guide.slug}.png`] },
   };
 }
 
@@ -36,10 +35,16 @@ export default async function GuidePage({ params }: Params) {
       <GuideJsonLd guide={guide} />
       <article>
         <header className="about__head">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/">Stack</a><span aria-hidden="true">›</span>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/guides">Guides</a>
+          </nav>
           <p className="eyebrow">{guide.eyebrow}</p>
           <h1 className="about__title">{guide.h1}</h1>
           {guide.intro.map((text, index) => <p key={text} className={index ? "about__intro" : "about__lead"}>{text}</p>)}
-          <p className="about__updated">Last updated <time dateTime={FACTS_UPDATED}>{FACTS_UPDATED_LONG}</time></p>
+          <p className="about__updated">Last updated <time dateTime={guide.updated}>{longDate(guide.updated)}</time></p>
         </header>
 
         {guide.sections.map((section) => (
@@ -59,6 +64,20 @@ export default async function GuidePage({ params }: Params) {
               <section key={q}><h3>{q}</h3><p>{a}</p></section>
             ))}
           </div>
+        </section>
+
+        <section className="about__section" aria-labelledby="related">
+          <h2 id="related">Keep reading</h2>
+          <ul className="guide__related">
+            {GUIDES.filter((item) => item.slug !== guide.slug).map((item) => (
+              // eslint-disable-next-line @next/next/no-html-link-for-pages
+              <li key={item.slug}><a href={`/guides/${item.slug}`}>{item.h1}</a></li>
+            ))}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <li><a href="/science">Remember when 10 kg felt heavy? The science of getting stronger</a></li>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <li><a href="/about">What is Stack? Features, price and availability</a></li>
+          </ul>
         </section>
 
         <section className="about__section about__get" aria-labelledby="get">

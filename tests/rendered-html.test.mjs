@@ -28,7 +28,7 @@ test("server-renders the Stack marketing page", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Stack \(liftwithstack\.com\): the iPhone workout tracker where every workout stacks up<\/title>/);
+  assert.match(html, /<title>Stack — Workout Tracker &amp; Strength Training App for iPhone<\/title>/);
   assert.match(html, /Every workout[\s\S]*stacks up\./);
   assert.match(html, /STRENGTH TRAINING[\s\S]*FOR IPHONE/);
   assert.match(html, /Plan your training\. Log your lifts\. See yourself getting stronger\./);
@@ -176,7 +176,7 @@ const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json"
 test("the home page tells search engines and assistants what Stack is", async () => {
   const html = await (await render()).text();
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.liftwithstack\.com\/?"/);
-  assert.match(html, /<meta name="description" content="Stack is a strength-training app for iPhone that makes training easier to start/);
+  assert.match(html, /<meta name="description" content="Plan your workouts, log your lifts, track your strength and train with friends\./);
   const graph = jsonLd(html);
   const app = graph.find((node) => [].concat(node["@type"]).includes("MobileApplication"));
   assert.equal(app.operatingSystem, "iOS");
@@ -193,7 +193,7 @@ test("the About page states the facts in plain HTML, and its FAQ data matches wh
   const response = await render("/about");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /<title>Stack \(liftwithstack\.com\) — iPhone Workout Tracker for Strength Training<\/title>/);
+  assert.match(html, /<title>What is Stack\? iPhone Workout Tracker for Strength Training<\/title>/);
   assert.equal(html.match(/<h1[\s>]/g).length, 1);
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.liftwithstack\.com\/about"/);
   assert.match(html, /<h1[^>]*>What is Stack\?<\/h1>/);
@@ -204,10 +204,11 @@ test("the About page states the facts in plain HTML, and its FAQ data matches wh
   assert.doesNotMatch(text, /whole life|outside the gym|other way around|Hevy Pro/i);
   for (const heading of ["At a glance", "Why Stack exists", "What you can do with Stack", "How Stack fits into a workout", "Questions and answers", "Want to try Stack?"]) assert.ok(text.includes(heading), heading);
   assert.match(text, /TestFlight beta\. Not on the App Store/);
-  // Nothing unverified: no price and no promises.
-  assert.doesNotMatch(text, /\bfree\b|subscription|\$\d|guaranteed/i);
+  // The confirmed price and trial are stated; nothing is promised beyond them.
+  assert.ok(text.includes("Price and free trial"));
+  assert.doesNotMatch(text, /\$\d|guaranteed/i);
   const faq = jsonLd(html).find((node) => node["@type"] === "FAQPage");
-  assert.equal(faq.mainEntity.length, 17);
+  assert.equal(faq.mainEntity.length, 19);
   // The other apps called Stack are named, so assistants don’t mix them up with this one.
   assert.match(text, /not the same app as “Stack - Gym Tracker”/);
   assert.match(text, /What makes Stack different/);
@@ -241,7 +242,7 @@ test("robots, sitemap and llms.txt welcome crawlers and assistants", async () =>
 
 test("each guide is a server-rendered article with its own FAQ, and keeps to the site's truth rules", async () => {
   const index = await (await render("/guides")).text();
-  for (const slug of ["choosing-a-workout-tracker", "workout-tracker-with-friends", "switch-from-hevy"]) {
+  for (const slug of ["choosing-a-workout-tracker", "workout-tracker-with-friends", "switch-from-hevy", "chatgpt-workout-plan"]) {
     assert.match(index, new RegExp(`href="/guides/${slug}"`));
     const response = await render(`/guides/${slug}`);
     assert.equal(response.status, 200, slug);

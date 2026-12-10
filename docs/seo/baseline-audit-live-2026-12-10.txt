@@ -1,0 +1,19 @@
+WARN  / description length  — 362 characters (aim for 50–160)
+WARN  / title length  — 83 characters
+WARN  /about title length  — 72 characters
+FAIL  /about has a breadcrumb in structured data
+FAIL  /guides has a breadcrumb in structured data
+WARN  /guides/choosing-a-workout-tracker description length  — 210 characters (aim for 50–160)
+FAIL  /guides/choosing-a-workout-tracker Article has datePublished and dateModified
+WARN  /guides/workout-tracker-with-friends description length  — 183 characters (aim for 50–160)
+WARN  /guides/workout-tracker-with-friends title length  — 74 characters
+FAIL  /guides/workout-tracker-with-friends Article has datePublished and dateModified
+FAIL  /guides/switch-from-hevy Article has datePublished and dateModified
+WARN  /science description length  — 181 characters (aim for 50–160)
+FAIL  /science Article has datePublished and dateModified
+FAIL  /science has a breadcrumb in structured data
+FAIL  the 404 page does not claim another page as canonical  — https://www.liftwithstack.com
+FAIL  /llms.txt and the home page agree on whether a price is public  — home true, llms false
+
+232/241 checks passed against https://www.liftwithstack.com
+Failed: /about has a breadcrumb in structured data; /guides has a breadcrumb in structured data; /guides/choosing-a-workout-tracker Article has datePublished and dateModified; /guides/workout-tracker-with-friends Article has datePublished and dateModified; /guides/switch-from-hevy Article has datePublished and dateModified; /science Article has datePublished and dateModified; /science has a breadcrumb in structured data; the 404 page does not claim another page as canonical; /llms.txt and the home page agree on whether a price is public

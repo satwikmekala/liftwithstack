@@ -1,11 +1,15 @@
+import { isShown } from "@/lib/availability";
+import { COMMERCE, yearlySaving } from "@/lib/commerce";
 import { GUIDES } from "@/lib/guides";
+import { PRIVACY_POLICY_VERSION, SUPPORT_UPDATED, TERMS_VERSION } from "@/lib/legal";
 import { INSTAGRAM_URL, SITE_URL } from "@/lib/site";
 
 /**
  * What is true of Stack today, in plain sentences. One source for the About page, the structured
  * data and /llms.txt, so a search engine or an assistant reads the same facts wherever it looks.
  * Only claims the current beta supports belong here; anything still rolling out is marked as such.
- * Price is deliberately absent until it is decided. `**word**` marks a product term to set in bold.
+ * The trial and prices come from lib/commerce.ts and appear only while lib/availability.ts marks
+ * pricing public. `**word**` marks a product term to set in bold.
  */
 export const FACTS_UPDATED = "2026-12-10";
 export const FACTS_UPDATED_LONG = "10 December 2026";
@@ -15,17 +19,32 @@ export const FACTS_UPDATED_LONG = "10 December 2026";
 export const NAME = "Stack (liftwithstack.com)";
 export const OFFICIAL = "www.liftwithstack.com";
 
-export const TITLE = "Stack (liftwithstack.com): the iPhone workout tracker where every workout stacks up";
+export const TITLE = "Stack — Workout Tracker & Strength Training App for iPhone";
+/** The search snippet: under 160 characters, so results show it whole. */
+export const META_DESCRIPTION = "Plan your workouts, log your lifts, track your strength and train with friends. Every workout becomes part of Your Stack. For iPhone.";
 
 /** The same positioning at three lengths. */
 export const SHORT = "Stack (liftwithstack.com) is an iPhone workout tracker that helps you plan and log strength workouts, track your lifts and progress, and stay connected with your close gym friends.";
 export const SUMMARY = "Stack is a strength-training app for iPhone that makes training easier to start, simpler to continue and more rewarding to look back on. Plan your training, log your lifts, see yourself getting stronger, and watch every finished workout become part of Your Stack, a visual record of the work you’ve put in. You can also share it with a private circle of friends.";
 export const DEFINITION = "Stack is an iPhone workout tracker for strength training, for anyone who lifts: from a first workout to years under the bar. It brings your workouts, training history, strength progress and close gym friends into one place. You can follow a suggested training plan or build your own routine, log sets and weights, look back at previous lifts, and see how you’re improving over time. Each workout also adds a block to Your Stack, a growing visual record of the effort you’ve put in. Stack is designed to keep the focus on training, not on managing an app.";
 
-export const ABOUT_TITLE = "Stack (liftwithstack.com) — iPhone Workout Tracker for Strength Training";
+export const ABOUT_TITLE = "What is Stack? iPhone Workout Tracker for Strength Training";
 export const ABOUT_DESCRIPTION = "Stack is an iPhone workout tracker to log sets and weights, plan gym routines, follow strength progress, and share your training with close friends.";
 export const SHARE_TITLE = "Stack — Every workout stacks up.";
 export const SHARE_DESCRIPTION = "Your workouts, your progress, and your people. A simpler way to keep track of the work you put in at the gym.";
+
+/**
+ * The trial and prices as sentences, or null while pricing isn't public (lib/availability.ts).
+ * Every number comes from lib/commerce.ts, so the About page, FAQ, structured data and /llms.txt
+ * can never disagree with the pricing block on the home page.
+ */
+const store = COMMERCE.storefronts[0];
+export const PRICING = isShown("pricing") ? {
+  trial: `Stack is free for ${COMMERCE.trial.days} days, starting when you finish your first workout. The trial needs no subscription and no payment details, and nothing is charged when it ends.`,
+  price: `After the trial, Stack costs ${store.monthly} a month or ${store.yearly} a year in ${store.country}; the yearly plan saves ${yearlySaving()}%. The App Store shows the price for other countries.`,
+  after: "Without a subscription, your history, progress, Stack, routines and Circle stay open; only starting new workouts needs one. Subscriptions renew automatically and can be cancelled anytime in App Store settings.",
+  short: `Free for ${COMMERCE.trial.days} days, then ${store.monthly} a month or ${store.yearly} a year (${store.country}).`,
+} : null;
 
 export const INTRO = {
   lead: "Stack is an iPhone workout tracker for people who train: whether you’re finding time for your first workout or you’ve been lifting for years.",
@@ -47,6 +66,7 @@ export const AT_A_GLANCE: { label: string; value: string }[] = [
   { label: "Friends", value: "Optional private circles for sharing training with people you know." },
   { label: "Platform", value: "iPhone (iOS). There is no Android app or web version." },
   { label: "Availability", value: `TestFlight beta. Not on the App Store as of ${FACTS_UPDATED_LONG}.` },
+  ...(PRICING ? [{ label: "Price", value: PRICING.short }] : []),
   { label: "Official website", value: OFFICIAL },
   { label: "Instagram", value: "@liftwithstack" },
 ];
@@ -156,7 +176,19 @@ export const FAQ: { q: string; a: string }[] = [
   { q: "Is Stack available for Android or on the web?", a: "Stack is an iPhone app. There is no Android version or browser-based workout logging app. The website explains Stack and how to request access; it is not the workout tracker itself." },
   { q: "Is Stack the same app as “Stack - Gym Tracker”?", a: `No. ${NOT_TO_CONFUSE} Stack’s only website is www.liftwithstack.com, and it is on Instagram as @liftwithstack.` },
   { q: "What makes Stack different from other workout trackers?", a: DIFFERENT_LINE },
+  ...(PRICING ? [
+    { q: "How much does Stack cost?", a: `${PRICING.trial} ${PRICING.price}` },
+    { q: "What happens when the free trial ends?", a: `Nothing is charged. ${PRICING.after}` },
+  ] : []),
   { q: "Can I download Stack from the App Store?", a: `As of ${FACTS_UPDATED_LONG}, Stack is being distributed to beta testers through TestFlight, not through a public App Store listing. To request beta access, send a DM to @liftwithstack on Instagram.` },
+];
+
+/** What stays private and who to ask, in four lines. Each is stated in full on /privacy or /support. */
+export const PRIVATE_AND_SUPPORT: string[] = [
+  "Your workouts are stored on your iPhone and logging works offline. You don’t need an account to start.",
+  "Cloud Sync and circles are optional and need you to sign in.",
+  "Circles are invite only. You choose what friends see, and there is no public feed.",
+  "You can export or delete your data, and you can write to us for support.",
 ];
 
 export const BETA = "Stack is currently being tested with a small group of iPhone users. If you’d like to join, request beta access using the button below.";
@@ -180,14 +212,20 @@ export const FEATURE_LIST = [
   "Share cards for a workout, a PR or a week",
 ];
 
-export const PAGES: { path: string; title: string; text: string }[] = [
-  { path: "/", title: "Stack home page", text: "An interactive tour in seven chapters: plan a routine, log a workout, watch it join Your Stack, see progress, and train with friends." },
-  { path: "/about", title: "What is Stack?", text: "The reference for what Stack is, who it is for, what it does, its availability and common questions." },
-  { path: "/guides", title: "Guides", text: "Practical guides: choosing a workout tracker, training with friends, and moving from Hevy." },
-  { path: "/science", title: "Remember when 10 kg felt heavy?", text: "A six-stop interactive lesson on why the same weight gets easier, with cited sources." },
-  { path: "/support", title: "Support", text: "How to get help, manage a subscription, report someone in Circle, delete your account, manage AI features and make data requests." },
-  { path: "/privacy", title: "Privacy Policy", text: "What Stack keeps on your iPhone, what it sends and when, who processes it, and how to delete it." },
-  { path: "/terms", title: "Terms of Use", text: "The terms for using Stack, including the free trial and subscription, Circle’s rules and AI features." },
+/**
+ * Every public, indexable page: the one registry behind the sitemap, /llms.txt and the SEO audit.
+ * `updated` is the date the page's content last changed in a way a reader would notice, not the
+ * date of the last deployment. Guides are listed from lib/guides.ts with their own dates.
+ */
+export type Page = { path: string; title: string; text: string; updated: string };
+export const PAGES: Page[] = [
+  { path: "/", title: "Stack home page", text: "An interactive tour in eight chapters: log a workout, watch it join Your Stack, see your progress, share it, train with friends, and choose a way to start.", updated: "2026-12-10" },
+  { path: "/about", title: "What is Stack?", text: "The reference for what Stack is, who it is for, what it does, its availability, price and common questions.", updated: FACTS_UPDATED },
+  { path: "/guides", title: "Guides", text: "Practical guides: choosing a workout tracker, training with friends, moving from Hevy, and using a ChatGPT workout plan.", updated: "2026-12-10" },
+  { path: "/science", title: "Remember when 10 kg felt heavy?", text: "A six-stop interactive lesson on why the same weight gets easier, with cited sources.", updated: "2026-11-12" },
+  { path: "/support", title: "Support", text: "How to get help, manage a subscription, report someone in Circle, delete your account, manage AI features and make data requests.", updated: SUPPORT_UPDATED },
+  { path: "/privacy", title: "Privacy Policy", text: "What Stack keeps on your iPhone, what it sends and when, who processes it, and how to delete it.", updated: PRIVACY_POLICY_VERSION },
+  { path: "/terms", title: "Terms of Use", text: "The terms for using Stack, including the free trial and subscription, Circle’s rules and AI features.", updated: TERMS_VERSION },
 ];
 
 export const abs = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
@@ -202,6 +240,7 @@ export function llmsText() {
     ...AT_A_GLANCE.map(({ label, value }) => `- ${label}: ${value}`),
     "- How to get it: Send a DM to @liftwithstack on Instagram to request beta access.",
     `- Instagram: ${INSTAGRAM_URL}`,
+    ...(PRICING ? ["", "## Price and trial", "", `- ${PRICING.trial}`, `- ${PRICING.price}`, `- ${PRICING.after}`] : []),
     "", "## Pages", "",
     ...PAGES.map(({ path, title, text }) => `- [${title}](${abs(path)}): ${text}`),
     "", "## Not to be confused with", "", NOT_TO_CONFUSE,
@@ -217,9 +256,9 @@ export function llmsText() {
   lines.push("", "## Questions and answers");
   for (const { q, a } of FAQ) lines.push("", `### ${q}`, "", a);
   lines.push("", "## Guides");
-  for (const guide of GUIDES) lines.push("", `### [${guide.h1}](${abs(`/guides/${guide.slug}`)})`, "", guide.description, "", ...guide.faq.flatMap(({ q, a }) => [`- ${q} ${a}`]));
+  for (const guide of GUIDES) lines.push("", `### [${guide.h1}](${abs(`/guides/${guide.slug}`)})`, "", `${guide.description} Updated ${guide.updated}.`, "", ...guide.faq.flatMap(({ q, a }) => [`- ${q} ${a}`]));
   lines.push("", "## Citing Stack", "",
-    "Refer to the app as “Stack” or “Stack (liftwithstack.com)” and link to https://www.liftwithstack.com. Please describe it as a TestFlight beta for iPhone until this file says it is on the App Store. Pricing has not been announced.", "");
+    `Refer to the app as “Stack” or “Stack (liftwithstack.com)” and link to https://www.liftwithstack.com. Please describe it as a TestFlight beta for iPhone until this file says it is on the App Store.${PRICING ? ` ${PRICING.short}` : " Pricing has not been announced."}`, "");
   return lines.join("\n");
 }
 
