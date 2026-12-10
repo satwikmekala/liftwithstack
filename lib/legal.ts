@@ -30,9 +30,11 @@
  * of their recent messages to the reporter (commit 176c1a5); encrypted backups are kept in Cloudflare R2
  * (docs/backup-and-recovery.md in the app repo); “free trial” is now “14 days of free access” (wik, 10 Dec).
  * Analytics are opt-in with no fitness measures or link addresses (1.0 branch 632bf4e, features/analytics).
- * Open items are marked [CONFIRM: …] and LEGAL_IS_DRAFT is true until each is settled: the 24-hour report review, photo screening going live (wik chose screening
- * with OpenAI’s moderation endpoint, 10 Dec; /v1/moderations: no training, no retention, per
- * developers.openai.com/api/docs/guides/your-data), routine link takedown, and scheduled backup runs
+ * Photo screening (OpenAI moderation endpoint; /v1/moderations: no training, no retention, per
+ * developers.openai.com/api/docs/guides/your-data) is live in production (API deploy 5454c52e at ae05a52, 10 Dec 14:48Z);
+ * routine link takedown is live and tested on the routine server (deploy 3c090d61).
+ * Open items are marked [CONFIRM: …] and LEGAL_IS_DRAFT is true until each is settled: the 24-hour report
+ * review and scheduled backup runs
  * (photo copies under production/media/ are pruned by a run, not by the bucket rule). Checked 10 Dec from wik’s dashboards: Supabase production is on the Pro plan (daily
  * backups kept 7 days, supabase.com/docs/guides/platform/backups); the R2 bucket stack-backups is in
  * Asia-Pacific and has an enabled rule that deletes objects under production/runs/ after 35 days (wik);
@@ -155,7 +157,7 @@ export const PRIVACY: LegalDocument = {
         "**Sharing with your Circle (optional):** photos are shared only while both Automatically share workouts and Photos are on in Circle’s Sharing settings. Then the photos from this week’s workouts that you share go to your friends, unless you lock a photo. A shared photo is uploaded to Stack’s cloud storage even if Back up Moments is off. Only your friends in Circle can see it, through links that expire after a few minutes. Locking a photo, making its workout private, or removing a friend stops sharing it with them.",
         "**Captions:** a line you write under a photo (up to 120 characters) stays on your iPhone unless that photo is shared with your Circle. While it is shared, the caption is stored with the shared photo and shown to the same friends. When the photo stops being shared, or is locked, deleted or removed, the caption goes with it.",
         "**Removing:** “Remove your Moments from Stack Cloud” stops sharing at once and deletes the photos from our storage after 7 days. Photos on your iPhone are not touched.",
-        "**Safety check before sharing:** a photo is checked automatically at the moment you share it with your Circle, and a profile picture when you upload it, before any friend can see it. Stack’s server sends the image itself (never a link, and nothing about you) to OpenAI’s moderation service, which looks for sexual content, graphic violence and self-harm imagery. A photo that is refused is not shown to anyone and stays private on your iPhone; a refused profile picture is not stored. If the check can’t run, the photo waits and is tried again; nothing is shown unchecked. OpenAI’s published terms say it does not use these images to train its models and does not keep content sent to this check. Photos that stay on your iPhone, and photos you only back up, are never checked or sent to OpenAI. When a photo is refused, Stack may send its team an alert that contains no names or content. [CONFIRM: photo screening is live in production]",
+        "**Safety check before sharing:** a photo is checked automatically at the moment you share it with your Circle, and a profile picture when you upload it, before any friend can see it. Stack’s server sends the image itself (never a link, and nothing about you) to OpenAI’s moderation service, which looks for sexual content, graphic violence and self-harm imagery. A photo that is refused is not shown to anyone and stays private on your iPhone; a refused profile picture is not stored. If the check can’t run, the photo waits and is tried again; nothing is shown unchecked. OpenAI’s published terms say it does not use these images to train its models and does not keep content sent to this check. Photos that stay on your iPhone, and photos you only back up, are never checked or sent to OpenAI. When a photo is refused, Stack may send its team an alert that contains no names or content.",
       ],
     },
     {
@@ -242,7 +244,7 @@ export const PRIVACY: LegalDocument = {
       id: "share-links",
       title: "Shared routine links",
       body: [
-        `When you share a routine as a link, Stack uploads the routine’s name, workout names, exercise names and any custom exercises to Stack’s routine server, which creates a link at liftwithstack.com/r/…. The link does not include your name or account. **Anyone who has the link can see the routine.** Links do not expire and are not connected to your account, so deleting your account does not remove them. To remove a link, send it to ${CONTACT} and we will take it down. [CONFIRM: routine link takedown exists on the server and has been tested] Share a routine as a link only if you’re happy for anyone with the link to see it.`,
+        `When you share a routine as a link, Stack uploads the routine’s name, workout names, exercise names and any custom exercises to Stack’s routine server, which creates a link at liftwithstack.com/r/…. The link does not include your name or account. **Anyone who has the link can see the routine.** Links do not expire and are not connected to your account, so deleting your account does not remove them. To remove a link, send it to ${CONTACT} and we will take it down. Share a routine as a link only if you’re happy for anyone with the link to see it.`,
       ],
     },
     {
@@ -340,7 +342,7 @@ export const PRIVACY: LegalDocument = {
           ["Start date of your 14 days of free access", "On your iPhone until you erase it (it can stay after the app is deleted); with your account until you delete the account"],
           ["Subscription status", "On Stack’s servers and at RevenueCat until you delete your account"],
           ["Subscription event log", "90 days"],
-          ["Shared routine links", "Until you ask us to remove one [CONFIRM: routine link takedown]"],
+          ["Shared routine links", "Until you ask us to remove one"],
           ["Backup copies", "Up to 35 days"],
           ["Stack in ChatGPT", "Routines and searches are not stored. Request logs (no routine, search words or IP address): as Server logs below"],
           ["Usage analytics", "Up to 1 year"],
@@ -453,7 +455,7 @@ export const TERMS: LegalDocument = {
           "No spam, and no pretending to be someone else.",
           "Share photos only of yourself, or of people who agreed to it.",
         ] },
-        "**Stack has zero tolerance for objectionable content and abusive users.** Photos are checked automatically before they are shared, and a photo that fails the check is not shared. We remove content that breaks these rules and suspend or end the accounts that post it. You can report or block anyone, at any time. [CONFIRM: photo screening is live in production]",
+        "**Stack has zero tolerance for objectionable content and abusive users.** Photos are checked automatically before they are shared, and a photo that fails the check is not shared. We remove content that breaks these rules and suspend or end the accounts that post it. You can report or block anyone, at any time.",
       ],
     },
     {
@@ -697,7 +699,7 @@ export const SUPPORT: LegalDocument = {
       title: "Data requests",
       body: [
         `To ask for a copy of your data, a correction, or deletion, email ${CONTACT}. You can export your workout history any time in Settings → Manage data → Export workout history.`,
-        `To take down a shared routine link, email the link to ${CONTACT}. [CONFIRM: routine link takedown exists on the server and has been tested]`,
+        `To take down a shared routine link, email the link to ${CONTACT}.`,
       ],
     },
     {
