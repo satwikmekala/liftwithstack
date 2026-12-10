@@ -10,6 +10,9 @@ export type Guide = {
   h1: string;
   description: string;
   eyebrow: string;
+  /** First published, and the last time its content changed (ISO dates). */
+  published: string;
+  updated: string;
   intro: string[];
   sections: GuideSection[];
   faq: { q: string; a: string }[];
@@ -18,10 +21,12 @@ export type Guide = {
 export const GUIDES: Guide[] = [
   {
     slug: "choosing-a-workout-tracker",
-    title: "How to choose a workout tracker app for the gym — Stack",
+    published: "2026-11-17",
+    updated: "2026-11-17",
+    title: "How to Choose a Workout Tracker App for the Gym | Stack",
     h1: "How to choose a workout tracker app",
     eyebrow: "GUIDE · CHOOSING AN APP",
-    description: "What matters in a gym workout tracker: fast logging, remembering last time, visible progress, a plan when you need one, offline use and how social you want it to be. Plus where Stack fits, and where it doesn’t.",
+    description: "What matters in a gym workout tracker: fast logging, remembering last time, visible progress, a plan when you need one and offline use. Plus where Stack fits.",
     intro: [
       "The best workout tracker is the one you still open in week ten. Most apps can record sets and reps. What separates them is how little they get in the way, and whether they make your progress obvious.",
       "This guide is written by the team behind Stack, an iPhone workout tracker, so we’ve been clear about where Stack fits and where it doesn’t.",
@@ -59,10 +64,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "workout-tracker-with-friends",
-    title: "A workout tracker for training with friends, without a public feed — Stack",
+    published: "2026-11-17",
+    updated: "2026-12-10",
+    title: "Workout Tracker With Friends, Without a Public Feed | Stack",
     h1: "A workout tracker for training with your friends",
     eyebrow: "GUIDE · TRAINING WITH FRIENDS",
-    description: "Stack’s private circles let you see how your gym friends’ week is going and send a nudge, without followers, leaderboards or a public feed. iPhone workout tracker, in TestFlight beta.",
+    description: "Stack’s private circles let you see how your gym friends’ week is going and send a nudge. No followers, leaderboards or public feed. For iPhone.",
     intro: [
       "Most people who stick with the gym have someone: a friend who trains, a group chat, a partner who asks if you went today. Stack is built around that small group, not an audience.",
     ],
@@ -73,6 +80,14 @@ export const GUIDES: Guide[] = [
         "Send a nudge. A few kind words, no streaks and no leaderboard.",
         "You choose what friends see. By default, this week’s Stack. Share more, or pause sharing, any time.",
         "No public feed, no leaderboard and no streaks.",
+      ] },
+      { title: "Who can see what", points: [
+        "Only people you’ve both accepted: by request, an invite link or scanning your Stack code. There is no directory and no suggested people.",
+        "Friends always see your name and handle.",
+        "You decide whether they see your Stack, this week’s blocks or your full Stack.",
+        "Your notes and how long you trained are never shared.",
+        "Pause sharing and friends see that you’ve paused, and nothing else. Your own Stack keeps growing.",
+        "You can remove or block someone at any time. They aren’t notified.",
       ] },
       { title: "Your Stack, shared", body: ["Every finished workout becomes a block in Your Stack, coloured by the muscles you trained, and every week becomes a layer. Friends see the same picture, so you can tell how their week is going at a glance."] },
       { title: "Why private instead of public", body: ["A public feed rewards the workouts that look good. A private circle rewards showing up. When the only people watching are the ones who train with you, a light week is just a light week, and a nudge from a friend means more than a like from a stranger."] },
@@ -86,6 +101,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "switch-from-hevy",
+    published: "2026-11-17",
+    updated: "2026-12-10",
     title: "Moving from Hevy to Stack: import your workout history",
     h1: "Moving from Hevy to Stack",
     eyebrow: "GUIDE · SWITCHING APPS",
@@ -95,12 +112,22 @@ export const GUIDES: Guide[] = [
     ],
     sections: [
       { title: "How to import", steps: [
-        "In Hevy, export your workouts as a CSV file.",
+        "In Hevy, open Profile, then Settings (the gear at the top).",
+        "Choose Export & Import Data, then Export Data, then Export Workouts. The export is the same on Hevy’s free and Pro plans.",
+        "In the share sheet, choose Save to Files to keep the CSV file on your iPhone.",
         "In Stack, open Settings, then Manage data, and choose Import workout history.",
-        "Pick the file, check what Stack found, then import.",
-      ] },
+        "Tap Choose Hevy CSV file, pick the file, check what Stack found, then import.",
+      ], note: "Stack reads Hevy CSV files up to 10 MB, with up to 5,000 workouts and 50,000 sets." },
       { title: "Bringing a routine", body: ["Routines aren’t in the export file. Paste the routine as text and Stack builds the workouts for you to review, or put it together in the routine builder."] },
       { title: "What carries over", body: ["Your workouts with their exercises, sets, reps and weights. Exercises Stack doesn’t know are added as custom exercises. Anything already in Stack is kept."] },
+      { title: "Should you move, or stay with Hevy?", body: [
+        "Both are good workout loggers, and they suit different people. This is how we’d put it, as the team that makes Stack.",
+      ], points: [
+        "Stay with Hevy if you train on Android or want a web app. Stack is iPhone only.",
+        "Stay with Hevy if you enjoy a public feed with followers. Stack shares only with a private, invite-only circle.",
+        "Try Stack if you want to see your training build up: every workout a block, every week a layer.",
+        "Try Stack if you’d rather keep up with a few gym friends than an audience.",
+      ], note: "Comparison checked in December 2026. Apps change, so check Hevy’s own site for what it offers today." },
       { title: "What’s new once you’re in Stack", points: [
         "Your Stack: every workout becomes a block, every week a layer",
         "A 3D Body Map of the muscles each workout reaches",
@@ -112,9 +139,58 @@ export const GUIDES: Guide[] = [
     faq: [
       { q: "Can I import my Hevy workouts into Stack?", a: "Yes. Stack imports your workout history from a Hevy CSV export. Routines can be pasted as text or rebuilt in Stack." },
       { q: "Will I lose my training history if I move from Hevy to Stack?", a: "No. Imported workouts keep their exercises, sets, reps and weights, so your lift history comes with you." },
+      { q: "How do I export my workouts from Hevy?", a: "In Hevy, go to Profile, then Settings, then Export & Import Data, then Export Data, then Export Workouts, and save the CSV file. The export is available on Hevy’s free and Pro plans." },
       { q: "Is Stack a good alternative to Hevy?", a: "If you want progress you can see, with every workout as a block in Your Stack, and to train with a few friends in a private circle rather than a public feed, Stack is worth trying. It is iPhone only and in TestFlight beta." },
+    ],
+  },
+  {
+    slug: "chatgpt-workout-plan",
+    published: "2026-12-10",
+    updated: "2026-12-10",
+    title: "How to Use a ChatGPT Workout Plan in a Workout Tracker",
+    h1: "How to use a ChatGPT workout plan in Stack",
+    eyebrow: "GUIDE · ROUTINES",
+    description: "Got a workout plan from ChatGPT or another assistant? Paste it into Stack and it becomes workouts you can review, edit and log. Here’s how.",
+    intro: [
+      "A chatbot can write you a decent routine in a few seconds. The hard part comes after: the plan sits in a chat window while you’re at the gym trying to remember what day two was.",
+      "Stack doesn’t connect to ChatGPT. It does something simpler: you paste the plan as text and Stack turns it into workouts you can log.",
+    ],
+    sections: [
+      { title: "1. Ask for a plan that’s easy to paste", body: ["Tell the assistant how many days you train, what equipment you have and how long you want each workout to be. Then ask it to write the plan as plain text."],
+        points: [
+          "One workout per heading, such as Day 1 or Push",
+          "One exercise per line",
+          "Sets and reps on the same line, like 3 x 8",
+        ] },
+      { title: "2. Paste it into Stack", steps: [
+        "Copy the plan from the chat.",
+        "In Stack, open Routines and tap the plus button.",
+        "Choose Paste my routine and paste the text.",
+        "Stack sorts it into workouts and exercises. Check them, change anything that’s off, then save.",
+      ], note: "Stack uses a language model to read pasted text, so this step needs a connection and your permission. Logging workouts doesn’t." },
+      { title: "3. Check it before you lift", body: ["A generated plan is a starting point, not coaching. Read it through once before your first workout."],
+        points: [
+          "Do the exercise names match what your gym has?",
+          "Is the amount of work realistic for the time you have?",
+          "Start with weights you’re sure of, and add from there.",
+        ] },
+      { title: "4. Train, and let the plan improve itself", body: ["Once the routine is saved it works like any other in Stack. Last time’s weights are filled in, every workout becomes a block in Your Stack, and your lift history shows whether the plan is working. Swap an exercise or edit the routine whenever you like."] },
+      { title: "It works for any plan in text", body: ["The same steps work for a routine from your Notes app, a message from a coach or a friend’s plan. If you can copy it, you can paste it."] },
+    ],
+    faq: [
+      { q: "Does Stack connect to ChatGPT?", a: "No. Stack doesn’t link to ChatGPT or any other assistant. You copy the plan as text and paste it into Stack, which turns it into workouts you can review and edit." },
+      { q: "Can I import a ChatGPT workout plan into a workout tracker?", a: "Yes, in Stack. Open Routines, tap the plus button, choose Paste my routine and paste the plan. Stack sorts it into workouts with exercises, sets and reps for you to check before saving." },
+      { q: "What format should the plan be in?", a: "Plain text works best: a heading for each workout, one exercise per line, and sets and reps on the same line, such as 3 x 8." },
+      { q: "Can I edit the routine after pasting it?", a: "Yes. You review the workouts before saving and can change exercises, order, sets and reps at any time afterwards." },
     ],
   },
 ];
 
 export const guide = (slug: string) => GUIDES.find((item) => item.slug === slug);
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "2026-12-10" → "10 December 2026", without a time zone in the way. */
+export function longDate(iso: string) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${day} ${MONTHS[month - 1]} ${year}`;
+}

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { SiteJsonLd } from "@/components/seo/JsonLd";
 import { Analytics } from "@/components/ui/Analytics";
 import { PreviewRibbon } from "@/components/ui/PreviewRibbon";
@@ -13,6 +14,8 @@ import { ScienceTeaser } from "@/components/sections/ScienceTeaser";
 import { Stronger } from "@/components/sections/Stronger";
 import { StackFinale } from "@/components/stack/StackFinale";
 import { circleAvailability, isShown } from "@/lib/availability";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /**
  * One workout, an entire journey, in eight chapters:

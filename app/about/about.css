@@ -76,3 +76,12 @@
 @media (max-width: 640px) {
   .about__diff { grid-template-columns: 1fr; }
 }
+
+/* Breadcrumbs and related links on reference pages. */
+.crumbs { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 13.5px; color: var(--ash); }
+.crumbs a { color: var(--ash); text-decoration: underline; text-decoration-color: rgba(169, 159, 145, 0.35); text-underline-offset: 3px; min-height: 24px; display: inline-flex; align-items: center; }
+.crumbs a:hover { color: var(--bone); }
+.guide__related { display: grid; gap: 10px; padding: 0; list-style: none; }
+.guide__related a { color: var(--bone); text-decoration: underline; text-decoration-color: rgba(245, 240, 232, 0.3); text-underline-offset: 4px; }
+.guide__related a:hover { text-decoration-color: var(--accent); }
+.guide__steps, .guide__points, .guide__related { list-style: none; padding-left: 0; margin-left: 0; }

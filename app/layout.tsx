@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { SUMMARY, TITLE } from "@/lib/facts";
+import { META_DESCRIPTION, TITLE } from "@/lib/facts";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import "./chapters.css";
@@ -16,7 +16,7 @@ const display = localFont({ src: "./fonts/BricolageGrotesque-Latin.woff2", varia
 const ui = localFont({ src: "./fonts/HankenGrotesk-Latin.woff2", variable: "--font-ui", weight: "400 700", display: "swap" });
 const mono = localFont({ src: "./fonts/JetBrainsMono-Latin.woff2", variable: "--font-mono", weight: "400 700", display: "swap" });
 
-const description = SUMMARY;
+const description = META_DESCRIPTION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,7 +25,8 @@ export const metadata: Metadata = {
   applicationName: "Stack",
   category: "Health & Fitness",
   keywords: ["Stack", "workout tracker", "gym log", "strength training app", "iPhone workout app", "lifting tracker", "Hevy import"],
-  alternates: { canonical: "/" },
+  // No canonical here: a layout canonical is inherited by every page that forgets its own (and by
+  // the 404 page). Each indexable page declares its own; scripts/seo-audit.mjs checks that.
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 } },
   // The SVG is the Stack mark; keep a PNG fallback for browsers that do not
   // support SVG favicons and advertise it as the legacy shortcut icon too.

@@ -3,15 +3,15 @@ import { Fragment } from "react";
 import { FaqJsonLd } from "@/components/seo/JsonLd";
 import { RefShell } from "@/components/seo/RefShell";
 import { Download } from "@/components/ui/Download";
-import { ABOUT_DESCRIPTION, ABOUT_TITLE, AT_A_GLANCE, DIFFERENT, DIFFERENT_LINE, NOT_TO_CONFUSE, BETA, CAN_DO, FACTS_UPDATED, FACTS_UPDATED_LONG, FAQ, FLOW, FLOW_CLOSE, INTRO, SHARE_DESCRIPTION, SHARE_TITLE, WHY } from "@/lib/facts";
+import { ABOUT_DESCRIPTION, ABOUT_TITLE, AT_A_GLANCE, DIFFERENT, DIFFERENT_LINE, NOT_TO_CONFUSE, BETA, CAN_DO, PRICING, PRIVATE_AND_SUPPORT, FACTS_UPDATED, FACTS_UPDATED_LONG, FAQ, FLOW, FLOW_CLOSE, INTRO, SHARE_DESCRIPTION, SHARE_TITLE, WHY } from "@/lib/facts";
 import "./about.css";
 
 export const metadata: Metadata = {
   title: ABOUT_TITLE,
   description: ABOUT_DESCRIPTION,
   alternates: { canonical: "/about" },
-  openGraph: { title: SHARE_TITLE, description: SHARE_DESCRIPTION, siteName: "Stack", type: "article", locale: "en_GB", url: "/about", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Stack. Every workout stacks up." }] },
-  twitter: { card: "summary_large_image", title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: ["/og.png"] },
+  openGraph: { title: SHARE_TITLE, description: SHARE_DESCRIPTION, siteName: "Stack", type: "article", locale: "en_GB", url: "/about", images: [{ url: "/og/about.png", width: 1200, height: 630, alt: "Stack. Every workout stacks up." }] },
+  twitter: { card: "summary_large_image", title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: ["/og/about.png"] },
 };
 
 /** Sets `**product terms**` in bold. */
@@ -74,6 +74,30 @@ export default function About() {
                 {topic.note && <p className="about__note">{topic.note}</p>}
               </section>
             ))}
+          </section>
+
+          {PRICING && <section className="about__section about__prose" aria-labelledby="price">
+            <h2 id="price">Price and free trial</h2>
+            <p>{PRICING.trial}</p>
+            <p>{PRICING.price}</p>
+            <p>{PRICING.after}</p>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <p className="about__after"><a href="/#pricing">See the plans on the home page</a></p>
+          </section>}
+
+          <section className="about__section about__prose" aria-labelledby="privacy-support">
+            <h2 id="privacy-support">Privacy and support</h2>
+            <ul className="guide__points">{PRIVATE_AND_SUPPORT.map((line) => <li key={line}>{line}</li>)}</ul>
+            <p className="about__after">
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/privacy">Privacy Policy</a>
+              <span aria-hidden="true"> · </span>
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/support">Support</a>
+              <span aria-hidden="true"> · </span>
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/terms">Terms of Use</a>
+            </p>
           </section>
 
           <section className="about__section" aria-labelledby="flow">
