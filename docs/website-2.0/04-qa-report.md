@@ -79,3 +79,45 @@ arrival. INP was not measured in the lab.
 - The pinned finale is still 360 vh of scroll on desktop.
 - The 52-week tower is thin on small phones; the week picker and panel carry the detail.
 - Local review of gated content needs `STACK_SITE_STAGE=preview npm run dev`.
+
+
+## Creative pass II (aedd4cb and after)
+
+Local checks, Chromium headless with SwiftShader, on the vinext dev server in preview stage unless noted.
+
+| Check | Result |
+| --- | --- |
+| Unit and rendered-page tests | 25/25 pass (new: `/review/*` is 404 in production; Circle shows only confirmed parts) |
+| Types, lint | 0 errors (lint warnings are the existing `<img>` notes) |
+| `next build` (Vercel's build) | Passes; `/review/*` prerenders with status 404 in production |
+| axe, WCAG 2.2 AA | Home 0 violations, production and preview stage, desktop and mobile. `/science` 0 after two inherited fixes below |
+| Keyboard | Every focus stop visible; overture index and Circle towers reachable; Enter on an index line moves the scene |
+| Touch (390 × 844, touch) | Tapping a tower selects a friend; the bolt cheers |
+| Reduced motion | Every overture and illuminated line visible with no sticky scenes; Stack shows its finished state |
+| Short viewports | 1280 × 620 and 390 × 600: overture copy fits; type and phones scale to height |
+| WebGL off | Canvases report failure, text fallbacks shown, no page errors |
+
+**Inherited `/science` fixes (localized):** answered options and questions further down no longer dim by
+opacity (3.44:1, 1.86:1 and 2.1:1 before); they step back by colour and saturation and keep AA. The mobile lesson
+rail's links are 24 px wide (WCAG 2.2 target size).
+
+**Performance (lab, `next start`, same method as above):**
+
+| Home page | 2.0 mobile | Pass II mobile | 2.0 desktop | Pass II desktop |
+| --- | --- | --- | --- | --- |
+| LCP | 1,000–1,144 ms | 1,136 ms | 964–1,008 ms | 1,060 ms |
+| CLS | 0 | 0 | 0 | 0 |
+| Long-task time over 50 ms | 255–297 ms | 317 ms | 146–160 ms | 176 ms |
+| JavaScript | 324 KB | 325 KB | 324 KB | 325 KB |
+| CSS | 26 KB | 32 KB | 26 KB | 32 KB |
+| DOM elements | 2,631 | 2,998 | 2,631 | 2,998 |
+
+Slightly more main-thread work and DOM from the new scenes; no new dependency, no new WebGL context at load
+(the figure and the Stack still load on approach). Single runs; treat ±60 ms LCP as noise.
+
+**Recordings:** `outputs/walkthrough-pass2/walkthrough-desktop.mp4` (54 s) and `walkthrough-mobile.mp4` (66 s),
+preview stage, including a cheer in the Circle chapter. Git-ignored; not in the repo.
+
+**Still unverified in pass II:** physical iPhone Safari, WebKit (no binary on this machine), VoiceOver, field
+vitals. The Vercel preview built successfully but sits behind Vercel's login, so it was not opened from this
+machine; the founder can open it signed in.

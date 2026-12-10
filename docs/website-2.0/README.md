@@ -10,7 +10,14 @@ Branch `feature/website-2.0`. Nothing here is deployed to production.
 | [03a-creative-research.md](03a-creative-research.md) | Notes on ten product pages and what they teach |
 | [04-qa-report.md](04-qa-report.md) | Functional, accessibility and performance results, 1.0 against 2.0 |
 | [05-release-checklist.md](05-release-checklist.md) | What must be true before this goes to production |
-| `screens/` | Before-and-after and journey screenshots |
+| [06-circle-inventory.md](06-circle-inventory.md) | Private Circle in Build 22: every surface, its copy, flags and privacy model |
+| [07-routines-intelligence-study.md](07-routines-intelligence-study.md) | Routines, Get Stack's Plan, Smart Stacking engine and Stack in ChatGPT, as built |
+| [08-creative-pass-2.md](08-creative-pass-2.md) | Creative pass II: visitor review, explorations, chosen directions and why |
+| `screens/` | Before-and-after and journey screenshots (first 2.0) |
+| `screens-pass2/` | Pass II: 1.0 / 2.0 / pass II comparison, opening and Circle explorations, key compositions |
+
+Design review on a preview deployment: `/review` lists the opening and Circle explorations and the unreleased
+ChatGPT and Smart Stacking designs. Those routes return 404 in production.
 
 Status words used throughout: **implemented** (code exists), **tested** (an automated or scripted check passed),
 **partially verified** (checked in emulation only), **unverified** (not checked; reason given).
