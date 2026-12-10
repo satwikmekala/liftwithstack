@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore, type CSSProperties } from "react";
 import { MiniStack, stackAspect, TRUE_UNIT } from "@/components/stack/MiniStack";
 import { useDemoJourney } from "@/components/stack/DemoJourney";
-import { COMMERCE, storefrontFor, trialLine } from "@/lib/commerce";
+import { COMMERCE, storefrontFor } from "@/lib/commerce";
 import { block } from "@/lib/stack/model";
 import { muscle } from "@/lib/tokens";
 
@@ -29,18 +29,24 @@ const subscribe = () => () => {};
 export function Pricing() {
   const locale = useSyncExternalStore(subscribe, () => navigator.language, () => undefined);
   const store = storefrontFor(locale);
+  const days = COMMERCE.trial.days;
   return (
     <section className="pricing" id="pricing" aria-labelledby="pricing-title">
       <p className="eyebrow">PRICING</p>
-      <h3 id="pricing-title" className="pricing__title">Try all of it first.</h3>
-      <p className="pricing__trial">{trialLine()} Not when you download it.</p>
+      <h3 id="pricing-title" className="pricing__title">{days} days to train with Stack.</h3>
+      <p className="pricing__trial">{COMMERCE.trial.lead}</p>
+      {/* The trial as days: the first is your first finished workout. */}
+      <div className="trial-track" aria-hidden="true">
+        <ol>{Array.from({ length: days }, (_, index) => <li key={index} style={{ "--i": index } as CSSProperties}>{index === 0 && <span className="trial-track__block" />}</li>)}</ol>
+        <p><span>Day 1 · your first workout</span><span>Day {days}</span></p>
+      </div>
       <div className="pricing__plans">
         {store ? <>
           <div className="pricing__plan"><p className="bm-label mono">MONTHLY</p><p className="pricing__price">{store.monthly}<small> a month</small></p></div>
           <div className="pricing__plan"><p className="bm-label mono">YEARLY</p><p className="pricing__price">{store.yearly}<small> a year</small></p></div>
-        </> : <p className="pricing__elsewhere">Monthly or yearly. {COMMERCE.elsewhere}</p>}
+        </> : <p className="pricing__elsewhere">Then monthly or yearly. {COMMERCE.elsewhere}</p>}
       </div>
-      <p className="pricing__after">{COMMERCE.afterTrial} Nothing is charged when the trial ends.</p>
+      <p className="pricing__after">{COMMERCE.afterTrial}</p>
       {store && <p className="example-note">Prices for {store.country}. {COMMERCE.elsewhere}</p>}
     </section>
   );

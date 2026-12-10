@@ -175,3 +175,35 @@ test('the curated example is one workout everywhere: its weight is in this week 
 test('measurement records a size band, never the workout', () => {
   assert.deepEqual([1, 3, 8, 18].map(bucket), ['1', '2-5', '6-10', '11+']);
 });
+
+test("example lifts: trends are computed from the series and agree with Your lifts", () => {
+  const { LIFT_SERIES, trendLine, lastSet, isRecord, axisFor } = load('lib/progress.ts');
+  assert.deepEqual(LIFT_SERIES.map((lift) => lastSet(lift)), ['82.5 kg × 8', '100 kg × 6', '140 kg × 5']);
+  assert.equal(trendLine(LIFT_SERIES[0]), 'Up 12.5 kg since 30 Jul (+17.9%)');
+  assert.equal(trendLine(LIFT_SERIES[1]), 'Up 15 kg since 29 Jul (+17.6%)');
+  assert.equal(trendLine(LIFT_SERIES[2]), 'Up 20 kg since 27 Jul (+16.7%)');
+  for (const lift of LIFT_SERIES) {
+    // The last workout is always a record: it is the gold point the graph finishes on.
+    assert.ok(isRecord(lift.points, lift.points.length - 1), lift.name);
+    assert.ok(!isRecord(lift.points, 0));
+    const axis = axisFor(lift.points);
+    assert.ok(axis.min < Math.min(...lift.points) && axis.max >= Math.max(...lift.points));
+    assert.ok(axis.ticks.length >= 3 && axis.ticks.every((tick) => tick > axis.min && tick <= axis.max), lift.name);
+  }
+});
+
+test("the Circle story: one workout, one PR, consistent everywhere, and only what may be shown", () => {
+  const { ANI_LEGS, ANI_SHARED, storyPath, THREAD, PEOPLE } = load('lib/circle-story.ts');
+  assert.equal(ANI_LEGS.record.lift, 'Barbell Squat');
+  assert.equal(ANI_LEGS.record.set, '85 kg × 5');
+  assert.equal(ANI_SHARED.exercises.length, ANI_LEGS.exercises, 'the shared workout is the one on the card');
+  assert.equal(ANI_SHARED.sets, 18);
+  assert.equal(ANI_SHARED.exercises[0].name, 'Barbell Squat');
+  const all = storyPath({ cheers: true, prReplies: true, stackers: true });
+  assert.deepEqual(all, ['feed', 'cheer', 'talk', 'about', 'typing', 'sent', 'reply', 'workout', 'save']);
+  // Build 22 has no PR replies: the reply is about the workout. Without Stackers the story ends at Ani's words.
+  assert.deepEqual(storyPath({ cheers: true, prReplies: false, stackers: false }), ['feed', 'cheer', 'talk', 'typing', 'sent', 'reply']);
+  assert.ok(!storyPath({ cheers: false, prReplies: true, stackers: true }).includes('cheer'));
+  assert.equal(PEOPLE.ani.name, 'Ani');
+  assert.ok(THREAD.every((message) => !/\b(she|her)\b/i.test(message.text)));
+});

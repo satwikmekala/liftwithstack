@@ -15,7 +15,8 @@ export type TrackEvent =
   | "demo_set_logged"      // a set was logged in a demo; props: surface (logger | lock)
   | "demo_complete"        // the demo workout became a block; props: sets (bucketed)
   | "routine_interaction"  // props: action (plan_days | read_routine | way), value
-  | "circle_interaction"   // props: action (tower | cheer | nudge), value: an example person
+  | "circle_interaction"   // props: action (tower | cheer | nudge | reply | send | open_workout | save), value: an example person
+  | "progress_interaction" // props: action (lift), value: an example lift
   | "chapter_view"         // a chapter stayed in view; props: chapter
   | "stack_interaction"    // props: action (year | week | block)
   | "nav_click";           // props: target

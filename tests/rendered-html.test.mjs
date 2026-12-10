@@ -33,7 +33,7 @@ test("server-renders the Stack marketing page", async () => {
   assert.match(html, /STRENGTH TRAINING[\s\S]*FOR IPHONE/);
   assert.match(html, /Plan your training\. Log your lifts\. See yourself getting stronger\./);
   // Eight chapters, in order, each readable from its headline alone.
-  const chapters = ["Every workout", "Lift effortlessly.", "More lifting. Less looking at your phone.", "One workout.", "One year.", "See how far you’ve come.", "For the workouts you’re proud of.", "Keep up with your gym friends.", "What are we training today?", "Remember when 10", "It starts with one workout."];
+  const chapters = ["Every workout", "Lift effortlessly.", "More lifting. Less looking at your phone.", "One workout.", "One year.", "There’s a lot to discover in your progress.", "For the workouts you’re proud of.", "Keep up with your gym friends.", "What are we training today?", "Remember when 10", "It starts with one workout."];
   let at = 0;
   for (const headline of chapters) {
     const next = html.indexOf(headline, at);
@@ -61,7 +61,7 @@ test("server-renders the Stack marketing page", async () => {
   assert.doesNotMatch(html, /Only the two of you|Conversations stay between|ANI’S PHONE|FOR YOU|Save to my routines/);
   // Nothing unreleased is promised: no "coming soon", and features awaiting confirmation stay out of production.
   assert.doesNotMatch(html, /Coming soon|COMING SOON/);
-  assert.doesNotMatch(html, /Smart Stacking|Cheer them on|Cheered on by|Monthly recap|Stackers|Try all of it first|What does Stack cost|preview-ribbon|Apple Watch/);
+  assert.doesNotMatch(html, /Smart Stacking|Cheer them on|Cheered on by|Monthly recap|Stackers|days to train with Stack|What does Stack cost|preview-ribbon|Apple Watch/);
   assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /[₹€£]\s?\d|\$\d/);
   assert.match(html, /Also in every workout[\s\S]*Supersets/);
   // The weekly recap belongs to the Stack; the Home Screen widget is a one-line detail.
@@ -79,9 +79,10 @@ test("server-renders the Stack marketing page", async () => {
   assert.doesNotMatch(html, /\bAI\b|analy[sz]e your form|real-time feedback/i);
   assert.doesNotMatch(html, /<iframe/);
   // The RC6 refresh: Body Map, the recap, the new Progress tab, Get Stack's Plan.
-  // Progress: the example lift is ten weeks, 30 Jul to 8 Oct, 70 kg to 82.5 kg × 8, and labelled as an example.
-  assert.match(html, /YOUR PROGRESS[\s\S]*What did you train today\?[\s\S]*Remember when 70(&nbsp;|\u00a0| )kg was your best\?[\s\S]*Ten weeks later[\s\S]*Example history\./);
-  assert.doesNotMatch(html, /Same 8 reps|This is what it trained|YOUR TRAINING, ILLUMINATED/);
+  // Progress: the Progress grid is the chapter, no pinned scene before it. Example lifts end on the week's workouts.
+  assert.match(html, /YOUR PROGRESS[\s\S]*There’s a lot to discover in your progress\.[\s\S]*YOUR STRENGTH[\s\S]*Up 12\.5 kg since 30 Jul \(\+17\.9%\)/);
+  assert.doesNotMatch(html, /Same 8 reps|What did you train today|Remember when 70|class="lit/);
+  assert.match(html, /<button[^>]*class="lifts-card__row is-on"[^>]*aria-pressed="true"/);
   // Sharing: the founder's real Stories, and the true flow (copy a card, paste it in Instagram).
   assert.match(html, /id="share"[\s\S]*SHARE YOUR STACK[\s\S]*For the workouts you’re proud of\./);
   assert.equal((html.match(/src="\/share\/story-[a-z-]+-900\.webp"/g) ?? []).length, 3);

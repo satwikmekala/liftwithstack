@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BodyFigure } from "@/components/body/BodyFigure";
 import { Reveal } from "@/components/ui/Reveal";
 import { Icon } from "@/components/ui/Icon";
@@ -10,6 +10,8 @@ import { artFor } from "@/lib/exercises";
 import { color, muscle } from "@/lib/tokens";
 import { useDemoJourney } from "@/components/stack/DemoJourney";
 import { DONE_THIS_WEEK, weekGoalLine } from "@/lib/plan";
+import { axisFor, isRecord, LIFT_SERIES, lastSet, trendLine } from "@/lib/progress";
+import { track } from "@/lib/analytics";
 
 const WEEK = [
   { letter: "M", name: "Monday", state: "trained" },
@@ -23,20 +25,7 @@ const WEEK = [
 /** Where the rest of the week's workouts would fall, in the order they fill: Saturday, Friday, Sunday. */
 const NEXT_DAYS = ["Saturday", "Friday", "Sunday"];
 
-/** Bench Press, heaviest set at 8 reps, one point per workout; a gold point set a record. */
-const BENCH = [70, 70, 72.5, 72.5, 75, 75, 77.5, 77.5, 80, 80, 82.5];
-const DATES = ["30 Jul", "3 Sep", "8 Oct"];
-const AXIS = { min: 67.5, max: 85, ticks: [70, 75, 80, 85] };
 const CHART = { w: 520, h: 200, left: 6, right: 40, top: 12, bottom: 26 };
-const px = (index: number) => CHART.left + (index / (BENCH.length - 1)) * (CHART.w - CHART.left - CHART.right);
-const py = (value: number) => CHART.top + (1 - (value - AXIS.min) / (AXIS.max - AXIS.min)) * (CHART.h - CHART.top - CHART.bottom);
-const LINE = BENCH.map((value, index) => `${px(index)},${py(value)}`).join(" ");
-
-const LIFTS = [
-  { name: "Bench Press", set: "82.5 kg × 8", when: "Today" },
-  { name: "Barbell Squat", set: "100 kg × 6", when: "Yesterday" },
-  { name: "Deadlift", set: "140 kg × 5", when: "3 days ago" },
-];
 
 const TIMEFRAMES = [
   { id: "week", label: "This week", states: WEEK_STATES, workouts: 3 },
@@ -56,11 +45,33 @@ export function Progress() {
   const { days } = useDemoJourney();
   const planned = NEXT_DAYS.slice(0, Math.max(0, days - DONE_THIS_WEEK));
   const goal = weekGoalLine(days);
+  // The grid comes alive once, together, when most of it is on screen: the figure turns in and lights
+  // its muscles, the graph draws, the highlight's lines draw, the week's workouts tick in.
+  const board = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const element = board.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setLive(true); observer.disconnect(); } }, { threshold: 0.3 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  const arrive = useMemo(() => (live ? { key: 1, regions: regionsOf(WEEK_STATES) } : null), [live]);
+  // Your lifts opens a lift's graph, as the app's Your lifts does.
+  const [liftIndex, setLiftIndex] = useState(0);
+  const lift = LIFT_SERIES[liftIndex];
+  const chart = useMemo(() => {
+    const axis = axisFor(lift.points);
+    const x = (index: number) => CHART.left + (index / (lift.points.length - 1)) * (CHART.w - CHART.left - CHART.right);
+    const y = (value: number) => CHART.top + (1 - (value - axis.min) / (axis.max - axis.min)) * (CHART.h - CHART.top - CHART.bottom);
+    return { axis, x, y, line: lift.points.map((value, index) => `${x(index)},${y(value)}`).join(" ") };
+  }, [lift]);
+  const last = lift.points.length - 1;
 
   return (
     <div className="progress">
 
-      <div className="progress__board">
+      <div ref={board} className={`progress__board${live ? " is-live" : ""}`}>
         <Reveal className="strength-card">
           <div className="strength-card__head">
             <span className="bm-label mono">YOUR STRENGTH</span>
@@ -71,7 +82,7 @@ export function Progress() {
             </div>
           </div>
           <div className="strength-card__figure">
-            <BodyFigure states={frame.states} side={side} selected={selected} onSelect={setSelected} onSideChange={setSide}
+            <BodyFigure states={frame.states} side={side} selected={selected} onSelect={setSelected} onSideChange={setSide} arrive={arrive}
               label="Stack’s 3D figure with every muscle trained in this timeframe lit. Drag to turn it, tap a muscle for its lifts." />
             <div className="bm-seg bm-seg--small strength-card__side" role="group" aria-label="Side of the body">
               <button type="button" className={side === "front" ? "is-on" : ""} aria-pressed={side === "front"} onClick={() => setSide("front")}>Front</button>
@@ -106,49 +117,49 @@ export function Progress() {
         </Reveal>
 
         <div className="progress__column">
-          <Reveal className="graph-card" delay={80} style={{ "--c": muscle.chest } as CSSProperties}
-            aria-label="Bench Press, an example. Last time, 82.5 kg × 8. Improving, up 12.5 kg since 30 Jul.">
+          <Reveal className="graph-card" delay={80} style={{ "--c": lift.color } as CSSProperties}
+            aria-label={`${lift.name}, an example. Last time, ${lastSet(lift)}. Improving, ${trendLine(lift).toLowerCase()}.`}>
             <div className="graph-card__top">
               <div className="graph-card__head">
-                <b>Bench Press</b>
-                <small><i />Chest · also front delts, triceps</small>
+                <b>{lift.name}</b>
+                <small><i />{lift.muscles}</small>
               </div>
-              <img src={artFor("Bench Press").image} alt="" loading="lazy" decoding="async" />
+              <img src={artFor(lift.name).image} alt="" loading="lazy" decoding="async" />
             </div>
             <div className="graph-card__stats">
               <div>
                 <p className="bm-label mono">LAST TIME</p>
-                <p className="graph-card__value mono"><b>82.5 kg × 8</b></p>
+                <p className="graph-card__value mono"><b>{lastSet(lift)}</b></p>
               </div>
-              <p className="graph-card__trend"><span><Icon name="trendingUp" size={14} stroke={2.4} />Improving</span>Up 12.5 kg since 30 Jul (+17.9%)</p>
+              <p className="graph-card__trend"><span><Icon name="trendingUp" size={14} stroke={2.4} />Improving</span>{trendLine(lift)}</p>
             </div>
-            <div className="graph-card__chart">
+            <div className="graph-card__chart" key={lift.name}>
               <div className="graph-card__tabs" aria-hidden="true"><span className="is-on">Best set</span><span>Est. 1RM</span></div>
-              <svg viewBox={`0 0 ${CHART.w} ${CHART.h}`} role="img" aria-label="Bench Press best set, rising from 70 kg to 82.5 kg over ten weeks">
+              <svg viewBox={`0 0 ${CHART.w} ${CHART.h}`} role="img" aria-label={`${lift.name} heaviest set of ${lift.reps}, from ${lift.points[0]} kg on ${lift.dates[0]} to ${lift.points[last]} kg on ${lift.dates[2]}`}>
                 <defs>
-                  <linearGradient id="bench-fill" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stopColor={color.accent} stopOpacity="0.22" /><stop offset="1" stopColor={color.accent} stopOpacity="0" />
+                  <linearGradient id="lift-fill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stopColor={lift.color} stopOpacity="0.22" /><stop offset="1" stopColor={lift.color} stopOpacity="0" />
                   </linearGradient>
                 </defs>
-                {AXIS.ticks.map((tick) => (
+                {chart.axis.ticks.map((tick) => (
                   <g key={tick}>
-                    <line x1={CHART.left} x2={CHART.w - CHART.right} y1={py(tick)} y2={py(tick)} stroke="rgba(245,240,232,0.06)" />
-                    <text x={CHART.w - 4} y={py(tick) + 4} textAnchor="end" className="graph-card__tick">{tick}</text>
+                    <line x1={CHART.left} x2={CHART.w - CHART.right} y1={chart.y(tick)} y2={chart.y(tick)} stroke="rgba(245,240,232,0.06)" />
+                    <text x={CHART.w - 4} y={chart.y(tick) + 4} textAnchor="end" className="graph-card__tick">{tick}</text>
                   </g>
                 ))}
-                <polygon points={`${px(0)},${CHART.h - CHART.bottom} ${LINE} ${px(BENCH.length - 1)},${CHART.h - CHART.bottom}`} fill="url(#bench-fill)" />
-                <polyline className="graph-card__line" pathLength={1} points={LINE} fill="none" stroke={color.accent} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                {BENCH.map((value, index) => {
-                  const record = index > 0 && value > BENCH[index - 1];
-                  return <circle key={index} className="graph-card__dot" style={{ "--i": index } as CSSProperties} cx={px(index)} cy={py(value)} r={record ? 5 : 3.2} fill={record ? "#1d1915" : color.accent} stroke={record ? "#FFE84A" : "none"} strokeWidth="2.2" />;
+                <polygon className="graph-card__area" points={`${chart.x(0)},${CHART.h - CHART.bottom} ${chart.line} ${chart.x(last)},${CHART.h - CHART.bottom}`} fill="url(#lift-fill)" />
+                <polyline className="graph-card__line" pathLength={1} points={chart.line} fill="none" stroke={lift.color} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                {lift.points.map((value, index) => {
+                  const record = isRecord(lift.points, index);
+                  return <circle key={index} className={`graph-card__dot${index === last ? " is-latest" : ""}`} style={{ "--i": index } as CSSProperties} cx={chart.x(index)} cy={chart.y(value)} r={record ? 5 : 3.2} fill={record ? "#1d1915" : lift.color} stroke={record ? "#FFE84A" : "none"} strokeWidth="2.2" />;
                 })}
-                {DATES.map((date, index) => (
+                {lift.dates.map((date, index) => (
                   <text key={date} x={index === 0 ? CHART.left : index === 1 ? (CHART.w - CHART.right + CHART.left) / 2 : CHART.w - CHART.right} y={CHART.h - 6}
                     textAnchor={index === 0 ? "start" : index === 1 ? "middle" : "end"} className="graph-card__tick">{date}</text>
                 ))}
               </svg>
-              <p className="graph-card__caption">Heaviest set at 8 reps. <span className="gold">Gold</span> marks a record.</p>
-                          </div>
+              <p className="graph-card__caption">Heaviest set at {lift.reps} reps. <span className="gold">Gold</span> marks a record.</p>
+            </div>
           </Reveal>
 
           <Reveal className="highlight-card card-surface" delay={140} style={{ "--c": muscle.chest } as CSSProperties}>
@@ -159,9 +170,9 @@ export function Progress() {
               <p className="highlight-card__meta mono">2 lifts improving · Last 12 weeks</p>
             </div>
             <svg className="highlight-card__spark" viewBox="0 0 120 64" aria-hidden="true">
-              <polyline points="2,54 22,50 42,44 62,40 82,28 102,22 118,10" fill="none" stroke={color.accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              <polyline points="2,60 22,58 42,52 62,50 82,42 102,34 118,26" fill="none" stroke={color.accent} strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="118" cy="10" r="4" fill={color.accent} />
+              <polyline className="highlight-card__line" pathLength={1} points="2,54 22,50 42,44 62,40 82,28 102,22 118,10" fill="none" stroke={color.accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <polyline className="highlight-card__line highlight-card__line--second" pathLength={1} points="2,60 22,58 42,52 62,50 82,42 102,34 118,26" fill="none" stroke={color.accent} strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <circle className="highlight-card__end" cx="118" cy="10" r="4" fill={color.accent} />
             </svg>
           </Reveal>
         </div>
@@ -176,7 +187,7 @@ export function Progress() {
             {WEEK.map((day) => {
               const state = planned.includes(day.name) ? "planned" : day.state;
               return (
-                <span key={day.name} className="week-card__day">
+                <span key={day.name} className="week-card__day" style={{ "--i": WEEK.indexOf(day) } as CSSProperties}>
                   <span className={`week-card__letter${"today" in day ? " is-today" : ""}`}>{day.letter}</span>
                   <span className={`week-card__mark is-${state}`}>
                     {state === "trained" ? <Icon name="check" size={13} stroke={3} color={color.ink} /> : state === "planned" ? "○" : "–"}
@@ -189,13 +200,14 @@ export function Progress() {
 
         <Reveal className="lifts-card" delay={80} aria-label="Your lifts">
           <p className="lifts-card__head"><span className="bm-label mono">YOUR LIFTS</span><span>See all<Icon name="chevronRight" size={14} color={color.ash} /></span></p>
-          {LIFTS.map((lift) => (
-            <div key={lift.name} className="lifts-card__row">
-              <img src={artFor(lift.name).image} alt="" loading="lazy" decoding="async" />
-              <span><b>{lift.name}</b><small className="mono">{lift.set}</small></span>
-              <small>{lift.when}</small>
+          {LIFT_SERIES.map((item, index) => (
+            <button key={item.name} type="button" className={`lifts-card__row${index === liftIndex ? " is-on" : ""}`} aria-pressed={index === liftIndex}
+              onClick={() => { setLiftIndex(index); track("progress_interaction", { action: "lift", value: item.name }); }}>
+              <img src={artFor(item.name).image} alt="" loading="lazy" decoding="async" />
+              <span><b>{item.name}</b><small className="mono">{lastSet(item)}</small></span>
+              <small>{item.when}</small>
               <Icon name="chevronRight" size={16} color={color.ash} />
-            </div>
+            </button>
           ))}
         </Reveal>
       </div>

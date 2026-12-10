@@ -1,7 +1,7 @@
 import { awaitingConfirmation, STAGE } from "@/lib/availability";
 
 const NAMES: Record<string, string> = {
-  circleWeek: "Circle’s This Week feed", circleCheers: "Cheers", circleTalk: "For you and conversations", momentsSharing: "Photo sharing to Circle",
+  circleWeek: "Circle’s This Week feed", circleCheers: "Cheers", circleTalk: "For you and conversations", circlePrReplies: "Replying about a PR", momentsSharing: "Photo sharing to Circle",
   stackers: "Stackers", monthlyRecap: "Monthly recap", pricing: "Trial and pricing",
 };
 

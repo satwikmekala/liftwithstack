@@ -65,3 +65,24 @@ export const FOR_YOU_LINE = "Ani and Dev cheered on your Chest and Triceps";
 
 /** A workout Vishwa sent through Stackers: the routine, not what he lifted. */
 export const SHARED_ROUTINE = { from: "vishwa" as const, title: "Pull", meta: "BACK · 5 EXERCISES", when: "2d ago", exercises: ["Lat Pulldown", "Seated Cable Row", "Chest-Supported Row", "Face Pull", "Hammer Curl"] };
+
+/** The Legs workout Ani sends you after you ask about his PR: the routine he trains, with the sets and reps it asks for. */
+export const ANI_SHARED = {
+  title: "Legs",
+  exercises: [
+    { name: "Barbell Squat", sets: "3 × 5", equipment: "Barbell" },
+    { name: "Romanian Deadlift", sets: "3 × 8", equipment: "Barbell" },
+    { name: "Leg Press", sets: "3 × 10–12", equipment: "Machine" },
+    { name: "Walking Lunge", sets: "3 × 10–12", equipment: "Dumbbells" },
+    { name: "Lying Leg Curl", sets: "3 × 10–12", equipment: "Machine" },
+    { name: "Standing Calf Raise", sets: "3 × 12–15", equipment: "Machine" },
+  ],
+  get sets() { return this.exercises.reduce((sum, exercise) => sum + Number(exercise.sets.split(" × ")[0]), 0); },
+} as const;
+
+/** The Circle story's steps, in order. Each step the site may not show is left out. */
+export const STORY_STEPS = ["feed", "cheer", "talk", "about", "typing", "sent", "reply", "workout", "save"] as const;
+export type StoryStep = (typeof STORY_STEPS)[number];
+export function storyPath({ cheers, prReplies, stackers }: { cheers: boolean; prReplies: boolean; stackers: boolean }): StoryStep[] {
+  return STORY_STEPS.filter((step) => !(step === "cheer" && !cheers) && !(step === "about" && !prReplies) && !((step === "workout" || step === "save") && !stackers));
+}

@@ -14,7 +14,10 @@ Branch `feature/website-2.0`. Nothing here is deployed to production.
 | [07-routines-intelligence-study.md](07-routines-intelligence-study.md) | Routines, Get Stack's Plan, Smart Stacking engine and Stack in ChatGPT, as built |
 | [08-creative-pass-2.md](08-creative-pass-2.md) | Creative pass II: visitor review, explorations, chosen directions and why |
 | [09-editorial-pass.md](09-editorial-pass.md) | Final editorial pass and the share-card showcase: what changed and why |
+| [10-circle-talk-and-trial-study.md](10-circle-talk-and-trial-study.md) | The latest app line: This Week → cheer → reply about a PR → shared workout, and the trial as built |
+| [11-interaction-pass.md](11-interaction-pass.md) | Circle story on one phone, the Progress grid as the chapter, the trial block |
 | `screens/` | Before-and-after and journey screenshots (first 2.0) |
+| `screens-pass4/` | Before/after for Circle and Progress, story steps, the grid, the trial block |
 | `screens-pass3/` | Share showcase (desktop, mobile), progress, Circle conversation |
 | `screens-pass2/` | Pass II: 1.0 / 2.0 / pass II comparison, opening and Circle explorations, key compositions |
 

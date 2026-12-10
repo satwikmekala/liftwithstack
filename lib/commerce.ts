@@ -12,11 +12,17 @@ export const COMMERCE = {
   verified: false,
   trial: {
     days: 14,
-    /** The clock starts when the first workout is finished, not at download. */
+    /**
+     * The clock starts when the first workout is finished on the iPhone, not at download. Stack runs
+     * the trial, not the App Store (no introductory offer), so nothing is charged when it ends
+     * (docs/website-2.0/10-circle-talk-and-trial-study.md, origin/main cd670d24).
+     */
     starts: "your first finished workout",
+    /** The pricing block's opening line. */
+    lead: "Everything in Stack, free for 14 days. The clock starts when you finish your first workout, not when you download the app.",
   },
   /** After the trial without a subscription: everything stays readable; only logging new workouts stops. */
-  afterTrial: "Your history, progress and Stack stay open. A subscription is only needed to log new workouts.",
+  afterTrial: "Stack runs the trial itself, so nothing is charged when it ends. After that, a subscription is only needed to start new workouts. Your history, progress, Stack, routines and Circle stay open.",
   /** Storefront prices as planned. Add a storefront only with its confirmed App Store price. */
   storefronts: [
     { code: "IN", country: "India", monthly: "₹99", yearly: "₹999" },

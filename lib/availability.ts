@@ -43,6 +43,8 @@ export const FEATURES = {
    * asks for message reporting first, which is only on the 1.0 line; confirm production before use.
    */
   circleTalk: "confirm",
+  /** Replying about one PR (the PR chip and PR card in a conversation). On the 1.0 line (main), not in Build 22. */
+  circlePrReplies: "confirm",
   /** Photos and captions shared with a circle (MEDIA_ENABLED, MOMENT_CAPTIONS_ENABLED). */
   momentsSharing: "confirm",
   /** Shared workouts between friends (STACKERS_ENABLED + EXPO_PUBLIC_STACKERS). */
@@ -80,6 +82,7 @@ export const circleAvailability = (stage: typeof STAGE = STAGE) => ({
   week: isShown("circleWeek", stage),
   cheers: isShown("circleCheers", stage),
   talk: isShown("circleTalk", stage),
+  prReplies: isShown("circlePrReplies", stage),
   photos: isShown("momentsSharing", stage),
   stackers: isShown("stackers", stage),
 });
