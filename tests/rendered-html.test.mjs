@@ -31,9 +31,9 @@ test("server-renders the Stack marketing page", async () => {
   assert.match(html, /<title>Stack \(liftwithstack\.com\): the iPhone workout tracker where every workout stacks up<\/title>/);
   assert.match(html, /Every workout[\s\S]*stacks up\./);
   assert.match(html, /STRENGTH TRAINING[\s\S]*FOR IPHONE/);
-  assert.match(html, /Plan your training\. Log your lifts\. See yourself getting stronger\./);
+  assert.match(html, /Plan your training\. Log your lifts\. Grow with your circle\./);
   // Eight chapters, in order, each readable from its headline alone.
-  const chapters = ["Every workout", "Lift effortlessly.", "More lifting. Less looking at your phone.", "One workout.", "One year.", "There’s a lot to discover in your progress.", "For the workouts you’re proud of.", "Keep up with your gym friends.", "What are we training today?", "Remember when 10", "It starts with one workout."];
+  const chapters = ["Every workout", "Lift effortlessly.", "More lifting. Less looking at your phone.", "One workout.", "One year.", "There’s a lot to discover in your progress.", "For the workouts you’re proud of.", "Keep up with your circle.", "What are we training today?", "Remember when 10", "It starts with one workout."];
   let at = 0;
   for (const headline of chapters) {
     const next = html.indexOf(headline, at);
@@ -52,7 +52,7 @@ test("server-renders the Stack marketing page", async () => {
   assert.doesNotMatch(html, />Just train</);
   // Private Circle in production: friends' Stacks and nudges only. The weekly feed, cheers, For you and
   // conversations wait for their server flags to be confirmed (lib/availability.ts).
-  assert.match(html, /id="circle"[\s\S]*Keep up with your gym friends\.[\s\S]*See how your friends’ weeks are going and send a nudge when they need one\./);
+  assert.match(html, /id="circle"[\s\S]*Keep up with your circle\.[\s\S]*See how your friends’ weeks are going and send a nudge when they need one\./);
   assert.match(html, /Your Circle is invite-only, and you decide which workouts and details to share\./);
   assert.doesNotMatch(html, /Conversations stay between you and your friend|cheer them on when they hit a PR/);
   // Ani is a he, everywhere.
@@ -73,7 +73,7 @@ test("server-renders the Stack marketing page", async () => {
   assert.match(html, /This week’s blocks are on your Home Screen too\./);
   assert.doesNotMatch(html, /HeroPhone|hero__phone/);
   // The founder's note celebrates training and never measures how much anyone should do.
-  assert.match(html, /WHY I BUILT STACK[\s\S]*Good training deserves a better experience\.[\s\S]*I hope Stack does the same for you\.[\s\S]*Keep stacking up\.[\s\S]*Wik, founder/);
+  assert.match(html, /WHY I BUILT STACK[\s\S]*Training had gone stale\.[\s\S]*I hope it does the same for you\.[\s\S]*All you have to do is keep showing up\. Every workout stacks up\.[\s\S]*Wik, founder/);
   assert.doesNotMatch(html, /whole life|outside the gym|other way around/i);
   // Example data is labelled, never presented as an expected result.
   assert.match(html, /Example data[\s\S]*isn’t a forecast of your results/);

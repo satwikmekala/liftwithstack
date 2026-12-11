@@ -17,7 +17,7 @@ import { circleAvailability, isShown } from "@/lib/availability";
 /**
  * One workout, an entire journey, in eight chapters:
  * 01 every workout stacks up · 02 this is Stack · 03 experience the lift · 04 look what showing up
- * becomes · 05 your progress (and sharing) · 06 keep up with your gym friends · 07 what are we
+ * becomes · 05 your progress (and sharing) · 06 keep up with your circle · 07 what are we
  * training today, then the science · 08 it starts with one workout.
  * DemoJourney carries the visitor's choices and their demo workout from one chapter to the next;
  * anyone who doesn't interact sees the same story told with a curated example.

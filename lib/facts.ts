@@ -223,16 +223,18 @@ export function llmsText() {
   return lines.join("\n");
 }
 
-/** The founder's note on the home page. Celebrates training; never measures how much anyone should do. */
+/** The founder's note on the home page: wik's letter from the app's paywall (Paywall 2.0, 10 Dec 2026), word for word. */
 export const FOUNDER_NOTE = {
-  title: "Good training deserves a better experience.",
+  title: "Training had gone stale.",
   body: [
-    "I’ve been training for a long time, and a while back I stopped getting stronger. I was eating well and taking my protein, but I was walking into the gym and lifting whatever felt right. Same weights, week after week, without really knowing what I was doing.",
-    "The apps I tried didn’t fit my life. So I started building something for me and my friends, the same few people who keep each other accountable. A simple way to see what we’re training, how we’re improving, and who showed up this week.",
-    "Hundreds of versions later, shaped by their feedback and my own workouts, I enjoy the gym again. I push myself more, and I can see it when I get stronger.",
-    "I hope Stack does the same for you.",
+    "I’ve been training for years. I put in the hours, but I never felt like I was getting everything out of them. I kept lifting the same weights, and I couldn’t tell you if I was any stronger than the year before.",
+    "Life got busy, and I fit sessions in wherever I could. I tried a lot of workout apps, but none of them felt made for someone like me.",
+    "What I needed was simple. An effortless, fun way to track my training and watch my progress stack up. A way to share those moments with my friends, see what they’re up to, and keep each other accountable.",
+    "So I built it. It took hundreds of versions, and my friends tested every one with me in the gym.",
+    "Training doesn’t feel stale anymore. I push harder. I get more sessions in. And I’m doing it alongside the people I train with.",
+    "Stack changed how my friends and I approach training. I hope it does the same for you.",
   ],
-  close: "Keep stacking up.",
+  close: "All you have to do is keep showing up. Every workout stacks up.",
   sign: "Wik, founder",
 };
 

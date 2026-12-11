@@ -41,7 +41,7 @@ export function Hero() {
           <span className="line"><span>Every workout</span></span>
           <span className="line"><span>stacks up.</span></span>
         </h1>
-        <p className="hero__body">Plan your training. Log your lifts. See yourself getting stronger.</p>
+        <p className="hero__body">Plan your training. Log your lifts. Grow with your circle.</p>
         <div className="hero__actions">
           <Download location="hero" />
           <a className="text-link" href="#lift" data-track="nav_click" data-track-value="try_a_workout">Try a workout<Icon name="arrowDown" size={16} /></a>
