@@ -57,7 +57,7 @@ export function CircleChapter({ features }: { features: CircleAvailability }) {
     <section className="chapter cx cx-final" id="circle" data-chapter="together" aria-labelledby="circle-title">
       <header className="cx-intro">
         <p className="chapter-head__label mono"><span>06</span>PRIVATE CIRCLE</p>
-        <h2 id="circle-title" className="cx-intro__title">Keep up with your gym friends.</h2>
+        <h2 id="circle-title" className="cx-intro__title">Keep up with your circle.</h2>
         <p className="cx-intro__line">{features.week && features.cheers
           ? `See what your friends are training, cheer them on when they hit a PR${features.stackers ? " and share workouts with each other" : ""}.`
           : "See how your friends’ weeks are going and send a nudge when they need one."}</p>
