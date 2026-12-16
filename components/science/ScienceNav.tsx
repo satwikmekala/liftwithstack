@@ -1,5 +1,5 @@
 import { StackMark } from "@/components/ui/Icon";
-import { INSTAGRAM_URL } from "@/lib/site";
+import { Download } from "@/components/ui/Download";
 import { LessonRail } from "./lesson";
 
 export function ScienceNav() {
@@ -12,7 +12,7 @@ export function ScienceNav() {
         <span>Stack</span>
       </a>
       <LessonRail />
-      <a className="download download--small download--soon" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Get the beta</a>
+      <Download size="small" location="science_nav" short />
     </header>
   );
 }

@@ -46,7 +46,7 @@ export function Hero() {
           <Download location="hero" />
           <a className="text-link" href="#lift" data-track="nav_click" data-track-value="try_a_workout">Try a workout<Icon name="arrowDown" size={16} /></a>
         </div>
-        <p className="hero__beta-note">{ACQUISITION.note}</p>
+        <p className="hero__access">{ACQUISITION.note}</p>
       </div>
       <div className="hero__object">
         <HeroStack />

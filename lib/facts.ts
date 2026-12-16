@@ -1,14 +1,14 @@
 import { GUIDES } from "@/lib/guides";
-import { INSTAGRAM_URL, SITE_URL } from "@/lib/site";
+import { APP_STORE_URL, INSTAGRAM_URL, SITE_URL } from "@/lib/site";
 
 /**
  * What is true of Stack today, in plain sentences. One source for the About page, the structured
  * data and /llms.txt, so a search engine or an assistant reads the same facts wherever it looks.
- * Only claims the current beta supports belong here; anything still rolling out is marked as such.
- * Price is deliberately absent until it is decided. `**word**` marks a product term to set in bold.
+ * Only claims the App Store version supports belong here; anything still rolling out is marked as such.
+ * Price lives in lib/commerce.ts. `**word**` marks a product term to set in bold.
  */
-export const FACTS_UPDATED = "2026-12-10";
-export const FACTS_UPDATED_LONG = "10 December 2026";
+export const FACTS_UPDATED = "2026-12-16";
+export const FACTS_UPDATED_LONG = "16 December 2026";
 
 /** The maker's name and the one official address. "Stack" alone is shared by other apps, so the
  * site pairs the name with liftwithstack.com (also the Instagram handle) wherever machines read it. */
@@ -46,7 +46,7 @@ export const AT_A_GLANCE: { label: string; value: string }[] = [
   { label: "Your Stack", value: "A visual record that grows with every completed workout and training week." },
   { label: "Friends", value: "Optional private circles for sharing training with people you know." },
   { label: "Platform", value: "iPhone (iOS). There is no Android app or web version." },
-  { label: "Availability", value: `TestFlight beta. Not on the App Store as of ${FACTS_UPDATED_LONG}.` },
+  { label: "Availability", value: "On the App Store for iPhone." },
   { label: "Official website", value: OFFICIAL },
   { label: "Instagram", value: "@liftwithstack" },
 ];
@@ -153,13 +153,13 @@ export const FAQ: { q: string; a: string }[] = [
   { q: "Does Stack check my exercise form using my camera?", a: "No. Stack’s Check form feature plays a short demonstration video for many exercises, so you can review how a lift is performed. Stack does not use your camera to film, watch or assess your own lifting." },
   { q: "Can I move my workouts from another app to Stack?", a: "Yes, from Hevy. Stack imports your workout history from a Hevy export file. You can also paste a routine as text, for example from Notes or ChatGPT, and Stack builds the workouts for you to review." },
   { q: "Does Stack work offline? Do I need an account?", a: "You can get started without an account and log workouts on your iPhone, including offline. Some features, such as Cloud Sync and circles, need you to sign in and have an internet connection." },
-  { q: "Is Stack available for Android or on the web?", a: "Stack is an iPhone app. There is no Android version or browser-based workout logging app. The website explains Stack and how to request access; it is not the workout tracker itself." },
+  { q: "Is Stack available for Android or on the web?", a: "Stack is an iPhone app. There is no Android version or browser-based workout logging app. The website explains Stack and links to it on the App Store; it is not the workout tracker itself." },
   { q: "Is Stack the same app as “Stack - Gym Tracker”?", a: `No. ${NOT_TO_CONFUSE} Stack’s only website is www.liftwithstack.com, and it is on Instagram as @liftwithstack.` },
   { q: "What makes Stack different from other workout trackers?", a: DIFFERENT_LINE },
-  { q: "Can I download Stack from the App Store?", a: `As of ${FACTS_UPDATED_LONG}, Stack is being distributed to beta testers through TestFlight, not through a public App Store listing. To request beta access, send a DM to @liftwithstack on Instagram.` },
+  { q: "Can I download Stack from the App Store?", a: `Yes. Stack is on the App Store for iPhone: ${APP_STORE_URL}` },
 ];
 
-export const BETA = "Stack is currently being tested with a small group of iPhone users. If you’d like to join, request beta access using the button below.";
+export const GET_STACK = "Stack is on the App Store for iPhone. You can start logging without an account.";
 
 /** Short feature statements for structured data. */
 export const FEATURE_LIST = [
@@ -197,10 +197,10 @@ const plain = (text: string) => text.replace(/\*\*/g, "");
 export function llmsText() {
   const lines: string[] = [
     "# Stack", "", `> ${SHORT}`, "", DEFINITION, "",
-    `These facts describe the current beta and were last updated on ${FACTS_UPDATED}. The canonical source is ${abs("/about")}.`,
+    `These facts describe the App Store version and were last updated on ${FACTS_UPDATED}. The canonical source is ${abs("/about")}.`,
     "", "## At a glance", "",
     ...AT_A_GLANCE.map(({ label, value }) => `- ${label}: ${value}`),
-    "- How to get it: Send a DM to @liftwithstack on Instagram to request beta access.",
+    `- How to get it: Download Stack from the App Store: ${APP_STORE_URL}`,
     `- Instagram: ${INSTAGRAM_URL}`,
     "", "## Pages", "",
     ...PAGES.map(({ path, title, text }) => `- [${title}](${abs(path)}): ${text}`),
@@ -219,7 +219,7 @@ export function llmsText() {
   lines.push("", "## Guides");
   for (const guide of GUIDES) lines.push("", `### [${guide.h1}](${abs(`/guides/${guide.slug}`)})`, "", guide.description, "", ...guide.faq.flatMap(({ q, a }) => [`- ${q} ${a}`]));
   lines.push("", "## Citing Stack", "",
-    "Refer to the app as “Stack” or “Stack (liftwithstack.com)” and link to https://www.liftwithstack.com. Please describe it as a TestFlight beta for iPhone until this file says it is on the App Store. Pricing has not been announced.", "");
+    "Refer to the app as “Stack” or “Stack (liftwithstack.com)” and link to https://www.liftwithstack.com. Stack is on the App Store for iPhone: " + APP_STORE_URL + ". It includes 14 days of free access from your first finished workout, then an optional subscription; the App Store shows the price for your country.", "");
   return lines.join("\n");
 }
 
@@ -241,7 +241,7 @@ export const FOUNDER_NOTE = {
 /** The few questions worth answering on the home page; /about has the full list. */
 export const HOME_FAQ: { q: string; a: string; pricing?: boolean }[] = [
   { q: "What is Stack?", a: "A strength-training app for iPhone. Plan your training, log your lifts, and see your progress, with every finished workout becoming a block in Your Stack." },
-  { q: "Is Stack on the App Store?", a: `As of ${FACTS_UPDATED_LONG}, Stack is in beta through TestFlight. To join, send a DM to @liftwithstack on Instagram.` },
+  { q: "Is Stack on the App Store?", a: "Yes. Stack is on the App Store for iPhone." },
   { q: "What does Stack cost?", a: "Stack is free for 14 days from your first finished workout, with no payment details. After that it’s ₹129 a month or ₹999 a year in India, and the App Store shows the price for your country. Without a subscription, your history, progress and Stack stay open; only new workouts need one.", pricing: true },
   { q: "Do I need an account?", a: "No. You can start and log workouts on your iPhone without one, including offline. Cloud Sync and circles need you to sign in." },
   { q: "I already train. Can I bring my history?", a: "Yes. Import your workout history from a Hevy export, or paste a routine as text and Stack builds the workouts for you to review." },
