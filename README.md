@@ -56,9 +56,9 @@ QA report, release checklist) are in `docs/website-2.0/`.
 
 ## Launch handoff
 
-- **Download:** set `APP_STORE_URL` in `lib/site.ts` to the verified production listing. Until then the main controls read “Request beta access” and open the existing Instagram destination. When it's live, swap in Apple's official App Store badge artwork.
+- **Download:** `APP_STORE_URL` in `lib/site.ts` is the App Store listing (live since 16 Dec 2026; no country in the link). The main controls are Apple's official badge, `public/app-store-badge.svg`, used as supplied: don't redraw, recolour or crop it. The root layout also sets Safari's Smart App Banner.
 - **Shared routines:** `/r/*`, `/routine-share-assets/*` and `/.well-known/apple-app-site-association` belong to the routine-sharing server (see `server/deploy/routine-sharing.nginx.conf` in the app repo). This site must not claim those paths.
-- **Instagram:** `INSTAGRAM_URL` in `lib/site.ts` powers the closing section’s follow, updates and beta request links.
+- **Instagram:** `INSTAGRAM_URL` in `lib/site.ts` powers the closing section’s follow and updates links.
 - `public/og.png` is rendered from the real block geometry and fonts by a script, not drawn by hand.
 
 ## Demo journey and scrolling
@@ -139,8 +139,7 @@ Physical iPhone Safari, real pinch zoom, VoiceOver and sustained low-end-device
 GPU/battery behavior were not tested. WebKit emulation is not a physical-device
 sign-off. The retained renderer is about 129 KB gzipped and still triggers the
 build's large-chunk warning; replacing it or simplifying the tower is outside this
-finishing pass. The App Store destination remains unset; beta access uses the
-existing Instagram path. Routine targets and notes remain an app limitation, made
+finishing pass. Routine targets and notes remain an app limitation, made
 explicit in the demo. The infinite/fixed-height hero interaction remains deferred.
 
 Same-page anchors now use one scroll handler; the Chromium native/Lenis double

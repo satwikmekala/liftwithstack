@@ -30,9 +30,7 @@
 .hero__label { margin-bottom: 26px; font-size: 12px; line-height: 1; letter-spacing: 0.18em; color: var(--ash); animation: fade 1s var(--ease-out) both; }
 .hero__label span { color: var(--accent); margin: 0 4px; }
 .hero__body { max-width: 26ch; text-wrap: balance; }
-.hero__beta-note { margin-top: 18px; font-size: 14px; color: var(--ash); animation: fade 1s var(--ease-out) 0.6s both; }
-.hero .download--large { background: var(--accent); }
-.hero a.download--large:hover { background: #ff8f5a; }
+.hero__access { margin-top: 18px; font-size: 14px; color: var(--ash); animation: fade 1s var(--ease-out) 0.6s both; }
 .hero__object { isolation: isolate; }
 /* The Stack keeps the right of the stage; the phone stands in front of its foot, on the left. */
 .hero-stack { inset: 0 0 0 22%; }
@@ -59,7 +57,7 @@
   .hero__title { font-size: clamp(40px, 7.4vw, 72px); }
   .hero__body { margin-top: 14px; font-size: 16px; }
   .hero__actions { margin-top: 18px; }
-  .hero__beta-note { margin-top: 10px; }
+  .hero__access { margin-top: 10px; }
   .hero__object { height: 78svh; min-height: 0; margin: 0; }
 }
 
@@ -195,8 +193,6 @@
 .closing2__stack .mini-stack { width: min(260px, 60vw); height: auto; }
 .closing2__caption { margin-top: 4px; font-size: 11px; letter-spacing: 0.16em; color: var(--ash); }
 .closing2__cta { margin-top: 40px; display: grid; justify-items: center; gap: 16px; }
-.closing2 .download--large { background: var(--accent); }
-.closing2 a.download--large:hover { background: #ff8f5a; }
 .closing__access { font-size: 14px; color: var(--ash); }
 
 .founder { max-width: 720px; margin: clamp(96px, 16vh, 168px) auto 0; }
@@ -256,7 +252,7 @@
 .about .nav { position: fixed; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__label, .hero__beta-note, .hero__phone, .ways2__panel, .circle__cheer { animation: none; }
+  .hero__label, .hero__access, .hero__phone, .ways2__panel, .circle__cheer { animation: none; }
 }
 
 /* ── Contrast ────────────────────────────────────────────────── */

@@ -48,11 +48,10 @@ export const GUIDES: Guide[] = [
         "You want an app that films and checks your form. Stack’s Check form shows demonstration videos.",
         "You mainly track running or cycling. Stack is built for strength training.",
         "You want public followers, leaderboards or streaks.",
-        "You need it from the App Store today. Stack is in TestFlight beta.",
       ] },
     ],
     faq: [
-      { q: "What is a good workout tracking app for iPhone?", a: "It depends on how you train. For strength training in the gym, look for fast logging with last time’s weights filled in, exercise history, personal records and lift graphs, offline use and a way to start from a plan. Stack (liftwithstack.com) does all of these and adds Your Stack, a visual record of every workout, and private circles with friends. It is in TestFlight beta for iPhone." },
+      { q: "What is a good workout tracking app for iPhone?", a: "It depends on how you train. For strength training in the gym, look for fast logging with last time’s weights filled in, exercise history, personal records and lift graphs, offline use and a way to start from a plan. Stack (liftwithstack.com) does all of these and adds Your Stack, a visual record of every workout, and private circles with friends. It is on the App Store for iPhone." },
       { q: "What is a good workout tracker for beginners?", a: "One that suggests what to do as well as recording it. Stack’s Plan asks four questions, about your experience, how often you can train, your gym and your focus, and gives you a plan to start from. Many exercises come with a short demonstration video." },
       { q: "Do I need a workout tracker to make progress in the gym?", a: "Not strictly, but progressive overload, doing a little more over time, is much easier when you can see what you did last time. A notebook works. An app saves you looking it up." },
     ],
@@ -62,7 +61,7 @@ export const GUIDES: Guide[] = [
     title: "A workout tracker for training with friends, without a public feed — Stack",
     h1: "A workout tracker for training with your friends",
     eyebrow: "GUIDE · TRAINING WITH FRIENDS",
-    description: "Stack’s private circles let you see how your gym friends’ week is going and send a nudge, without followers, leaderboards or a public feed. iPhone workout tracker, in TestFlight beta.",
+    description: "Stack’s private circles let you see how your gym friends’ week is going and send a nudge, without followers, leaderboards or a public feed. iPhone workout tracker, on the App Store.",
     intro: [
       "Most people who stick with the gym have someone: a friend who trains, a group chat, a partner who asks if you went today. Stack is built around that small group, not an audience.",
     ],
@@ -79,7 +78,7 @@ export const GUIDES: Guide[] = [
       { title: "What you need", body: ["Circles need you to sign in, so your friends can find you, and an internet connection. Logging your own workouts doesn’t."], note: "Sharing workout photos with a circle is still rolling out." },
     ],
     faq: [
-      { q: "Is there a workout app to track workouts with friends?", a: "Yes. Stack (liftwithstack.com) is an iPhone workout tracker with private circles: invite-only groups where friends see each other’s week and send nudges, with no public feed or leaderboard. It is in TestFlight beta." },
+      { q: "Is there a workout app to track workouts with friends?", a: "Yes. Stack (liftwithstack.com) is an iPhone workout tracker with private circles: invite-only groups where friends see each other’s week and send nudges, with no public feed or leaderboard. It is on the App Store." },
       { q: "Can my friends see all my workouts?", a: "Only what you choose. By default friends see this week’s Stack. You can share more or pause sharing at any time." },
       { q: "Do my friends need Stack too?", a: "Yes. A circle is made of people who use Stack and have invited each other." },
     ],
@@ -112,7 +111,7 @@ export const GUIDES: Guide[] = [
     faq: [
       { q: "Can I import my Hevy workouts into Stack?", a: "Yes. Stack imports your workout history from a Hevy CSV export. Routines can be pasted as text or rebuilt in Stack." },
       { q: "Will I lose my training history if I move from Hevy to Stack?", a: "No. Imported workouts keep their exercises, sets, reps and weights, so your lift history comes with you." },
-      { q: "Is Stack a good alternative to Hevy?", a: "If you want progress you can see, with every workout as a block in Your Stack, and to train with a few friends in a private circle rather than a public feed, Stack is worth trying. It is iPhone only and in TestFlight beta." },
+      { q: "Is Stack a good alternative to Hevy?", a: "If you want progress you can see, with every workout as a block in Your Stack, and to train with a few friends in a private circle rather than a public feed, Stack is worth trying. It is iPhone only, on the App Store." },
     ],
   },
 ];

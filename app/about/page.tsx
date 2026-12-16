@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import { FaqJsonLd } from "@/components/seo/JsonLd";
 import { RefShell } from "@/components/seo/RefShell";
 import { Download } from "@/components/ui/Download";
-import { ABOUT_DESCRIPTION, ABOUT_TITLE, AT_A_GLANCE, DIFFERENT, DIFFERENT_LINE, NOT_TO_CONFUSE, BETA, CAN_DO, FACTS_UPDATED, FACTS_UPDATED_LONG, FAQ, FLOW, FLOW_CLOSE, INTRO, SHARE_DESCRIPTION, SHARE_TITLE, WHY } from "@/lib/facts";
+import { ABOUT_DESCRIPTION, ABOUT_TITLE, AT_A_GLANCE, DIFFERENT, DIFFERENT_LINE, NOT_TO_CONFUSE, GET_STACK, CAN_DO, FACTS_UPDATED, FACTS_UPDATED_LONG, FAQ, FLOW, FLOW_CLOSE, INTRO, SHARE_DESCRIPTION, SHARE_TITLE, WHY } from "@/lib/facts";
 import "./about.css";
 
 export const metadata: Metadata = {
@@ -99,9 +99,9 @@ export default function About() {
           </section>
 
           <section className="about__section about__get" aria-labelledby="get">
-            <p className="eyebrow">GET THE BETA</p>
+            <p className="eyebrow">GET STACK</p>
             <h2 id="get">Want to try Stack?</h2>
-            <p>{BETA}</p>
+            <p>{GET_STACK}</p>
             <Download location="about" />
             <p className="about__more">
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}

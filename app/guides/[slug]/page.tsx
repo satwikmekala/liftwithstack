@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { GuideJsonLd } from "@/components/seo/JsonLd";
 import { RefShell } from "@/components/seo/RefShell";
 import { Download } from "@/components/ui/Download";
-import { FACTS_UPDATED, FACTS_UPDATED_LONG } from "@/lib/facts";
+import { FACTS_UPDATED, FACTS_UPDATED_LONG, GET_STACK } from "@/lib/facts";
 import { GUIDES, guide as findGuide } from "@/lib/guides";
 import "../../about/about.css";
 
@@ -62,9 +62,9 @@ export default async function GuidePage({ params }: Params) {
         </section>
 
         <section className="about__section about__get" aria-labelledby="get">
-          <p className="eyebrow">GET THE BETA</p>
+          <p className="eyebrow">GET STACK</p>
           <h2 id="get">Want to try Stack?</h2>
-          <p>Stack is in TestFlight beta for iPhone. Send a DM to @liftwithstack on Instagram to request access.</p>
+          <p>{GET_STACK}</p>
           <Download location="guide" />
           <p className="about__more">
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}

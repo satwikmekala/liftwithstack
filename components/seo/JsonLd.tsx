@@ -1,6 +1,6 @@
 import { DIFFERENT_LINE, FAQ, FEATURE_LIST, NAME, NOT_TO_CONFUSE, SHORT, abs } from "@/lib/facts";
 import type { Guide } from "@/lib/guides";
-import { INSTAGRAM_URL, SITE_URL } from "@/lib/site";
+import { APP_STORE_URL, INSTAGRAM_URL, SITE_URL } from "@/lib/site";
 
 const ORG = `${SITE_URL}/#organization`;
 const SITE = `${SITE_URL}/#website`;
@@ -31,7 +31,7 @@ const website = {
   publisher: { "@id": ORG },
 };
 
-/** No price, rating or store link: none exists yet, and the beta status is stated instead. */
+/** The App Store listing is the download link. No price or rating here: the App Store shows both. */
 const app = {
   "@type": ["MobileApplication", "SoftwareApplication"],
   "@id": APP,
@@ -40,14 +40,15 @@ const app = {
   description: SHORT,
   disambiguatingDescription: `${DIFFERENT_LINE} ${NOT_TO_CONFUSE}`,
   identifier: { "@type": "PropertyValue", propertyID: "iOS bundle ID", value: "com.liftwithstack.stack" },
-  sameAs: [INSTAGRAM_URL],
+  sameAs: [INSTAGRAM_URL, APP_STORE_URL],
   url: abs("/"),
   image: abs("/og.png"),
   operatingSystem: "iOS",
   availableOnDevice: "iPhone",
   applicationCategory: "HealthApplication",
   applicationSubCategory: "Workout tracker",
-  creativeWorkStatus: "Beta (TestFlight). Not yet on the App Store.",
+  downloadUrl: APP_STORE_URL,
+  installUrl: APP_STORE_URL,
   featureList: FEATURE_LIST,
   publisher: { "@id": ORG },
   mainEntityOfPage: abs("/about"),

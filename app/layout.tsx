@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SUMMARY, TITLE } from "@/lib/facts";
-import { SITE_URL } from "@/lib/site";
+import { APP_STORE_ID, SITE_URL } from "@/lib/site";
 import "./globals.css";
 import "./chapters.css";
 import "./refresh.css";
@@ -43,6 +43,8 @@ export const metadata: Metadata = {
     url: "/",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Stack. Every workout stacks up." }],
   },
+  // Safari on iPhone shows its own banner that opens Stack on the App Store, or the app when installed.
+  other: { "apple-itunes-app": `app-id=${APP_STORE_ID}` },
   twitter: { card: "summary_large_image", title: TITLE, description, images: ["/og.png"] },
 };
 

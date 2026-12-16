@@ -54,7 +54,7 @@ export function YourLog() {
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a className="text-link" href="/">See how Stack works →</a>
         </div>
-        <p className="log-chapter__note">iPhone beta · No account needed to start</p>
+        <p className="log-chapter__note">For iPhone · No account needed to start</p>
       </div>
       <div className="log-chapter__stage">
         <Phone className="log-chapter__phone" label="Stack's logger on Dumbbell Curl, with last time's 12 kg × 8 filled in">

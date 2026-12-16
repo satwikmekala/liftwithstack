@@ -103,9 +103,10 @@ test("server-renders the Stack marketing page", async () => {
   assert.doesNotMatch(html, /Hevy Pro|API key/);
   assert.match(html, /From ChatGPT/);
   assert.match(html, /instagram\.com\/liftwithstack/);
-  assert.match(html, /Request beta access/);
-  assert.match(html, /<a[^>]*class="download download--large"[^>]*href="https:\/\/www.instagram.com\/liftwithstack"/);
-  assert.doesNotMatch(html, /apps\.apple\.com|Download on the App Store/);
+  // Stack is on the App Store: Apple's badge links to the listing, and no beta wording is left.
+  assert.match(html, /<a[^>]*class="store-badge"[^>]*href="https:\/\/apps\.apple\.com\/app\/stack-gym-workout-tracker\/id6804585791"[^>]*><img[^>]*src="\/app-store-badge\.svg"[^>]*alt="Download on the App Store"/);
+  assert.match(html, /<meta name="apple-itunes-app" content="app-id=6804585791"/);
+  assert.doesNotMatch(html, /\bbeta\b|TestFlight|DM @liftwithstack/i);
   assert.equal((html.match(/<link[^>]*rel="preload"[^>]*as="font"/g) ?? []).length, 3);
   assert.match(html, /Read routine/);
   assert.match(html, /From Notes/);
@@ -180,11 +181,12 @@ test("the home page tells search engines and assistants what Stack is", async ()
   const graph = jsonLd(html);
   const app = graph.find((node) => [].concat(node["@type"]).includes("MobileApplication"));
   assert.equal(app.operatingSystem, "iOS");
-  assert.match(app.creativeWorkStatus, /TestFlight/);
+  assert.equal(app.downloadUrl, "https://apps.apple.com/app/stack-gym-workout-tracker/id6804585791");
+  assert.equal("creativeWorkStatus" in app, false);
   assert.match(app.disambiguatingDescription, /not the same app as “Stack - Gym Tracker”/);
   assert.ok(app.alternateName.includes("Stack (liftwithstack.com)"));
-  // Nothing that does not exist yet: no price, no rating, no store link.
-  for (const absent of ["offers", "aggregateRating", "downloadUrl", "installUrl"]) assert.equal(absent in app, false);
+  // The App Store shows price and rating; the site does not repeat them as data.
+  for (const absent of ["offers", "aggregateRating"]) assert.equal(absent in app, false);
   assert.ok(graph.some((node) => node["@type"] === "Organization" && node.sameAs.includes("https://www.instagram.com/liftwithstack")));
   assert.match(html, /href="\/about"[^>]*>What is Stack\?</);
 });
@@ -203,7 +205,9 @@ test("the About page states the facts in plain HTML, and its FAQ data matches wh
   assert.match(text, /Good training deserves a better experience\./);
   assert.doesNotMatch(text, /whole life|outside the gym|other way around|Hevy Pro/i);
   for (const heading of ["At a glance", "Why Stack exists", "What you can do with Stack", "How Stack fits into a workout", "Questions and answers", "Want to try Stack?"]) assert.ok(text.includes(heading), heading);
-  assert.match(text, /TestFlight beta\. Not on the App Store/);
+  assert.match(text, /On the App Store for iPhone\./);
+  assert.doesNotMatch(text, /\bbeta\b|TestFlight/i);
+  assert.match(html, /class="store-badge"[^>]*href="https:\/\/apps\.apple\.com\//);
   // Nothing unverified: no price and no promises.
   assert.doesNotMatch(text, /\bfree\b|subscription|\$\d|guaranteed/i);
   const faq = jsonLd(html).find((node) => node["@type"] === "FAQPage");
@@ -216,7 +220,7 @@ test("the About page states the facts in plain HTML, and its FAQ data matches wh
     assert.ok(text.includes(acceptedAnswer.text), acceptedAnswer.text);
   }
   // The same truth rules as the home page.
-  assert.doesNotMatch(html, /\bAI\b|analy[sz]e your form|real-time feedback|Download on the App Store/i);
+  assert.doesNotMatch(html, /\bAI\b|analy[sz]e your form|real-time feedback/i);
   for (const banned of [/\bsplits?\b/i, /\bprogram\b/i, /\bsession\b/i, /\bsealed\b/i, /\bvolume\b/i, /\blbs\b/, /!(?=[\s<])/]) {
     assert.doesNotMatch(body, banned);
   }
@@ -235,7 +239,8 @@ test("robots, sitemap and llms.txt welcome crawlers and assistants", async () =>
   assert.equal(llms.status, 200);
   const brief = await llms.text();
   assert.match(brief, /^# Stack\n\n> Stack \(liftwithstack\.com\) is an iPhone workout tracker /);
-  assert.match(brief, /TestFlight beta\. Not on the App Store/);
+  assert.match(brief, /Download Stack from the App Store: https:\/\/apps\.apple\.com\/app\/stack-gym-workout-tracker\/id6804585791/);
+  assert.doesNotMatch(brief, /\bbeta\b|TestFlight/i);
   assert.match(brief, /\]\(https:\/\/www\.liftwithstack\.com\/about\)/);
 });
 
@@ -255,8 +260,9 @@ test("each guide is a server-rendered article with its own FAQ, and keeps to the
       assert.ok(text.includes(name), name);
       assert.ok(text.includes(acceptedAnswer.text), acceptedAnswer.text);
     }
-    assert.match(text, /TestFlight beta/);
-    assert.doesNotMatch(html, /\bAI\b|analy[sz]e your form|real-time feedback|Download on the App Store|\bfree app\b|guaranteed/i);
+    assert.match(text, /on the App Store/i);
+    assert.doesNotMatch(text, /\bbeta\b|TestFlight/i);
+    assert.doesNotMatch(html, /\bAI\b|analy[sz]e your form|real-time feedback|\bfree app\b|guaranteed/i);
     for (const banned of [/\bsplits?\b/i, /\bprogram\b/i, /\bsession\b/i, /\bsealed\b/i, /\bvolume\b/i, /\blbs\b/, /!(?=[\s<])/]) {
       assert.doesNotMatch(body, banned, `${slug} ${banned}`);
     }

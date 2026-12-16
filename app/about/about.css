@@ -43,7 +43,7 @@
 .about__get > p:not(.eyebrow) { max-width: 52ch; }
 .about__get .eyebrow { margin-bottom: 16px; }
 .about__section.about__get > h2 { margin-bottom: 20px; }
-.about__get .download { margin-top: 28px; text-decoration: none; color: var(--ink); }
+.about__get .store-badge { margin-top: 28px; }
 .about__more { margin-top: 24px; font-size: 15px; }
 
 @media (max-width: 640px) {
